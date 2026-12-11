@@ -1,0 +1,118 @@
+{
+  "zone_name": "Miragul's Planar Shard",
+  "overview_md": "An x4 raid zone added to The Shadow Odyssey in Game Update 53 (Shards of Destiny, September 2009). Miragul himself is the final encounter, and the zone shares the Crucible's artwork.\n\n## Getting In\n\n- The zone is reached from **Everfrost**, through the same door as Miragul's Phylactery instances (such as **The Crucible**).\n- The entrance sits around **-164, 9, -380**.\n\n## Lockout\n\n- Persistence: **2 days 20 hours** minimum before it can be released, **7 days** maximum.\n\n## Standard and Hard Modes\n\nThis was the first raid zone built with a choice of difficulty. Only two encounters offer it:\n\n- **Haladan Moonrunner:** partway through, he offers to surrender. Accept for the standard kill, or keep fighting to face **Haladan Enraged** and **Tuskers Enraged**.\n- **Miragul:** on the final floor, near the spiral staircase, Miragul talks to the raid. Let him finish and you fight **Miragul's Menagerie** (standard). Insult him and he fights you himself (hard).\n\nHard mode encounters have their own loot tables, separate from the standard versions.\n\n## Layout and Boss Order\n\n1. **Haladan Moonrunner** and **Tuskers**, in **The Frigid Realms**.\n2. **Kervis Pendleir**, linked to every mob in his room, including two more named, **Coraste Verisue** and **Talwyn Verisue**. He sends waves of adds before leaving his room with a pack of mages.\n3. **Glaciactus**, in a room with a throne.\n4. **Xaxia Viralus**. She opens by sending one monster out of each of the **4 portals** around her room and engages once they are dead. The monsters drop chests holding crystals; placing a crystal on a portal stops it spawning.\n5. **Qxectus Qxectus**.\n6. **Miragul**, on the final floor.\n\n## Raid-Wide Notes\n\n- **Suppression shards:** some Everfrost group instances drop items that weaken parts of the first-floor encounters. **A glowing warm shard** (Warm Field of Suppression) weakens some of the zone's magic, and **a dark cold shard** (Dark Field of Suppression) blocks some of it. Each is used once per instance. Neither is required, and neither changes the loot.\n- **Difficulty:** the zone was meant to sit near Tomb of the Mad Crusader in difficulty. At launch, raids found it needed roughly the progression of guilds that had killed Kultak and Switchmaster. A week later many of its NPCs had their damage, health and levels lowered, and AEs were spread more evenly across encounters.\n- **Achievement:** *Sense of Urgency: Miragul's Planar Shard* (50 points) is awarded for killing Miragul within **90 minutes** of the instance being created.",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Miragul's_Planar_Shard",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Planar_Shard",
+    "https://eq2.fandom.com/wiki/Kervis_Pendleir",
+    "https://eq2.fandom.com/wiki/Xaxia_Viralus",
+    "https://eq2.fandom.com/wiki/A_glowing_warm_shard",
+    "https://eq2.fandom.com/wiki/A_dark_cold_shard",
+    "https://eq2.fandom.com/wiki/Sense_of_Urgency:_Miragul's_Planar_Shard",
+    "https://eq2.fandom.com/wiki/Miragul's_Phylactery:_The_Crucible",
+    "https://eq2wire.com/2009/09/22/shards-of-destiny-game-update-53-notes/",
+    "https://eq2wire.com/2009/09/22/shards-of-destiny-game-update-53-summary/",
+    "https://eq2wire.com/2009/07/18/miraguls-planar-shard-x4-raid-now-on-test/",
+    "https://eq2wire.com/2009/09/25/miraguls-planar-shard/",
+    "https://eq2wire.com/2009/09/30/october-hotfix/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Haladan Moonrunner",
+      "other_mobs": [
+        "Tuskers"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Haladan_Moonrunner",
+      "strategy_md": "The first named in the shard: **Haladan Moonrunner**, a barbarian, fights alongside his mammoth **Tuskers**. Partway through, the pair offer to surrender, and the raid's answer decides between standard and hard mode.\n\n## Setup\n\n- He waits in **The Frigid Realms**.\n- **Tuskers** has a strong knockback. Tank him with his back to a **wall**.\n- Tuskers wipes hate in staggered steps, so keep an off tank ready to pick him up.\n\n## Mechanics\n\n- **Tuskers' shield:** Tuskers cannot be damaged at first. Bring Haladan's health down until he emotes that Tuskers' shield is down, then the mammoth can be hurt.\n- **Wolves:** from time to time Haladan calls a pack of wolves that goes after raiders standing at range. They have little health. A tank can grab them, or the targeted players can drag them to the tank; most raids kill them without involving a tank.\n- Some of the adds in this encounter can be stunned and mezzed.\n\n## Standard or Hard Mode\n\n- When **both** Haladan and Tuskers reach **25%**, they clear every DoT on themselves and offer to surrender.\n- **Standard mode:** everyone stops attacking and casting on them. They despawn and leave a chest.\n- **Hard mode:** keep attacking. They are replaced by **Haladan Enraged** and **Tuskers Enraged**, both at **full health** and much tougher, with a better loot table of their own.\n- Once you have reached the surrender in an instance and turned it down, you can spawn Haladan Enraged straight away by right-clicking Haladan. The option lasts only while that instance does; leaving and resetting the zone clears it.\n\n## Hard Mode Notes\n\n- Tuskers Enraged is handled the same way as Tuskers.\n- The wolf packs keep coming (**dire** and **alpha snowbeasts**), sometimes heroic and sometimes epic. A tank needs to pick them up.\n- Tuskers' **trumpet** buff and the **berserker's fury** buff raise the NPCs' damage.\n- When Haladan Enraged goes berserk, he procs **Haladan's Fury**, a slashing AE that hits only his front. Keep everyone but his tank out of his front arc.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Haladan_Moonrunner",
+        "https://eq2.fandom.com/wiki/Tuskers",
+        "https://eq2.fandom.com/wiki/Haladan_Enraged",
+        "https://eq2.fandom.com/wiki/Tuskers_Enraged",
+        "https://eq2.fandom.com/wiki/Miragul's_Planar_Shard",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Haladan_Moonrunner",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Planar_Shard",
+        "https://eq2wire.com/2009/09/30/october-hotfix/",
+        "https://eq2wire.com/2009/10/07/october-7-update-notes/",
+        "https://eq2wire.com/2009/10/13/october-13-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Kervis Pendleir",
+      "other_mobs": [
+        "Coraste Verisue",
+        "Talwyn Verisue"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Kervis_Pendleir",
+      "strategy_md": "An Erudite who holds the library and feeds his adds to the raid in waves before he fights. Every mob in his room is linked to him, including two more named, **Coraste Verisue** and **Talwyn Verisue**.\n\n## Setup\n\n- His room is the **library**, on the **left** as you enter the zone.\n- Coraste and Talwyn are part of the same encounter and have much less health than Kervis.\n- Tank Kervis at the **corner of the hallway** that leads into the room, against the **wall**.\n\n## The Waves\n\n- Each wave starts when someone hits Kervis with a **ranged attack**; an arrow is enough.\n- **First and second shot:** he sends out a **guard** and a **book**. Burn the book down fast, then kill the guard.\n- **Third shot:** Kervis leaves the room himself, bringing his last adds, about **five mages**. Kill the mages first, then turn on him.\n- Some of his adds can be **stunned and mezzed**.\n\n## Kervis's Abilities\n\n- **AE cycle:** once his adds are dead he casts a repeating run of AEs: **arcane**, **elemental**, **elemental**, **trauma**, then a short pause before it starts again. They land roughly **every 10 seconds**.\n- **The trauma AE** is the killer. It can one-shot most mages and some scouts; wards and death-prevention effects carry them through it.\n- **The two elemental AEs** make group elemental cures valuable, which suits **wardens**. Bring **elemental cure potions** in quantity; a long fight goes through a great many.\n- **Power-drain proc:** when he takes damage, an **8%** chance to hit the attacker with a power drain that also deals damage. **Coercers** and **bards** help keep power up. In a long fight even the tanks run short, so bring **power potions** and similar.\n- His chance to critically hit players was lowered soon after the zone opened.\n\n## Kill Order\n\n1. Each **book** as it arrives, then its **guard**. This happens twice.\n2. The **mages**, once Kervis leaves the room with them.\n3. **Kervis**, healing through the AE cycle.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Kervis_Pendleir",
+        "https://eq2.fandom.com/wiki/Talk:Kervis_Pendleir",
+        "https://eq2.fandom.com/wiki/Coraste_Verisue",
+        "https://eq2.fandom.com/wiki/Talwyn_Verisue",
+        "https://eq2.fandom.com/wiki/Miragul's_Planar_Shard",
+        "https://eq2wire.com/2009/09/30/october-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Glaciactus",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Glaciactus",
+      "strategy_md": "A golem in a throne room. Few tactics for this fight have been recorded.\n\n## What Is Known\n\n- His chance to critically hit players was lowered soon after the zone opened.\n- His chest spawns in the **centre of his room, in front of the throne**.\n- No hard mode is available; only Haladan and Miragul offer one.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Glaciactus",
+        "https://eq2wire.com/2009/09/30/october-hotfix/",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Planar_Shard"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Xaxia Viralus",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Xaxia_Viralus",
+      "strategy_md": "An Erudite who sends monsters through the portals in her room before she fights. Few tactics for this fight have been recorded.\n\n## Setup\n\n- Her room has **4 portals** around it.\n- The fight opens with **one monster** coming out of **each portal**. Once they are dead, Xaxia turns and engages the raid.\n\n## Portal Crystals\n\n- The portal monsters drop **chests** holding **crystals**.\n- Placing a crystal on a portal stops that portal spawning monsters.\n- This step is optional; whether it is worth the time depends on the raid's makeup.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Xaxia_Viralus",
+        "https://eq2.fandom.com/wiki/Miragul's_Planar_Shard"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Qxectus Qxectus",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Qxectus_Qxectus",
+      "strategy_md": "An amygdalan who fights with adds. Few tactics for this fight have been recorded.\n\n## What Is Known\n\n- Some of his adds can be **stunned and mezzed**, so crowd control can hold them while the raid works.\n- No hard mode is available; only Haladan and Miragul offer one.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Qxectus_Qxectus",
+        "https://eq2wire.com/2009/09/30/october-hotfix/",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Planar_Shard"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Miragul",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Miragul_(Named)",
+      "strategy_md": "The last encounter in the shard. When the raid reaches the final floor, near the spiral staircase, Miragul starts talking. How the raid answers decides which fight follows.\n\n## Choosing the Mode\n\n- **Standard mode:** sit and let Miragul finish his speech without interrupting. The raid then fights **Miragul's Menagerie**.\n- **Hard mode:** interrupt him. Choose these chat options in order:\n  1. \"We're not going anywhere, tyrant!\"\n  2. \"We've learned all we need to know of you. You and your traitorous ways! Too cowardly to face us yourself?\"\n\n  Miragul then fights the raid himself. Hard mode has its own loot table.\n- **Archactitus the Dreaded**, **Boreas** and **Argos** spawn in either case, with Miragul in hard mode and without him in standard mode.\n\n## Hard Mode Notes\n\n- **Brilliant Adepts** take part in the hard-mode fight.\n- Boreas and Argos cast **Trio of Teeth**; they do not cast it while leashed.\n- **Curse of Confusion** lasts **18 seconds**.\n\n## Achievement\n\n*Sense of Urgency: Miragul's Planar Shard* (50 points) requires killing Miragul within **90 minutes** of the instance being created, so plan a fast clear if you want it.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Miragul_(Named)",
+        "https://eq2.fandom.com/wiki/Miragul's_Planar_Shard",
+        "https://eq2.fandom.com/wiki/Miragul's_Menagerie_(Npc)",
+        "https://eq2.fandom.com/wiki/Sense_of_Urgency:_Miragul's_Planar_Shard",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Miragul",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Planar_Shard",
+        "https://eq2wire.com/2009/09/25/miraguls-planar-shard/",
+        "https://eq2wire.com/2009/10/07/october-7-update-notes/"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

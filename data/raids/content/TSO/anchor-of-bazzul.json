@@ -1,0 +1,68 @@
+{
+  "zone_name": "Anchor of Bazzul",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Anchor_of_Bazzul",
+    "https://eq2.fanbyte.com/wiki/eq2_zone:Anchor_of_Bazzul",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "dungeon": true,
+  "encounters": [
+    {
+      "primary_mob": "Di'zsho the Channeler",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Di'zsho_the_Channeler",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Di'zsho_the_Channeler",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Anchor_of_Bazzul"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Imprisoner Y'nosii",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Imprisoner_Y'nosii",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Imprisoner_Y'nosii",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Anchor_of_Bazzul"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Magus Vein'ca",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Magus_Vein'ca",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Magus_Vein'ca",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Anchor_of_Bazzul"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ghoz the Brutal",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ghoz_the_Brutal",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ghoz_the_Brutal",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Anchor_of_Bazzul"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Executor Zynos",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Executor_Zynos",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Executor_Zynos",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Anchor_of_Bazzul"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

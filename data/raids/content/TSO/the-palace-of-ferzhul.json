@@ -1,0 +1,61 @@
+{
+  "zone_name": "The Palace of Ferzhul",
+  "sources": [
+    "https://eq2.fandom.com/wiki/The_Palace_of_Ferzhul",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Palace_of_Ferzhul",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Maldormous Exeter",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Maldormous_Exeter",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Maldormous_Exeter",
+        "https://eq2.fandom.com/wiki/Astronomer_Cuffs"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Mewaye",
+      "other_mobs": [
+        "D'decill",
+        "Llalortus"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Mewaye",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Mewaye",
+        "https://eq2.fandom.com/wiki/D'decill",
+        "https://eq2.fandom.com/wiki/Llalortus"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ferzhul",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ferzhul",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ferzhul",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Palace_of_Ferzhul"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Valdoartus Varsoon",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Valdoartus_Varsoon",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Valdoartus_Varsoon",
+        "https://eq2.fandom.com/wiki/The_Shadow_Odyssey,_Chapter_8:_Aloha,_Ethernauts",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Palace_of_Ferzhul"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

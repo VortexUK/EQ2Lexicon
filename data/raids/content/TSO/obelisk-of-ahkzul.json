@@ -1,0 +1,43 @@
+{
+  "zone_name": "Obelisk of Ahkzul",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Obelisk_of_Ahkzul",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Obelisk_of_Ahkzul",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Proto-Ravager",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Proto-Ravager",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Proto-Ravager",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Obelisk_of_Ahkzul"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Kierax the Energy Wielder",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Kierax_the_Energy_Wielder",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Kierax_the_Energy_Wielder",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Obelisk_of_Ahkzul"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Executor Vark",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Executor_Vark",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Executor_Vark",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Obelisk_of_Ahkzul"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

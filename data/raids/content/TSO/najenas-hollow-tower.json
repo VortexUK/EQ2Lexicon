@@ -1,0 +1,67 @@
+{
+  "zone_name": "Najena's Hollow Tower",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Najena's_Hollow_Tower",
+    "https://eq2.fanbyte.com/wiki/eq2_zone:Najena's_Hollow_Tower",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "dungeon": true,
+  "encounters": [
+    {
+      "primary_mob": "Fitzfangle",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Fitzfangle",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Fitzfangle",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Najena's_Hollow_Tower"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ra'zhish",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ra'Zhish_the_Steam_Lord",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ra'Zhish_the_Steam_Lord"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Jailor Ca'iluer",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Jailor_Ca'iluer",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Jailor_Ca'iluer",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Najena's_Hollow_Tower"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Magmadin",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Magmadin",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Magmadin",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Najena's_Hollow_Tower"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "The Reformed Magolemus",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/The_Reformed_Magolemus",
+      "sources": [
+        "https://eq2.fandom.com/wiki/The_Reformed_Magolemus",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Najena's_Hollow_Tower"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

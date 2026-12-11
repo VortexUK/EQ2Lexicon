@@ -1,0 +1,114 @@
+{
+  "zone_name": "Evernight Abbey",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Evernight_Abbey",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Evernight_Abbey",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Pythoness Olrga",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Pythoness_Olrga",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Pythoness_Olrga",
+        "https://eq2.fandom.com/wiki/The_White_Dragonscale_Cloak"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Nzhevar B'Texila",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Nzhevar_B'Texila",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Nzhevar_B'Texila"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Crypt Master T'golth",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Crypt_Master_T'golth",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Crypt_Master_T'golth",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Evernight_Abbey"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Gabardine Obisgnul",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Gabardine_Obisgnul",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Gabardine_Obisgnul",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Evernight_Abbey"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Jaas Okahm",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": null,
+      "sources": [
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Evernight_Abbey"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Daxenyl Bechoin",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": null,
+      "sources": [
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Evernight_Abbey"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Vash Luben",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": null,
+      "sources": [
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Evernight_Abbey"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Akros Luben",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": null,
+      "sources": [
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Evernight_Abbey"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Trajer Myelz",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": null,
+      "sources": [
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Evernight_Abbey"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Lord Marcus Thex",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Lord_Marcus_Thex",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Lord_Marcus_Thex",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Evernight_Abbey"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

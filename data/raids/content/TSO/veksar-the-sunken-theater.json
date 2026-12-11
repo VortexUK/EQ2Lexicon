@@ -1,0 +1,77 @@
+{
+  "zone_name": "Veksar: The Sunken Theater",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Veksar:_The_Sunken_Theater",
+    "https://eq2.fanbyte.com/wiki/eq2_zone:Veksar:_The_Sunken_Theater",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Ul'lugh the Divine",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ul'lugh_the_Divine",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ul'lugh_the_Divine",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Veksar:_The_Sunken_Theater"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Gruerg the Ravager",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Gruerg_the_Ravager",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Gruerg_the_Ravager",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Veksar:_The_Sunken_Theater"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Boss Riggledub",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Boss_Riggledub",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Boss_Riggledub"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Cribblekeep",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Cribblekeep",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Cribblekeep",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Veksar:_The_Sunken_Theater"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Lord Sasil",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Lord_Sasil",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Lord_Sasil",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Veksar:_The_Sunken_Theater"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Garudon",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Garudon",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Garudon",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Veksar:_The_Sunken_Theater"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

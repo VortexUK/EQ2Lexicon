@@ -1,0 +1,84 @@
+{
+  "zone_name": "Nu'roga",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Nu'roga",
+    "https://eq2.fanbyte.com/wiki/eq2_zone:Nu'roga",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "dungeon": true,
+  "encounters": [
+    {
+      "primary_mob": "Bloodchief Tzabos",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Bloodchief_Tzabos",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Bloodchief_Tzabos",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Nu'roga"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Bilthor",
+      "other_mobs": [
+        "Gzaxr",
+        "Rbumk"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Bilthor",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Bilthor",
+        "https://eq2.fandom.com/wiki/Gzaxr",
+        "https://eq2.fandom.com/wiki/Rbumk",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Nu'roga"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Crusader of Rok Nilok",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Crusader_of_Rok_Nilok",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Crusader_of_Rok_Nilok",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Nu'roga"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Bricktop",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Bricktop",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Bricktop",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Nu'roga"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Bloodpriest Yak'Lar",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Bloodpriest_Yak'Lar",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Bloodpriest_Yak'Lar",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Nu'roga"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Tuz'Rak",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Tuz'Rak",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Tuz'Rak",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Nu'roga"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

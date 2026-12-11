@@ -1,0 +1,68 @@
+{
+  "zone_name": "Miragul's Phylactery: Scion of Ice",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Miragul's_Phylactery:_Scion_of_Ice",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_Scion_of_Ice",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Reverie",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Reverie",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Reverie",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_Scion_of_Ice"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Zaza",
+      "other_mobs": [
+        "Ankhef"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Zaza",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Zaza",
+        "https://eq2.fandom.com/wiki/Ankhef",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_Scion_of_Ice"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Chaotic Manipulation",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Chaotic_Manipulation",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Chaotic_Manipulation",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_Scion_of_Ice"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Arcanus",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Arcanus",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Arcanus",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_Scion_of_Ice"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Shade of Miragul",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Shade_of_Miragul",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Shade_of_Miragul",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_Scion_of_Ice"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

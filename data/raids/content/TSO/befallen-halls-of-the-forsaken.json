@@ -1,0 +1,65 @@
+{
+  "zone_name": "Befallen: Halls of the Forsaken",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Befallen:_Halls_of_the_Forsaken",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Halls_of_the_Forsaken",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Sir Loros Highgarden",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Sir_Loros_Highgarden",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Sir_Loros_Highgarden",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Halls_of_the_Forsaken"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Arch-bishop Joltan",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Arch-bishop_Joltan",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Arch-bishop_Joltan",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Halls_of_the_Forsaken"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Tsiet'Sozlt",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Tsiet'Sozlt",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Tsiet'Sozlt",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Halls_of_the_Forsaken"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Gromkey",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Gromkey",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Gromkey",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Halls_of_the_Forsaken"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "The Eidolon of Depravity",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/The_Eidolon_of_Depravity",
+      "sources": [
+        "https://eq2.fandom.com/wiki/The_Eidolon_of_Depravity",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Halls_of_the_Forsaken"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

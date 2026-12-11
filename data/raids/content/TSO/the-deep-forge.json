@@ -1,0 +1,45 @@
+{
+  "zone_name": "The Deep Forge",
+  "sources": [
+    "https://eq2.fandom.com/wiki/The_Deep_Forge",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:The_Deep_Forge",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Cruhm the Overseer",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Cruhm_the_Overseer",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Cruhm_the_Overseer",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:The_Deep_Forge"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "The Doomsmith",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/The_Doomsmith",
+      "sources": [
+        "https://eq2.fandom.com/wiki/The_Doomsmith",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:The_Deep_Forge"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Firelord Kaern",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Firelord_Kaern",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Firelord_Kaern",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:The_Deep_Forge"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

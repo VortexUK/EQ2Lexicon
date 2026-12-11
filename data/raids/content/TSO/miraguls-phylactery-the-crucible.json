@@ -1,0 +1,54 @@
+{
+  "zone_name": "Miragul's Phylactery: The Crucible",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Miragul's_Phylactery:_The_Crucible",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_The_Crucible",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Aimedaca",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Aimedaca",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Aimedaca",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_The_Crucible"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "The Master",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/The_Master",
+      "sources": [
+        "https://eq2.fandom.com/wiki/The_Master",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_The_Crucible"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Xorlac The Cleanser",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Xorlac_The_Cleanser",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Xorlac_The_Cleanser",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_The_Crucible"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "The Codexicon",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/The_Codexicon",
+      "sources": [
+        "https://eq2.fandom.com/wiki/The_Codexicon",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Miragul's_Phylactery:_The_Crucible"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "zone_name": "Emperor Atrebe's Laboratory: The Fabled City of Kor-sha",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Emperor_Atrebe's_Laboratory:_The_Fabled_City_of_Kor-sha",
+    "https://eq2.fanbyte.com/wiki/eq2_zone:Emperor_Atrebe's_Laboratory:_The_Fabled_City_of_Kor-sha",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "dungeon": true,
+  "encounters": [
+    {
+      "primary_mob": "Sanedrac the Lost",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Sanedrac_the_Lost",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Sanedrac_the_Lost",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Emperor_Atrebe's_Laboratory:_The_Fabled_City_of_Kor-sha"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Selgrak the Monster",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Selgrak_the_Monster",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Selgrak_the_Monster",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Emperor_Atrebe's_Laboratory:_The_Fabled_City_of_Kor-sha"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Sannik the Unfinished",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Sannik_the_Unfinished",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Sannik_the_Unfinished",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Emperor_Atrebe's_Laboratory:_The_Fabled_City_of_Kor-sha"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Guard Captain Kelkrin",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Guard_Captain_Kelkrin",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Guard_Captain_Kelkrin",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Emperor_Atrebe's_Laboratory:_The_Fabled_City_of_Kor-sha"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ka'El Ka'Vrish",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ka'El_Ka'Vrish",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ka'El_Ka'Vrish",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:Emperor_Atrebe's_Laboratory:_The_Fabled_City_of_Kor-sha"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

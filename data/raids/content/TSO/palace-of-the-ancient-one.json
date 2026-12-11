@@ -1,0 +1,144 @@
+{
+  "zone_name": "Palace of the Ancient One",
+  "overview_md": "An x4 raid zone from The Shadow Odyssey, built on the same map as the Palace of Ferzhul group instance. Its last boss is Anashti Sul herself.\n\n## Getting In\n\n- Travel to **Brokenskull Rock** in the **Moors of Ykesha**; the door is at about **-1773, -967, 2667**.\n- Click the door and choose **Palace of the Ancient One** from the instance list. The raid zone and the Palace of Ferzhul share the door and the layout.\n- One raider needs a **void energized amulet of crystallization** for the first fight (see Xythus Davian and Xythus Aransta). It is the reward from the heroic quest **Frozen Out of Time** in the Moors of Ykesha, which needs **30,000 faction** with the **Survival Accord**.\n\n## Lockout\n\n- Persistence: **2 days 20 hours** minimum before it can be released, **7 days** maximum.\n- Cooldown: **30 minutes**.\n\n## Layout and Boss Order\n\n1. **Island of the Xythus** - **Xythus Aransta** and **Xythus Davian**, fought one after the other in a single event.\n2. **The Switchmaster's Junction** - **Switchmaster Zaxlyz**, after the sentinels and protectors you choose for him.\n3. **The Summoner's Laboratory** - **Absatalius**, who appears once a few raiders have gone through the portal from the Switchmaster's room.\n4. **Tythus Tinzok** - at the top of a long spiral stair. Killing him opens the third portal.\n5. **The Nether Portal** - **Pentaclypse** or **Ultaclypse** (the encounter is listed as one or the other), and **Mynzak**.\n6. **The Ancient's Abode** - **Anashti Sul**.\n\nIn early difficulty rankings for the expansion's raids, the first Palace named sat in the easiest tier, just after the first two named of Tomb of the Mad Crusader. The next four came after the Tomb's third and fourth named. The final named, Anashti Sul, was placed just below Zarrakon, though some raiders felt Zarrakon was the easier of the two. Only the rest of Ykesha's Inner Stronghold ranked harder.\n\n## Raid-Wide Notes\n\n- **Trash:** the mobs are not linked, so you can pull them one at a time with a bow shot even when they stand together. Clear every **void ripper** on the first floor before engaging the first named.\n- **Soul healing:** several bosses here heal whenever a raider dies, so deaths make every fight longer.\n- **Coloured-screen wipes:** two fights (Mynzak and Switchmaster Zaxlyz) mark raiders with a tinted screen that must be cleared at a fixed object (a lamp or a portal) before it runs out, or the whole raid dies. Make sure everyone knows to watch for it.\n- **Anashti Sul's first kill** on a server unlocks the contested avatar version of her in the Sinking Sands.\n- The **Sense of Urgency** achievement asks you to kill Anashti Sul within **120 minutes** of creating the instance.",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Palace_of_the_Ancient_One",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Palace_of_the_Ancient_One",
+    "https://eq2wire.com/2008/11/17/tso-raid-zones-by-difficulty/",
+    "https://eq2.fandom.com/wiki/Void_energized_amulet_of_crystallization",
+    "https://eq2.fandom.com/wiki/Frozen_Out_of_Time",
+    "https://eq2.fandom.com/wiki/Anashti_Sul",
+    "https://eq2.fandom.com/wiki/Sense_of_Urgency:_Palace_of_the_Ancient_One",
+    "https://eq2wire.com/2009/08/12/august-12th-update/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Mynzak",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Mynzak",
+      "strategy_md": "A Shadowed Man at **The Nether Portal**. The fight turns on one rule: when your screen turns purple, click the **void lamp**, or the raid dies.\n\n## Mechanics\n\n- **Chaotic Energies (purple screen):** an incurable effect that tints the victim's view. When it ends it sets off **Chaotic Explosion**, a knockback that kills everyone caught in it and empties their power. The effect itself hints that a nearby energy source can stabilise you. Click (ground yourself to) the **void lamp** before it runs out.\n- **Clear your curable detriment first:** have it cured, or cure it yourself, before reaching for the lamp. If it is still on you it can interrupt the click.\n- **Deep Freeze:** an incurable arcane effect that encases the target in ice, stunning, rooting, stifling and dazing them.\n- **Elemental Barrage:** a curable elemental cold AE that also drains power and lowers elemental mitigation.\n- **Meteor Shower:** a heat AE with a knockback.\n- **Elemental Onslaught:** focus and heat damage.\n- **Aura of the Void Sorcerer:** when hit, he has a **5%** chance to fire **Void Retribution** at the attacker. It teleports them up to **10 m** away, interrupts them, and lowers their crit chance, weapon damage, potency and accuracy.\n\n## Tactics\n\n- Find the void lamp before the pull so nobody has to search for it under pressure.\n- Anyone with a purple screen stops what they are doing, gets cured if needed, and clicks the lamp at once.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Mynzak"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Switchmaster Zaxlyz",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Switchmaster_Zaxlyz",
+      "strategy_md": "A fight you shape yourself. Before Switchmaster Zaxlyz appears, you choose which of his guardians to fight, and each one you kill gives him a new power. Whoever gets a **yellow screen** must jump into the **south-west portal**, or the raid wipes.\n\n## Choosing the Guardians\n\nHail the Switchmaster to open a menu of **four** guardian sets. You fight **three** of them, in any order. Choose quickly: if you wait too long he picks for you.\n\n| Set | Power it gives the Switchmaster |\n|---|---|\n| **Voidfield** | **Void Strike** proc: interrupts the attacker and makes their spells and combat arts nearly useless for a short time |\n| **Unstable / Stalwart** | **Unstable Stalwart Aura**: much more health, and a proc (**Unstable Feedback**) that lowers the attacker's effective level by **3-4** |\n| **Offensive / Agility** | **Offensive Aura of Agility**: higher stats, dodge, multi attack, accuracy and defence |\n| **Voidstorm** | A big AE knockback with heavy damage, a stun and a stifle |\n\nLeave out **Voidstorm**. The usual pick is Voidfield, Unstable/Stalwart and Offensive/Agility.\n\n## The Guardians\n\n- Fight them in this order: **Voidfield**, then **Unstable and Stalwart**, then **Offensive and Agility**.\n- The **MT** drags the Voidfield sentinel to the **west portal entrance**, and the raid kills it there. The second pair is handled the same way.\n- On the last pair, the **MT** takes the **Offensive** protector to the tank spot while the **OT** holds the **Agile** protector to one side. Once Offensive dies, the OT brings Agile to the tank spot. That gives the MT time to get onto the Switchmaster.\n- When the Agile protector reaches **50%**, healers move to their spot. At **30%**, DPS go to the rear of the ramp. The Switchmaster spawns as soon as the third set is dead. Call **Tortoise Shell** or **Blade Dance** as the MT drags him in, to soak his first AEs.\n\n## Positioning\n\n- **Tank spot:** wedged into the **left corner** as you face the **west portal** (where the Voidstorm sentinel stands).\n- **Healers:** on the left side of the west ramp, tucked under the lip of the centre platform. The wall shields them from the knockback.\n- **DPS:** at the far end of the ramp between jousts. Nobody but the tank stands in front of him.\n\n## Mechanics\n\n- **Exothermic Explosion (blue screen):** a zone-wide heat AE with a knockback and a heavy elemental DoT. It is the AE to plan around. It comes about **10 s** after Enthralling Flames, roughly every **35 s**, and the healers or a potion must cure the DoT. Its casting animation is easy to see and call. Jumping into the knockback shortens how far you are thrown.\n- **Enthralling Flames:** a short-range heat AE with a stun, about every **30 s**. Healers cure it as an elemental; potions cannot. Cure it quickly, especially if it lands during the Exothermic joust.\n- **Chaotic Infusion (yellow screen):** roughly every **15 s**, two raiders' screens turn yellow. Each has about **5-15 s** to run to the **south-west portal** and jump in and back out, which strips the effect. If they fail, **Elemental Implosion** wipes the raid. Jumping into the portal hurts, so arrive with some health.\n- **Unstable Feedback:** a curable arcane delevel on anyone hitting him, including through pets. A delevelled healer's cures stop working, so mages or potions must clear it from healers. Cure it from the tank straight away.\n- **Void Strike:** cure it, or wait for it to wear off before spending power on spells or arts that will do nothing.\n- **Heat resistance** matters in this fight, and he heals when raiders die.\n\n## Burn\n\n1. Ranged DPS only until the **first Exothermic Explosion** lands.\n2. After it, melee come in and attack from the side or back.\n3. Everyone moves out for each Exothermic Explosion and comes back in once it lands.\n4. Everyone carries **elemental cure potions** to clear their own DoT.\n\n## Yellow Screen on Key Players\n\n- **Main tank:** DPS back off and the MT drags the Switchmaster to the portal with them. The OT follows, ready to take him if it goes wrong. Having the OT snap aggro also works, but dragging him is the more reliable option.\n- **MT-group healer:** a Troubador casts **Jester's Cap** on the other MT healer while the first one runs to the portal.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Switchmaster_Zaxlyz",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Switchmaster_Zaxlyz",
+        "https://eq2wire.com/2009/02/05/feb-5-game-update-notes/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ultaclypse",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ultaclypse",
+      "strategy_md": "A Nether Beast at **The Nether Portal**, with four adds that are worth more alive than dead. The Nether Portal encounter is either Ultaclypse or **Pentaclypse**; both are fought the same way. Ultaclypse grows stronger with each add killed, through its **Weakened Control**, **Diminished Control** and **Loss of Control** buffs.\n\n## Mechanics\n\n- **Nether Cloud:** a curable noxious (poison) attack, roughly every **45-50 s**. It hits hardest within **10 m**, less to **15 m**, and least beyond that. It cuts crit chance and physical mitigation, and slows spell casting and reuse. Cure it within seconds: left on, it strips a tank's mitigation and they fall over. Its casting animation is easy to call, so healers can time their cures to it.\n- **Stunning Blaze:** a point-blank heat AE that stuns, roughly every **55 s**. It can kill in one hit, so melee joust it. MT healers stand as far from the MT as their range allows.\n- **Nether Field:** when hit, the boss can fire **Nether Bolt** back at the attacker. It disarms them (and damages their weapon), interrupts and stifles them, and makes them **immune to beneficial spells**, so they cannot be cured. That is why the MT stops all damage when Nether Cloud is coming: a bolt then would leave the cloud uncurable. Keep damage shields and small, frequent hits to a minimum.\n- **Getting stronger:** each add that dies makes the boss hit harder. Kill all four and it becomes very hard, maybe impossible, to heal through.\n- **Soul healing:** it heals every time a raider dies.\n\n## Setup\n\n- Bring a **strong MT**, **two off tanks** with steady groups (power regeneration helps), a main assist, plenty of **noxious cure potions** and **spare weapons** you can equip mid-fight. A brawler MT copes better with disarms than a warrior or crusader.\n- It has a short aggro range, so the raid can bunch up on the outermost ring of the centre room before the pull.\n\n## Tactics\n\n1. The **MT** runs straight in and tanks it near the middle of the room where it stands, turning it slightly to the left.\n2. At the same moment the two **off tanks** pull the **four adds** (void handlers) back to the raid, well away from the boss. The raid stays tightly together, as far from the boss as it can get.\n3. The adds wipe their hate lists, so the off tanks must grab them back fast.\n4. The main assist kills **two adds**. The off tanks just hold the other two, and **nobody touches them**.\n5. Everyone then moves to the boss. Use steady DPS with no burst and as little splash damage as possible. Keep a close eye on your hate: the boss must not get near the raid.\n6. The MT does as little damage as possible while still holding aggro.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ultaclypse",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Ultaclypse",
+        "https://eq2.fandom.com/wiki/Pentaclypse",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Palace_of_the_Ancient_One",
+        "https://eq2wire.com/2009/02/05/feb-5-game-update-notes/",
+        "https://eq2wire.com/2009/05/06/may-5-tuesday-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "A Void Annihilator",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/A_Void_Annihilator",
+      "strategy_md": "",
+      "sources": [
+        "https://eq2.fandom.com/wiki/A_Void_Annihilator"
+      ],
+      "name_confidence": "parse"
+    },
+    {
+      "primary_mob": "Anashti Sul",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Anashti_Sul_(PAO)",
+      "strategy_md": "The goddess of undeath and the final boss of The Shadow Odyssey, in **The Ancient's Abode**. The fight includes a ring event involving a **manta ray**, and it punishes anyone who lets their power run low.\n\n## The Room\n\n- **Energized crystals** can be harvested in her room, even in combat. An **energized crystal of the void** works two ways: carried in your bags it lets you affect void portals, and thrown at certain void creatures it breaks the void magic that shields them. It is temporary, no-trade and no-zone, with one charge.\n- **A Void Annihilator** is also found in The Ancient's Abode. It carries a **Nether Aura of Invulnerability**, and pets can attack it.\n- After the ring event is finished, a wipe to Anashti Sul no longer resets it.\n\n## Abilities\n\n- **The Ancient's Curse:** magic damage on one target. While it is on you, **every spell or combat art you start** releases **Ancient Vortex**, which hurts the whole raid. Stop acting until it is cured.\n- **Abyssal Monitor:** a warning that letting your power run too low will be a disaster. Several of her other effects drain power, so power regeneration and management matter throughout.\n- **Presence of the Void:** you lose more power on everything you cast, and power you spend is also taken from your health. Spells and combat arts can trigger interrupts, damage and a forced target clear.\n- **Abyssal Tempest:** a poison AE that hits harder up close. It interrupts, drains power over time and stops hostile spells, and can stun on beneficial casts and combat arts.\n- **Nether Mists:** a magic AE that hits harder up close and lowers crit chance and potency.\n- **Nether Tide:** a mental AE that interrupts, drains power and cuts haste.\n- **Cloak of Ancient Enchantments:** when hit, she may fire **Abyssal Strike** at the attacker. It can stun, stifle, or disarm them and lock their target, then punish further casts and combat arts.\n\n## Tactics\n\n- Bring plenty of **power regeneration**. Raiders hit by the Ancient's Curse stop casting and attacking until a healer cures it.\n- Ranged and healers stand back from her: Abyssal Tempest, Nether Mists and Nether Tide all hit harder close in.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Anashti_Sul_(PAO)",
+        "https://eq2.fandom.com/wiki/A_Void_Annihilator",
+        "https://eq2.fandom.com/wiki/Energized_crystal_of_the_void",
+        "https://eq2wire.com/2009/05/06/may-5-tuesday-hotfix/",
+        "https://eq2wire.com/2009/05/19/may-19-hotfix/",
+        "https://eq2wire.com/2009/10/07/october-7-update-notes/",
+        "https://eq2wire.com/2009/02/12/feb-12-update/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Pentaclypse",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Pentaclypse",
+      "strategy_md": "A Nether Beast at **The Nether Portal**, with four adds that are worth more alive than dead. The Nether Portal encounter is either Pentaclypse or **Ultaclypse**; both are fought the same way. It is a slow, steady, patient fight.\n\n## Mechanics\n\n- **Nether Cloud:** a curable noxious (poison) attack, roughly every **45-50 s**. It hits hardest within **10 m**, less to **15 m**, and least beyond that. It cuts crit chance and physical mitigation, and slows spell casting and reuse. Cure it within seconds: left on, it strips a tank's mitigation and they fall over. Its casting animation is easy to call, so healers can time their cures to it.\n- **Stunning Blaze:** a point-blank heat AE that stuns, roughly every **55 s**. It can kill in one hit, so melee joust it. MT healers stand as far from the MT as their range allows.\n- **Nether Field:** when hit, the boss can fire **Nether Bolt** back at the attacker. It disarms them (and damages their weapon), interrupts and stifles them, and makes them **immune to beneficial spells**, so they cannot be cured. That is why the MT stops all damage when Nether Cloud is coming: a bolt then would leave the cloud uncurable. Keep damage shields and small, frequent hits to a minimum.\n- **Getting stronger:** each add that dies makes the boss hit harder. Kill all four and it becomes very hard, maybe impossible, to heal through.\n- **Soul healing:** it heals every time a raider dies.\n\n## Setup\n\n- Bring a **strong MT**, **two off tanks** with steady groups (power regeneration helps), a main assist, plenty of **noxious cure potions** and **spare weapons** you can equip mid-fight. A brawler MT copes better with disarms than a warrior or crusader.\n- It has a short aggro range, so the raid can bunch up on the outermost ring of the centre room before the pull.\n\n## Tactics\n\n1. The **MT** runs straight in and tanks it near the middle of the room where it stands, turning it slightly to the left.\n2. At the same moment the two **off tanks** pull the **four adds** (void handlers) back to the raid, well away from the boss. The raid stays tightly together, as far from the boss as it can get.\n3. The adds wipe their hate lists, so the off tanks must grab them back fast.\n4. The main assist kills **two adds**. The off tanks just hold the other two, and **nobody touches them**.\n5. Everyone then moves to the boss. Use steady DPS with no burst and as little splash damage as possible. Keep a close eye on your hate: the boss must not get near the raid.\n6. The MT does as little damage as possible while still holding aggro.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Pentaclypse",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Pentaclypse",
+        "https://eq2.fandom.com/wiki/Ultaclypse",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Palace_of_the_Ancient_One",
+        "https://eq2wire.com/2009/02/05/feb-5-game-update-notes/",
+        "https://eq2wire.com/2009/05/06/may-5-tuesday-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Tythus Tinzok",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Tythus_Tinzok",
+      "strategy_md": "A healer-heavy fight at the top of a long spiral stair. Three AEs must be cured almost as they land, adds keep spawning, and a knockback can throw you down the stairs. Killing him opens the **third portal**.\n\n## Gear and Roster\n\n- Everyone needs about **40% critical mitigation**, high **heat and magic resistance** and good base mitigation.\n- Bring more healers than usual. **Every group** needs a healer with a **group arcane cure** and one with a **group elemental cure**. If you can, add someone with **Blade Dance** or **Tortoise Shell** for when the AE timers line up.\n- Bring a **monk** (or another feign-death class) and **arcane and elemental cure potions**.\n\n## Mechanics\n\n- **Voidslide** (about **30 s**): a crushing AE that hits harder up close, with a short stun and a knockback. It cannot be interrupted. Healers can cure it; potions cannot, because of the stun.\n- **Dark Flames of the Void** (about **45 s**): a heat AE that also drains power and cuts crit chance. Each group must cure it **in one tick**, or the group dies. With enough critical mitigation the damage is survivable.\n- **Dark Energy Flow** (about **45 s**): a magic AE that also drains power and lowers weapon damage and potency. Like Dark Flames, it must be group-cured in one tick.\n- **Translocation:** teleports a random raider up to about **20 m** away and stifles the people around them. If it hits you, wait for it to end before walking back into the raid.\n- **Cloak of Negative Energy:** a damage-shield proc that interrupts and debuffs the attacker. Heal through it.\n- **Adds:** void beasts keep spawning on a steady timer for the whole fight. A separate add sometimes comes out of the **portal** at the pull.\n- He heals whenever a raider dies.\n\n## Setup and Pull\n\n1. The raid climbs the stairs and gets into position on the **east side of the dais** without pulling him.\n2. A feign-death player waits **outside the raid** with an invite ready. They aggro Tythus, feign death, and rejoin at once. The reset despawns any void beasts gathered at the foot of the stairs. Without this trick, adds pour down the stairs while you set up.\n3. The **MT** pulls him the moment he respawns and holds him still in the tank spot.\n4. If a portal add comes, a brigand, monk or bruiser drags it to the OT and the DPS, where AE kills it.\n\n## Positioning\n\n- Call the **Voidslide** timer reliably. Before each one, everyone gets their back against the **spike on the central dais** so the knockback cannot throw them across the room or down the stairs.\n- **MT healers** stand at the bottom of the dais, backs to it. **DPS** and their healers stand under the **top spike**.\n- The **OT** waits in front of the MT healers to intercept each add and tanks it up at the top spike. Between Voidslides the OT turns the add so DPS can hit its back.\n\n## DPS\n\n- When an add is up, **all DPS kill the add**. Otherwise, use ranged attacks on Tythus.\n- Kill the adds fast. If they pile up, you will almost certainly wipe.\n- Once the timers are solid, melee can joust in between Voidslides.\n- When the AE timers line up, DPS cure their own arcane: a second tick can kill them.",
+      "sources": [
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Tythus_Tinzok",
+        "https://eq2.fandom.com/wiki/Tythus_Tinzok",
+        "https://eq2wire.com/2009/02/05/feb-5-game-update-notes/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Xythus Davian and Xythus Aransta",
+      "other_mobs": [
+        "Xythus Aransta"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Xythus_Davian",
+      "strategy_md": "The first fight in the zone: two Shadowed Men on the **Island of the Xythus**, fought one at a time. It is an easy fight once you have the amulet, as long as the cursed raider stops attacking.\n\n## Before the Pull\n\n- **Required:** one raider equips a **void energized amulet of crystallization**, the reward from the quest **Frozen Out of Time** in the Moors of Ykesha. That quest needs **30,000 faction** with the **Survival Accord**. One amulet is enough for the raid.\n- Clear the **void rippers** on the first floor first.\n\n## How It Works\n\n1. The amulet holder uses it on **Xythus Aransta** or **Xythus Davian**. Its **Crystalline Stasis** seals that one in crystal. It has a **1 s** cast and a **40 s** reuse, and lasts about **5 minutes**.\n2. The other Xythus flies across the zone to the raid. One tank picks it up and the raid kills it.\n3. Once it is dead, move to the frozen one and let the **tank break the ice**. Then fight it the same way.\n\n## Mechanics\n\n- **Curse (Negative Flux, Davian):** one raider gets a curse warning. While cursed, **every spell or combat art they start** sets off **Negative Tempest**, which hits the raid and drains power. The cursed player **stops attacking at once**, and healers cure it as fast as they can. It is an easy cure.\n- **Xythian Storm:** a magic AE, curable as arcane, that hits harder within **10 m** and **15 m**. It is easy to heal through, but curing it lets people do more damage.\n- **Negative Fluxstorm (Davian):** a magic AE that hits harder up close and lowers physical and arcane mitigation.\n- **Cloak of Negative Energy:** a damage-shield proc that interrupts and debuffs the attacker.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Xythus_Davian",
+        "https://eq2.fandom.com/wiki/Xythus_Aransta",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Xythus_Davian",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Xythus_Aransta",
+        "https://eq2.fandom.com/wiki/Void_energized_amulet_of_crystallization",
+        "https://eq2.fandom.com/wiki/Frozen_Out_of_Time",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Palace_of_the_Ancient_One"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Absatalius",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Absatalius",
+      "strategy_md": "A skeleton in **The Summoner's Laboratory**. One tank and single-target DPS can handle him, as long as the noxious is cured.\n\n## Setup\n\n- He spawns after about **3-4 raiders** have gone through the portal from the Switchmaster's room.\n- Drag him to the **top-left wall** and tank him there.\n- Bring **noxious (poison) cure potions**.\n\n## Mechanics\n\n- **Nether Cloud** (about **35 s**): a curable noxious attack on the whole raid. It hits hardest inside **10 m**, less to **15 m**, and least beyond that. It cuts crit chance and physical mitigation and slows casting and reuse. **Cure it fast**, or DPS and tanks will die. Melee joust out to at least the minimum distance when it comes.\n- **Stunning Blaze:** a heat AE that stuns. It can be interrupted and is not a big worry.\n- **Abyssal Link:** when hit, he can knock the attacker back, interrupt them, and hit them with magic damage over time.\n- He heals whenever a raider dies.\n\n## After the Kill\n\nHave a monk feign death as soon as he dies, to get up the stairs that lead to the next fight.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Absatalius",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Absatalius"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

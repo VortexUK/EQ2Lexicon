@@ -1,0 +1,75 @@
+{
+  "zone_name": "Ravenscale Repository",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Ravenscale_Repository",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ravenscale_Repository",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Hulking Drachnid Prototype",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Hulking_Drachnid_Prototype",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Hulking_Drachnid_Prototype",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ravenscale_Repository"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Head Archivist R'Jhere",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Head_Archivist_R'Jhere",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Head_Archivist_R'Jhere",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ravenscale_Repository"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Pillar of the Implacable",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Pillar_of_the_Implacable",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Pillar_of_the_Implacable",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ravenscale_Repository"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Noyle the Essence-Weaver",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Noyle_the_Essence-Weaver",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Noyle_the_Essence-Weaver",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ravenscale_Repository"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ravenscale Protectorate",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ravenscale_Protectorate",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ravenscale_Protectorate"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "T'Lon the Powermonger",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/T'Lon_the_Powermonger",
+      "sources": [
+        "https://eq2.fandom.com/wiki/T'Lon_the_Powermonger",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ravenscale_Repository"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "zone_name": "Zarrakon's Abyssal Chamber",
+  "overview_md": "A single-boss x4 raid zone from The Shadow Odyssey, home to **Zarrakon**, a void-touched vampire dragon.\n\n## Getting In\n\n- The entrance is in **Loping Plains**, at the **Somborn cemetery**: the Mistmoore entrance, which also leads to Evernight Abbey, Mistmyr Manor and Ravenscale Repository.\n\n## Lockout\n\n- Persistence: **2 days 20 hours** minimum before it can be released, **7 days** maximum. At launch it was **3 days** minimum and **5 days** maximum; Game Update 51 (March 2009) brought it to the current values.\n- Cooldown: **30 minutes**.\n\n## Layout\n\n- One encounter: Zarrakon waits in the **centre of the zone**.\n- The zone door is about **20 m** from the fight, so raiders who die can revive outside and run back when no rezzes are available.\n\n## Difficulty\n\nAmong the expansion's raid targets, Zarrakon sits just above the final named of Palace of the Ancient One and below most of Ykesha's Inner Stronghold. Some raiders rated him slightly easier than the Palace finale.\n\n## Raid-Wide Notes\n\n- Since Game Update 51, other TSO raid zones drop **void shards** (two per instance), but Zarrakon does not.",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Zarrakon's_Abyssal_Chamber",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Zarrakon's_Abyssal_Chamber",
+    "https://eq2.fandom.com/wiki/Zarrakon",
+    "https://everquest.allakhazam.com/wiki/eq2_mob:Zarrakon",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2wire.com/2008/11/17/tso-raid-zones-by-difficulty/",
+    "https://eq2wire.com/2009/03/31/game-update-51/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Zarrakon",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Zarrakon",
+      "strategy_md": "A technical, multi-tank fight. Two kinds of curse pull people away from the dragon, so tanks must swap on the fly and everyone has to watch their own detrimental effects.\n\n## Raid Setup\n\n- Build **4 groups around a tank** each. A typical group: **1 tank**, **2 healers** of different types (for example a druid and a cleric), **1-2 power regenerators** (for example a bard and an enchanter) and **1-2 DPS**.\n- Two regen classes per group is best so every group keeps enough power. A group without two can lean on group power-proc gear.\n- Every group must be able to handle a wraith and pick up Zarrakon if needed. Put the weakest healer in the group whose tank is least likely to end up on the dragon.\n- Bring **cure poison** potions.\n\n## Pull and Positioning\n\n- The tank runs straight to the **back wall**, then hooks **left**.\n- AE avoidance helps with Squall of Darkness and Tail Lash during the pull.\n- DPS hold damage and debuffs until he is in place. He is a caster, so positioning him can be awkward for raids not used to it.\n\n## Abilities\n\n- **Melee:** crushing.\n- **Squall of Darkness** (about every **30-35 s**): unless you have a very large health pool, joust beyond **10 m**.\n- **Tail Lash:** cone AEs to his front and rear. Stand on his **sides**.\n- **Vampiric Vortex**, **Wing Buffet**, **Ydalian Curse** and **Ydalian Retribution**. Squall of Darkness, Vampiric Vortex and both Ydalian spells drain power.\n- He **heals himself about every 3 minutes**.\n\n## Mark of Darkness and the Wraiths\n\n- At intervals raiders receive **Mark of Darkness**, an incurable detrimental with a skull-and-crossbones icon.\n- While marked, you **cannot damage Zarrakon**. Nor can you cure, heal or help anyone who is not marked.\n- Marked players must kill a **Mystmerian Wraith** (a lich) **as fast as possible**. If several wraiths are alive at once, the raid is hit by **Mystmerian Burst**, an elemental effect.\n- The mark falls off when you die, but the wraiths re-apply it to a resurrected player within **3 seconds**, so they can rejoin their group's fight.\n\n## Bloodcurses\n\nFrom time to time **two players** each receive a bloodcurse. Each colour has its own pool in the room:\n\n- **Chilling Bloodcurse** gives **purple vision** (ultravision). Get into and back out of the **purple pool** within **25 s**.\n- **Spiteful Bloodcurse** gives **red vision** (infravision). Get into and back out of the **red pool** within **10 s**. Its icon shows a 25-second timer, but the curse ends after 10.\n\nIf either runner fails, the **raid wipes**. Know where both pools are before the pull.\n\n## Tanking\n\n- Tanks pick up each wraith as it spawns.\n- When the tank holding Zarrakon is marked or bloodcursed, another tank takes the dragon at once. Clear tank communication is essential.\n\n## DPS\n\n- Kill the wraith first, then return to Zarrakon.\n- The faster the dragon dies, the easier the fight.\n\n## Summary\n\nThe fight is not hard. Watch your detrimentals, know where to run, and do your own job.",
+      "sources": [
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Zarrakon",
+        "https://eq2.fandom.com/wiki/Zarrakon",
+        "https://eq2wire.com/2009/03/31/game-update-51/",
+        "https://eq2wire.com/2009/05/06/may-5-tuesday-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

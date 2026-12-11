@@ -84,6 +84,10 @@ overwritten. The HTTP cache (`scripts/dev/.eq2i_cache/`) is gitignored. The
 export → agent → apply polish passes for strategy text are described in
 [docs/runbooks/raid-strategy-agent-polish.md](../docs/runbooks/raid-strategy-agent-polish.md).
 
+```powershell
+uv run python scripts/dev/apply_zone_content.py --dry-run       # researched data/raids/content/**/*.json → boss lists (additive), strategies, overviews
+```
+
 ## Dev helpers
 
 ```powershell

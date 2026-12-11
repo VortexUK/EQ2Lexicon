@@ -1,0 +1,136 @@
+{
+  "zone_name": "Ward of Elements",
+  "overview_md": "An x2 raid zone added to The Shadow Odyssey in Game Update 51 (March 2009) and built for a 12-person raid that has not yet collected much raid gear. It was aimed at players with full Adept III spells, an epic weapon, decent jewellery and tier 2 void shard armour, and it fills the gap between heroic dungeons and x4 raiding.\n\n## Getting In\n\n- The entrance is in **Lavastorm** and is not inside another zone. Take the elevator in the **Hollow Tower**, in front of the **Deep Forge**, down to its lowest level; a lever works the lift.\n- Access comes from a long questline with the Order of Flames that starts on the docks with **Pyrissa Flamecog**. Once one raid member has finished it, that player can walk through the barrier and zone the whole raid in.\n\n## Layout and Boss Order\n\n- **Everdark Garrison** - **Imperator Ignus**, usually the first kill. Take the right-hand path from the entrance, then the room on the right.\n- **Ward of Wind and Frost** - **Gelidus Ventus**.\n- **Ward of Floods and Storms** - **Khost Alur**.\n- **Ward of Earthen Might** - **Digg**.\n- **Ward of Fire and Flame** - **Dayakara**.\n- **The Totality of Knowledge** - **Benach Aglebar**, an optional fight that appears at the end of a ring event.\n- **Atrium of Elements** - **Captain Grush**.\n- **The Edifice of Absolution** - **Aiden**, the last room and the final boss.\n\nSix of the bosses can be fought in any order. The zone quest **Out of Her Element...** (from Farminh Al'Ladar in Najena's Dungeon) wants them in a fixed order, though: **Gelidus Ventus, Khost Alur, Digg, Dayakara, Captain Grush, Aiden**. Killing the first four out of sequence breaks the quest for that run.\n\nMost raids start with the first three named (Imperator Ignus, Gelidus Ventus, Khost Alur), work up to five kills as their tier 3 pieces arrive, and clear the zone once they are better geared. Khost Alur is the first real gear check.\n\n## Najena\n\n- **Najena** appears around the zone with hints, and spawns after Aiden dies. Talk to her to finish the zone quest.\n- Clearing the zone is what unlocks **Munzok's Material Bastion**: Aiden gives the charm needed for that x4 zone.\n\n## Mender\n\nAn anvil at **-265, -383, 178** in the Ward of Fire and Flame, on the right behind Dayakara, repairs armour for a fee. It can be used before Dayakara dies: clear the trash, keep to the right side of the room and click it without getting close to her.\n\n## Raid Setup\n\nA suggested makeup for the two groups:\n\n- **Group 1:** a plate tank (AE taunts help), a shaman, an enchanter, a bard, and a second healer or a strong DPS.\n- **Group 2:** a druid or cleric and a good off tank (brawlers do well).\n\n## Loot\n\nEach boss drops tier 3 void shard armour molds for one slot:\n\n| Boss | Slot |\n|---|---|\n| Imperator Ignus | Boots |\n| Gelidus Ventus | Gloves |\n| Khost Alur | Helm |\n| Digg | Chest |\n| Dayakara | Legs |\n| Benach Aglebar | Boots or gloves |\n| Captain Grush | Forearms (the only piece that costs no void shards) |\n| Aiden | Shoulders and cloaks |\n\nThe elemental bosses also drop **encrusted essences**, which unpack into stackable elemental gems so they can be split between players.",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Ward_of_Elements",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ward_of_Elements",
+    "https://eq2wire.com/2009/03/31/game-update-51/",
+    "https://eq2wire.com/2009/04/29/new-x2-raid-zone/",
+    "https://eq2wire.com/2009/09/25/miraguls-planar-shard/",
+    "https://eq2wire.com/2009/04/03/x2-and-x4-on-47/",
+    "https://eq2wire.com/2009/04/21/update-notes-tuesday-april-21/",
+    "https://eq2.fandom.com/wiki/Out_of_Her_Element...",
+    "https://eq2.fandom.com/wiki/Dayakara"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Imperator Ignus",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Imperator_Ignus",
+      "strategy_md": "The first named and one of the easiest fights in the zone. Imperator Ignus, the General at Arms, stands at the back of his room with **six Darkmaul trainees**, all ^^^. Kill the adds, then him.\n\n## Setup\n\n- Gather the raid on the **stairs** that lead into the room. The encounter **resets** if someone standing on the steps draws aggro, so the whole raid must come into the room on the pull.\n- Ward and buff the **MT** before the pull.\n\n## Tactics\n\n1. The **MT** charges in, grabs a trainee and runs to the **star on the floor** in the middle of the room. Encounter and AE taunts lock in aggro on the whole group, and Ignus follows.\n2. Turn every mob so its **back is to the raid**, in case they have frontal AEs.\n3. A healer stays on the MT. Everyone else follows the **main assist** through the trainees one by one.\n4. Once the adds are dead, the main assist moves to Ignus and the raid burns him down. After the adds it is a plain tank and spank.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Imperator_Ignus",
+        "https://eq2.fandom.com/wiki/Ward_of_Elements",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Imperator_Ignus",
+        "https://eq2wire.com/2009/09/26/zone-strategy-the-ward-of-elements-1/",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ward_of_Elements"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Digg",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Digg",
+      "strategy_md": "Digg, a corrupted earth elemental, sits on an island above a bottomless pit. Floating bridges lead to three totems: a **badger**, a **mushroom** and a **snake**. The fight comes down to standing exactly behind him and having runners bring the right totem when he calls for it.\n\n## Getting There\n\n- Each bridge is raised by clicking a **small gold bar** on the ground in front of it. Raise the south bridge, then cross to Digg's island and raise the west bridge, skirting the island's edge. His aggro range is small.\n- The bridges are floating stones. Keep to the middle and keep moving and you will not slip between them. Jumping is not needed.\n\n## Positioning and Pull\n\n- Stack the whole raid on the **last stone of the west bridge**, beside the snake totem's spawn point.\n- On the pull the **MT** runs in and the raid runs past to stand **right against his back**. The MT then takes a couple of steps forward so he turns with his back to the raid and faces roughly the way he started.\n- His **frontal AE covers 180 degrees**. Anyone a few feet back or off to one side is hit and dies fast, so stand tight on his tail.\n- Only the MT does damage at first, until aggro is set.\n\n## Mechanics\n\n- **Orange dome:** from time to time he raises a bright orange dome around himself. When it bursts, anyone outside is thrown across the pit and badly hurt. Thrown onto the solid ground around the island, you die. A raid tight on his back is inside it.\n- **Trauma:** he keeps putting trauma on the raid, and it kills fast. Have **trauma cures** ready.\n- **Totem calls:** every **30-45 s** he shouts **BADGER**, **MUSHROOM** or **SNAKE** in the Language of the Dust. Badger dominates from 100% to about 80%, mushroom to about 50% and snake to about 20%. Below that he picks at random, with one or two calls at a time.\n  - **Badger** (east bridge): damage is reflected back at whoever deals it and can stun or stifle them. **Stop all DPS** until the runner calls \"Badger down\".\n  - **Mushroom** (north bridge): an incurable poison DoT that stacks up to **five** times. Keep DPSing and turn on melee auto-attack, priests and mages included.\n  - **Snake** (west bridge): a very fast self-heal. The snake totem at his feet buffs everyone near it, so their attacks can proc a debuff that stops the heal. Everyone auto-attacks and DPS goes all out.\n\n## Runners\n\n- Pick **three runners**: primary, secondary and backup. The backup steps in if a runner falls into the pit and cannot be revived. Runners can DPS between runs.\n- A runner raises the bridge for the totem called, crosses, picks it up and drops it **at Digg's feet**. Stay on the bridges; never set foot on the main ground.\n- If two runners raise **different bridges**, all the other bridges drop and the totems despawn, so runners watch each other.\n- Carrying the **badger** totem makes you immune to the dome's knockback. Carrying the **mushroom** or **snake** totem does not, so get inside the dome before it bursts.\n- A **featherfall** cloak lets a runner who is knocked off float down to a bridge.\n- From **60%**, both runners fetch the **snake** every time they can without waiting for the call, timing each run between domes. Every snake dropped helps stop his heals.\n\n## Tank and Raid Movement\n\n- The **MT** turns Digg away from the runners: **two steps left** when badger is called and **two steps right** for snake. The raid moves with him to stay on his tail.\n- At **55%**, use the raid's big cooldowns and push him down as fast as possible. Ranged can step back a little if they stay fully behind him and get back inside the dome in time.\n- At **30%**, the calls go random. Be ready to stop on badger and resume when it is down.\n\n## Resurrections\n\nTo rez, turn **back-to-back with Digg**, or the target stands up in front of him and dies at once. People being rezzed must not run out in front of him.\n\n## Known Issue\n\nAfter a failed attempt, some raiders may be unable to see or target Digg. Zoning out to Lavastorm and back fixes it.",
+      "sources": [
+        "https://eq2wire.com/2009/09/26/zone-strategy-the-ward-of-elements-digg/",
+        "https://eq2.fandom.com/wiki/Digg",
+        "https://eq2wire.com/2009/04/03/can-you-digg-it/",
+        "https://eq2.fandom.com/wiki/Ward_of_Elements",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ward_of_Elements"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Benach Aglebar",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Benach_Aglebar",
+      "strategy_md": "An optional fight. Benach Aglebar is not needed to finish the zone, and the ring event before him can drag on for a raid without much AE damage.\n\n## Ring Event\n\n- A **line on the floor** separates the room from the stairs. Stack the raid **just in front of the line** while the tank pulls the books.\n- The books come in **two groups**, a mix of ^^, ^^^ and x2 mobs. Once both are dead, two more groups spawn, for **three waves** in all.\n- If the raid stays in front of the line, the next wave does not aggro straight away. Use the gap to heal, rez and rebuff before pulling it.\n- If anyone steps onto the line or up the stairs, the event breaks and resets. Leaving the room also resets the books.\n\n## Benach\n\n- After the third wave Benach spawns and attacks a second or two later.\n- He **knocks players back**. The tank holds him with their **back to a wall in one of the far corners**, because a tank knocked too far can reset him. The rest of the raid moves into the room and burns him.\n- When he talks about **poison, cold** and the like, he puts a very nasty **DoT on the tank**. Cure it as fast as possible.\n- During the fight he calls in a large pack of **spectral tomes** more than once. Be ready to AE them down.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Benach_Aglebar",
+        "https://eq2.fandom.com/wiki/Ward_of_Elements",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ward_of_Elements"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Aiden",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Aiden",
+      "strategy_md": "The final boss: Aiden, a corrupted elder elemental dragon, in the last room of the zone. The fight is a race between your DPS and your supply of boulders. Runners must block five portals so that fewer adds come through each time he takes off.\n\n## The Arena\n\n- **Five portals** ring the arena. Over the wall is a ring of rock (the \"beach\") where **boulders** are harvested, and beyond it a pool of lava with **fire tornadoes**. Jumping into one flings you back up into the arena.\n- Land **dead centre** on a tornado for the full bounce. If you miss, a few portals on the outer edge of the pool can be clicked to get back to the beach. The tornadoes' **Smoldering Updraft** gives in-combat run speed, slow fall and glide.\n- Slow fall of any kind (Fae fall, a featherfall cloak) makes the trip much easier.\n\n## Rock Runners\n\n- Pick at least one **dedicated runner**. Wizards and warlocks suit it: a pure damage dealer is the easiest role to spare in a two-group raid. Runners wait on the top edge of the room, ready to go. Jumping down **before the pull** just teleports you back into the room.\n- Aiden also **banishes** a raider to the beach from time to time. That player harvests a boulder and returns on a tornado.\n- **Carrying two:** you can hold only one boulder in your bags. Harvest one, drag it to a hotbar and click it to set it on the ground. Harvest a second into your bags, then click the first and carry it like a house item. Right-click to move the camera so you don't drop it by mistake.\n- Set a boulder **in front of a portal** to block it. A boulder in a portal is destroyed once adds come, and one boulder cannot block every wave, so runners keep going all fight.\n- Block the **poison (green) portal** first: its noxious detrimental is the worst of the five.\n\n## Tanking and Positioning\n\n- The **MT** holds Aiden **where he stands**, back to the wall, facing into the room.\n- The raid fights from the **side**. **Never stand behind him:** his tail swipe throws people around. He has no frontal attack.\n\n## Flight Phase\n\n- Every so often he **flies up**. He cannot be damaged in the air, and every **unblocked portal** fires a beam and spawns a large linked group of adds.\n- The **beams kill**. Do not stand in front of a portal when he lifts off.\n- Adds stay after he lands. Burn them while he is airborne and go back to Aiden when he lands, using AEs on any adds still up.\n- If adds spawn, the tank picks them all up and stays on Aiden while an **off tank** and their group burn the adds down.\n\n## Other Mechanics\n\n- **Dreamtime Narrative:** cuts the target's damage by about a third and stifles, dazes and roots them.\n- He hits extremely hard. Healers stay on the MT, cursed raiders mostly have to wait it out, and everyone **cures their own elemental detrimental**.\n- A **coercer** in the raid helps keep healers and the MT in power.\n\n## Pace\n\nIf DPS is too slow, the boulders run out, about **10 minutes** in, and the adds take over. Keep the burn going whenever he is on the ground. Najena appears when he dies.",
+      "sources": [
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Aiden",
+        "https://eq2.fandom.com/wiki/Aiden",
+        "https://eq2.fandom.com/wiki/Ward_of_Elements",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ward_of_Elements",
+        "https://eq2wire.com/2009/04/07/april-7-hotfix/",
+        "https://eq2wire.com/2009/04/08/april-8-hotfix/",
+        "https://eq2wire.com/2009/04/14/update-notes-tuesday-april-14-2009/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Gelidus Ventus",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Gelidus_Ventus",
+      "strategy_md": "Gelidus Ventus, the Tempest, is a tank and spank that hits hard. What makes it hard is the room: huge fans along the walls blow players around, and anyone the fans can see risks **Ice Fall**.\n\n## Positioning\n\n- The room alternates **large wall fans** with sections of **solid wall**. Go to the first solid wall on the **left**.\n- The **raid** stacks at the left end of that wall, backs into the corner, facing the tank. The **MT** holds Gelidus at the right end of the same wall.\n- Set melee up where the boss will be parked, so **nobody has to move** once the fight starts.\n\n## Mechanics\n\n- **Ice Fall:** stepping out of the corner, towards the tank or out into the room, gets you hit by elemental ice from the fans. It will probably kill you and can hit others too. Any line of sight between you and a fan during Ice Fall is enough, and his **knockback** can push people into the open.\n- **Blast of Sleet** (about every **20 s**): a cold frontal or short-range AE. Heal and cure through it.\n- **Elemental detrimental:** cure it at once, ideally with **elemental cure potions** (group cures are too slow). Cure the MT straight away; everyone else cures themselves.\n- **Disarm:** now and then you are disarmed. Keep attacking until it wears off.\n- He uses **cold** damage, so cold resist helps.\n\n## Tactics\n\n- Two healers per group is a comfortable setup.\n- Stay in your spot, cure fast and burn him down. If everyone holds position, this is one of the easier fights in the zone.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Gelidus_Ventus",
+        "https://eq2.fandom.com/wiki/Ward_of_Elements",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Gelidus_Ventus",
+        "https://eq2wire.com/2009/09/26/zone-strategy-the-ward-of-elements-1/",
+        "https://eq2wire.com/2009/04/03/can-you-digg-it/",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ward_of_Elements"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Dayakara",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Dayakara",
+      "strategy_md": "Dayakara, a fire elemental, is an endurance fight against a steady stream of ^^^ **burning demon** imps. Two tanks split the work: one holds Dayakara, the other collects the adds. A few chosen DPS stay on her while the rest keep the adds under control.\n\n## The Room\n\nAs you enter there are **alcoves** to the immediate left and right and a **bridge** straight ahead, with Dayakara beyond it. Fighting on the bridge or where she stands causes line-of-sight trouble: adds end up in the lava or under the bridge, where they cannot be targeted.\n\n## Setup\n\n- The **OT** pulls Dayakara into the **alcove on the immediate left**, facing away from the raid. The OT must stay in sight of the healers and must not let her clip into the wall.\n- The **MT** stands in the **centre of the room** and picks up every add.\n- **OT healers** keep the OT alive and group-cured; **MT healers** do the same for the MT.\n- The MT should be careful with **AE taunts** so Dayakara is not pulled off the OT.\n\n## Mechanics\n\n- **Adds** spawn from the start, roughly every **14 s**. The MT can hold three or four; more than five overwhelms the MT and the MT healers.\n- At **30%** she starts summoning more adds at a time.\n- She has a **Volcanic Fury** buff that adds heat and slashing damage; wards help absorb it.\n\n## Tactics\n\n1. The raid leader names **one or two high-DPS scouts** who stay on Dayakara for the whole fight.\n2. Everyone else follows the **main assist**, who switches between adds and Dayakara as needed.\n3. From **40%**, the main assist clears every add so none are left when she reaches 30%.\n4. At **30%**, the leader puts **one to three more** strong DPS on Dayakara, and the main assist stays mostly on adds until she dies.\n\nSustained DPS matters more than burst. A raid that already outgears the zone can tank her where she stands, burn her with everyone and kill the adds with AEs afterwards. Raids in tier 2 armour with epic weapons should use the split plan above.",
+      "sources": [
+        "https://eq2wire.com/2009/09/26/zone-strategy-the-ward-of-elements-dayakara/",
+        "https://eq2.fandom.com/wiki/Dayakara",
+        "https://eq2.fandom.com/wiki/Ward_of_Elements",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ward_of_Elements",
+        "https://eq2wire.com/2009/05/26/gu52-now-on-test-update-notes/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Captain Grush",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Captain_Grush",
+      "strategy_md": "A long tank and spank. Captain Grush stands in the middle of his room with **two x2 eternal mauls** and shifts his resists during the fight. The skill is in jousting his AE and curing his curse.\n\n## Setup\n\n- **Heals and ranged DPS** stand at **maximum range**. His AE does less damage the further away you are.\n- Bring **curse cures**.\n- The orbs that drop around the zone are meant for this fight, but each must be equipped to use, so most raids skip them.\n\n## Mechanics\n\n- **AE** on a **45 s** timer, weaker with distance.\n- **Resist shifts:** he changes which damage types he resists as the fight goes on.\n- **Curse:** blocks combat arts or stuns, and keeps the victim **disarmed** until it is cured.\n\n## Tactics\n\n- **Melee joust:** about **35 s** in close using combat arts, then about **10 s** out of range for the AE.\n- Keep everyone's power up and **burn slowly**; this is a long fight.\n- Cure the curse quickly so the target can fight again.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Captain_Grush",
+        "https://eq2.fandom.com/wiki/Ward_of_Elements",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ward_of_Elements"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Khost Alur",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Khost_Alur",
+      "strategy_md": "Khost Alur, a corrupted elder water elemental, is the fight that separates a raid ready for the rest of the zone from one that is not. It tests critical mitigation, arcane curing and positioning around three towers.\n\n## Clearing the Room\n\n- Clear every mob in the room before pulling. The **Najenaar hydroblights** and **Najenaar souselords** come in linked pairs, hit very hard and have nasty AEs. Pet-pull them down the tunnel out of the room and turn them away from the raid. The **Najenaar tempestcallers** are not linked to Khost and are easy.\n- The **water** in the middle of the room is electrified and hurts every few seconds. Hug the wall and use the rocks to jump across.\n\n## Positioning\n\n- There are **three towers**: one on the entrance side of the room, and two across the water at the far end beyond Khost.\n- The raid stacks **between the two far towers**, near the rock pile.\n- Leave one player near the entrance-side tower so all three can be watched.\n- The **MT** keeps their **back to a solid object** (the rock wall works) so his knockback, which can throw a tank 60-70 feet, cannot carry them out of heal range.\n\n## The Towers\n\n- On the pull, and from time to time after, a message says energy is surging through the towers. Each tower may then change. One stays **dark**, one has **lightning** running down it (magic), and one gives off **purple pulses** (mental).\n- Khost takes no damage away from an active tower (near a dark one he is stoneskinned). A caller says which far tower is lit brightest, and the MT pulls him there. A brighter tower means he deals more damage but also takes more.\n- Once he is beside an active tower, leave him there until he dies.\n\n## Mechanics\n\n- **Overload:** roughly every **20 s** he buffs himself to add magic or mental damage (matching the tower) to his hits. The buff stacks the longer he stays at one tower.\n- **Arcane detrimental:** it goes out on the raid at the same time. It lowers mitigation against that tower's damage type and hurts when you take that type. It is curable. Everyone except the MT cures their own with **arcane cure potions**; two or three stacks will kill you. Mages in the MT group cure the tank to spare the healers.\n- The **MT is cursed** from time to time; **water breathing** reduces the effect.\n\n## Tactics\n\n- The MT wears every piece of **critical mitigation** gear and every survivability buff available.\n- Assassins and rangers keep **Noxious Enfeeblement** on him all fight, and the raid debuffs him as much as it can.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Khost_Alur",
+        "https://eq2.fandom.com/wiki/Ward_of_Elements",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Khost_Alur",
+        "https://eq2wire.com/2009/09/26/zone-strategy-the-ward-of-elements-1/",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Ward_of_Elements"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

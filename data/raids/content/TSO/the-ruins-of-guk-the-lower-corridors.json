@@ -1,0 +1,97 @@
+{
+  "zone_name": "The Ruins of Guk: The Lower Corridors",
+  "sources": [
+    "https://eq2.fandom.com/wiki/The_Ruins_of_Guk:_The_Lower_Corridors",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Krell Vruup",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Krell_Vruup",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Krell_Vruup",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "A Basalt Gargoyle",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/A_Basalt_Gargoyle",
+      "sources": [
+        "https://eq2.fandom.com/wiki/A_Basalt_Gargoyle"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Aruze Vleese",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Aruze_Vleese",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Aruze_Vleese",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Hoptor Thagglor",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Hoptor_Thagglor",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Hoptor_Thagglor",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Gorscha Gahh",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Gorscha_Gahh",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Gorscha_Gahh",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "A Reanimated Hand",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/A_Reanimated_Hand",
+      "sources": [
+        "https://eq2.fandom.com/wiki/A_Reanimated_Hand",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Furdip",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Furdip",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Furdip",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "King Vroak Vriipp",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/King_Vroak_Vriipp",
+      "sources": [
+        "https://eq2.fandom.com/wiki/King_Vroak_Vriipp",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

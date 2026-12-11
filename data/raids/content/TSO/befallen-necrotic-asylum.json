@@ -1,0 +1,65 @@
+{
+  "zone_name": "Befallen: Necrotic Asylum",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Befallen:_Necrotic_Asylum",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Necrotic_Asylum",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Captain Hamyr",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Captain_Hamyr",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Captain_Hamyr",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Necrotic_Asylum"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Vauth the Suffragan",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Vauth_the_Suffragan",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Vauth_the_Suffragan",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Necrotic_Asylum"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Coagulation of Flesh and Evil",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Coagulation_of_Flesh_and_Evil",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Coagulation_of_Flesh_and_Evil",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Necrotic_Asylum"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Wilhelm Horrorbile",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Wilhelm_Horrorbile",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Wilhelm_Horrorbile",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Necrotic_Asylum"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Dread Exarch Mordek",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Dread_Exarch_Mordek",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Dread_Exarch_Mordek",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Necrotic_Asylum"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

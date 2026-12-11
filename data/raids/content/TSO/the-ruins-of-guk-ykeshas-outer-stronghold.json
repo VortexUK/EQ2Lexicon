@@ -1,0 +1,64 @@
+{
+  "zone_name": "The Ruins of Guk: Ykesha's Outer Stronghold",
+  "sources": [
+    "https://eq2.fandom.com/wiki/The_Ruins_of_Guk:_Ykesha's_Outer_Stronghold",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Trogoldon Greck",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Trogoldon_Greck",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Trogoldon_Greck"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Mrogold Minosk",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Mrogold_Minosk",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Mrogold_Minosk"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Gruuper Groo",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Gruuper_Groo",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Gruuper_Groo"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ferhustr Frupdor",
+      "other_mobs": [
+        "Lunchmeat"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ferhustr_Frupdor",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ferhustr_Frupdor",
+        "https://eq2.fandom.com/wiki/Lunchmeat_(Named)"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Zraxth",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Zraxth",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Zraxth",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

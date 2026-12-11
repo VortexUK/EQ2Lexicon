@@ -1,0 +1,118 @@
+{
+  "zone_name": "Ykesha's Inner Stronghold",
+  "overview_md": "An x4 raid zone from The Shadow Odyssey: the raid wing of the Ruins of Guk, home of the troll Warlord Ykesha.\n\n## Getting In\n\n- Travel to the **Moors of Ykesha**, then take the balloon from **Firmroot Moot** to the **Entrance of Guk**.\n- The Moors are reached by airship from The Sinking Sands, or by druid ring and mage spire portals.\n\n## Lockout\n\n- Persistence: **2 days 20 hours** minimum before it can be released, **7 days** maximum.\n- **30 minute** cooldown.\n\n## Named and Where They Stand\n\n1. **Field General Uktap** - The General's Quarters, with his officers **Takla** and **Ykulka**.\n2. **Tyrannus the Dark** - The Tyrant's Dark Chamber.\n3. **Strange Stalker** - not placed: it wakes when someone climbs to the upper floor and then joins your next fight.\n4. **Kultak the Cruel** - The Training Grounds.\n5. **Ykesha** - Ykesha's Throneroom, with four froglok named and two bodyguards.\n\nAt launch the first named here was rated mid-pack against the other Shadow Odyssey raid targets. The rest of the zone was rated harder than everything else in the expansion, Zarrakon included, and Ykesha was held to be the hardest mob in the game.\n\n## Raid-Wide Notes\n\n- **Ykeshan Warbeads:** **Ykeshan footsoldiers** drop them during the Field General Uktap encounter, and they show up again in the Ykesha fight. They are no-trade with unlimited charges (2.25 s cast, 7 s recast) and remove **Ykesha's Warcurse**. Every raider needs a set before the final fight.\n- **Stalker trigger:** when someone reaches the upper floor (about four ramps up) the zone shows **\"You hear a strange slithering sound.\"** The Stalker then spawns on top of the raid at the next pull, so make that pull an easy one.\n- **Ykeshan researchers** among the trash can be stunned, stifled and mezzed.",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Ykesha%27s_Inner_Stronghold",
+    "https://everquest.allakhazam.com/wiki/EQ2_Zone:Ykesha's_Inner_Stronghold",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2wire.com/2008/11/17/tso-raid-zones-by-difficulty/",
+    "https://eq2.fandom.com/wiki/Ykeshan_Warbeads",
+    "https://eq2wire.com/2009/03/31/game-update-51/",
+    "https://eq2wire.com/2010/04/20/april-20-2010-hotfix-notes/",
+    "https://eq2wire.com/2009/08/12/august-12th-update/",
+    "https://eq2.fandom.com/wiki/Strange_Stalker"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Field General Uktap",
+      "other_mobs": [
+        "Takla",
+        "Ykulka"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Field_General_Uktap",
+      "strategy_md": "The zone's opening fight: the troll Field General with two named officers and an escort. Little is recorded about how it plays, but this is where the raid collects the **Ykeshan Warbeads** it needs for Ykesha.\n\n## Setup\n\n- Found in **The General's Quarters**.\n- The encounter is Uktap with his officers **Takla** and **Ykulka**, plus two **ykeshan conscripts** and two **ykeshan guardians**. All of them are in the same fight.\n- **Ykeshan footsoldiers** join the fight and drop **Ykeshan Warbeads** when killed. Make sure every raider leaves with a set.\n- **Sappers** appear during the fight and set **explosive charges**.\n\n## Abilities\n\n**Field General Uktap**\n\n- **Cloak of Combat:** when hit, an **8%** chance to fire **Bolt of Combat** at the attacker. It interrupts, deals magic damage and lowers INT and STR.\n- **Concussive Strike**, **Frenzied Whirl** and **Rapid Pounding** - all crushing.\n\n**Takla**\n\n- **Blinking Bolts of Disintegration** - magic.\n\n**Ykulka**\n\n- **Enthralling Flames** - heat.\n- **Hand of Innoruuk** - focus damage.\n- **Physical Impairment** - divine.\n- **Shock of Poison** - poison.\n\n## Tactics\n\n- At launch this was the easiest named in the stronghold, rated mid-pack among the expansion's raid targets.\n- Kill all three named; the footsoldiers are worth killing as they come for their warbeads.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Field_General_Uktap",
+        "https://eq2.fandom.com/wiki/Takla",
+        "https://eq2.fandom.com/wiki/Ykulka",
+        "https://eq2.fandom.com/wiki/Ykeshan_Warbeads",
+        "https://eq2wire.com/2009/03/31/game-update-51/",
+        "https://eq2wire.com/2009/05/19/may-19-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Tyrannus the Dark",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Tyrannus_the_Dark",
+      "strategy_md": "A fight against the clock and against add waves. Clear his opening escort fast, keep his reactives off the healers, and make sure every **unstable minion** dies inside 30 seconds.\n\n## Setup\n\n- He comes with **six adds**. The cleanest pull is to have the **OT** pull the whole encounter, then let the **MT** rescue Tyrannus off him.\n- The MT takes Tyrannus to **one end of the room**. Healers stand at maximum range against one of the pedestals that jut out from the walls.\n- Healers should watch their facing and position so his **knockback** does not throw them across the room.\n- Keep him **fully debuffed** for the whole fight.\n\n## Mechanics\n\n- **Cloak of the Void Flux:** when hit, he has a **10%** chance to fire **Bolt of Fluxing Energy** at the attacker. It teleports them up to **8 m** away, interrupts, and deals magic damage while draining power every 4.5 s. While it lasts, every spell or combat art the victim starts can stun them with **Incapacitating Flux**. It is an arcane effect worth curing when there is time.\n- **Damage shield reactive:** heavy enough that **four healers on the MT** at all times is the suggested setup.\n- **Teleports and line of sight:** the room's shape means the port can break the MT healers' line of sight. Healers should do as little damage to him as possible so they are not ported at the wrong moment.\n- **Trauma:** a timed AE that hits harder up close. Joust it, and never let it tick on you. Light-armour raiders must make sure a teleport has not left them near him when it is due.\n- **Noxious and elemental AEs:** cure both within about **10 seconds**, or they kill on expiry.\n\n## Adds\n\n- **Opening six:** while the MT positions Tyrannus, the OT and the raid burn them down in a corner (they knock back too). The first Trauma lands about **30 seconds** in; have them dead by then.\n- **Portal waves:** large waves of low-health adds (about eight at a time) come from the portal throughout the fight. The OT tanks them and mages and AE classes burn them through him. Between waves the OT can go back to Tyrannus.\n- **An unstable minion:** spawns now and then and locks onto a **fighter or scout**, never a priest or mage. The chosen player gets a message about **\"a sense of resolve the others don't possess\"** and an incurable arcane effect. They have **30 seconds** to kill it alone or the **raid wipes**. Healers keep that player alive. Bards in particular should hold their big attacks for it.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Tyrannus_the_Dark",
+        "https://eq2wire.com/2009/05/06/may-5-tuesday-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Strange Stalker",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Strange_Stalker",
+      "strategy_md": "An ooze with no room of its own: once woken, it attaches itself to your next pull, so you choose where it is fought. The fight is about curing in time and interrupting.\n\n## Triggering It\n\n- It wakes when someone passes a point about **four ramps up** onto the upper floor. The zone shows **\"You hear a strange slithering sound.\"**\n- It does not appear at once. It spawns **on top of the raid the next time you engage another mob.**\n- One way to control this: soon after zoning in, a brawler leaves the raid and sneaks or feigns upstairs to trigger it. It then joins the first hall patrol, which you can fight in the large entrance foyer away from other patrols.\n- Whatever you pull next has to be tanked alongside the Stalker, so make it a **patrol or other easy pull**, and debuff it well.\n\n## Tanking\n\n- The **OT** holds the patrol away from the Stalker so the patrol group takes less of the Stalker's AE. Do not spread too far: the patrols **mem-wipe**, and if they are far off they kill people before the OT gets them back.\n- An OT and one or two good healers can lock the patrol down while the rest of the raid ignores it.\n\n## Mechanics\n\n- **Poisonous Spores:** the first half of a double poison AE. Inside **10 m** it roots and cuts noxious mitigation; from **10-75 m** it slows heavily. It also cuts crit chance. Cure it quickly, because the AE that follows is lethal on anyone still carrying it.\n- **Vortex of Venom:** a curse placed on **two raiders** at a time. Cure it within seconds; if it expires it becomes **Venemous Whorl**, a knockback AE that deals **150%** of everyone's maximum health and drains their power, raid-wide.\n- **Toxic Effusion:** a huge poison AE with a heavy power drain, worst inside 10 m. **Keep interrupting** the Stalker to stop it.\n- It also uses several smaller poison attacks, among them Debilitating Slime, Slippery Slime and Venomous Emission.\n\n## Kill Order\n\n1. **Strange Stalker** - all DPS.\n2. **The patrol** afterwards.\n\nKill the Stalker first. If the patrol dies first, the Stalker spams its curse and wipes the raid.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Strange_Stalker",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Strange_Stalker"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Kultak the Cruel",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Kultak_the_Cruel",
+      "strategy_md": "A heavy hitter whose fight is decided by curing. Split him from his four adds, joust one AE, and never let Kultak's Order expire.\n\n## Setup\n\n- He comes with **four adds**: two heroic **Groundtroopers** and two **Infantry Soldiers**.\n- The **MT** charges in and tanks Kultak where he stands. He can be tanked in several places; what matters is maximum range for the healers and room for DPS to joust.\n- Two off tanks take the adds back up the ramp, away from Kultak. One holds them as the **AE tank**; the other is a **runner** who grabs adds that mem-wipe and head for the MT group's healers.\n- All DPS kill the adds first, away from Kultak, then switch to him.\n- Critical mitigation gear helps a lot. Group AE blocks on the pull can carry people through the first round until he is debuffed.\n- No potions are needed.\n\n## Mechanics\n\n- **Kultak's Order:** a curse on **1-2 raiders**, recast roughly every **24 seconds**. The victim sees a red message, **\"Kultak's orders weigh heavily upon you.\"** Cure it within about **8-10 seconds**. If it runs out it becomes **Kultak's Cruelty**, a crushing AE of several times everyone's maximum health, and the raid dies. This is the fight.\n- **Frenzied Slice:** a slashing AE, about every **40 seconds**, that hits harder the closer you are. Joust beyond **15 m** and heal through it. It can crit and is rough on cloth and leather wearers.\n- **Deathly Touch:** about every **35 seconds** on the MT, a disease hit that can be enormous when it crits. High disease resist and around **25-30% critical mitigation** cut it down; anti-death effects are good insurance.\n- **Soldier's Garb:** when hit, an **8%** chance to fire **Strikeback** at the attacker, a heat damage-over-time that cuts crit chance and their damage and healing.\n- His melee is almost all slashing, including **Rapidfire Slash**.\n\n## Kill Order\n\n1. The four adds, away from Kultak.\n2. **Kultak**, kept debuffed, curing every Order and jousting every Frenzied Slice.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Kultak_the_Cruel",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Kultak_the_Cruel"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Kroakus the Stout",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Kroakus_the_Stout",
+      "strategy_md": "A froglok named in Ykesha's Throneroom, fought with two froglok warpriests. Only his abilities have been recorded.\n\n## Setup\n\n- Found in **Ykesha's Throneroom**.\n- The encounter is Kroakus with **two froglok warpriests**.\n\n## Abilities\n\n- **Cloak of the Reanimated Hero:** when hit, a **10%** chance to fire **Deadbolt** at the attacker. It interrupts, deals divine damage plus a divine damage-over-time, and lowers the target's potency for **8 seconds**.\n- **Venomous Cloud:** a poison AE that also **stifles** everyone it hits.\n- **Rapidfire Slash** - slashing.\n- **Swampburst** - poison.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Kroakus_the_Stout"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Uglaz the Ruthless",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Uglaz_the_Ruthless",
+      "strategy_md": "A boarfiend named in Ykesha's Throneroom, fought with two dire warbeasts. Only his abilities have been recorded.\n\n## Setup\n\n- Found in **Ykesha's Throneroom**.\n- The encounter is Uglaz with **two dire warbeasts**.\n\n## Abilities\n\n- **Battlecloud:** a poison hit followed by poison damage **every 3 seconds**. It is a **noxious** detriment and can be cured. It deals less damage the farther the target stands from Uglaz, stepping down at **10 m** and again at **15 m**, so raiders beyond **15 m** take the least. It can also lower the target's **crit chance** and **mitigation against physical damage**.\n- **Mighty Smash**, **Swirling Blades** and **Wrath of Fur** - all crushing.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Uglaz_the_Ruthless"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ykesha",
+      "other_mobs": [
+        "Archmagus Rezarp",
+        "Mreeptahp the Froglok Mystic",
+        "Paliddius the Froglok Cavalier",
+        "Yttriap the Froglok Assassin"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ykesha",
+      "strategy_md": "The final encounter and, at launch, the hardest fight in the game. Ykesha brings four froglok named and two bodyguards; more adds arrive while you fight, the Archmagus banishes raiders, and every raider has to answer the Warcurse with warbeads.\n\n## Before the Pull\n\n- **Everyone carries Ykeshan Warbeads.** They drop from Ykeshan footsoldiers (see the zone notes).\n- Plan for an **AE tank** on the main group, a tank to drag **Yttriap the Froglok Assassin** away, and a tank for the mem-wiping adds and later waves.\n\n## Pull and Positioning\n\n- Stack up almost on top of **Archmagus Rezarp**.\n- The AE tank holds everything. One tank pulls the **Assassin** away so his melee AE is not stacked on the raid.\n- Another tank picks up the mem-wipers (**Paliddius the Froglok Cavalier** and the two **ykeshan bodyguards**) and the extra adds, footsoldiers among them, that start arriving about **30 seconds** in.\n\n## Mechanics\n\n- **Ykesha's Warcurse:** when your screen turns **purple**, click your **warbeads**. Removing the curse spares the raid **Ykesha's Final Solution**; if it expires it turns into **Ykesha's Battlestorm**.\n- **Banishment:** the Archmagus sends random DPS to another room. There they must solo a mob for a shard that returns them to the entrance. Each banished raider is DPS lost, so the Archmagus dies first and fast.\n- **Ykesha's Touch:** his death touch is a curse: a massive disease damage-over-time that heals Ykesha and guts the target's damage, accuracy and mitigation. His first melee AE and first death touch come about **35-40 seconds** in.\n- **Melee AE:** joust Ykesha's melee AE, and later the Assassin's (**Backstabbing Frenzy**).\n- **Cloak of Retaliation:** half the time Ykesha takes damage from **10 m or more** away, he returns it to the attacker. Hits from inside 10 m have an **8%** chance to give the attacker **Aura of Torpor**, which interrupts and cuts crit, haste and casting speed.\n- **Other curses:** a common curse lowers crit and base damage; a rarer one stops you from targeting.\n- **Mreeptahp the Froglok Mystic** is the healer of the group. The Mystic's **Physical Impairment** is a divine damage-over-time that cuts crit, accuracy and haste.\n\n## Adds\n\n- The extra adds arrive in waves. Make them path to the raid rather than chasing them, and burn them as they come in.\n- Warlocks and enchanters can group root or group stun them and burn them down.\n\n## Kill Order\n\n1. **Archmagus Rezarp** - as fast as possible, ideally before the first add wave. Single-target DPS works better than AE here.\n2. **Mreeptahp the Froglok Mystic** (the healer).\n3. **Paliddius the Froglok Cavalier**, then the two **bodyguards**. If the mem-wipers are too much for their tank, kill them straight after the Archmagus instead.\n4. **Yttriap the Froglok Assassin** last, where he is tanked apart from the group.\n5. **Ykesha**.\n\nKilling the Assassin second, straight after the Archmagus, also works: he has little health, and his death frees a tank to help with the mem-wipers.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ykesha",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Ykesha",
+        "https://eq2.fandom.com/wiki/Archmagus_Rezarp",
+        "https://eq2.fandom.com/wiki/Mreeptahp_the_Froglok_Mystic",
+        "https://eq2.fandom.com/wiki/Paliddius_the_Froglok_Cavalier",
+        "https://eq2.fandom.com/wiki/Yttriap_the_Froglok_Assassin",
+        "https://eq2.fandom.com/wiki/Ykeshan_Warbeads",
+        "https://eq2wire.com/2009/05/19/may-19-hotfix/",
+        "https://eq2wire.com/2009/07/14/july-14th-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

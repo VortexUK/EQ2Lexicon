@@ -1,0 +1,81 @@
+{
+  "zone_name": "Mistmyr Manor",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Mistmyr_Manor",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Mistmyr_Manor",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Talk:Mistmyr_Manor"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Phantom of Symphonia",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Phantom_of_Symphonia",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Phantom_of_Symphonia",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Mistmyr_Manor"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ra'zul the Gallery Curator",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ra'zul_the_Gallery_Curator",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ra'zul_the_Gallery_Curator",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Mistmyr_Manor"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Rhul'maldis the Librarian",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Rhul'maldis_the_Librarian",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Rhul'maldis_the_Librarian",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Mistmyr_Manor"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Kristalin the Secretary",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Kristalin_the_Secretary",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Kristalin_the_Secretary",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Mistmyr_Manor"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Sibia the Steward",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Sibia_the_Steward",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Sibia_the_Steward",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Mistmyr_Manor"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Primogen Daishirou",
+      "other_mobs": [
+        "Primogen Laenzuo"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Primogen_Daishirou",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Primogen_Daishirou",
+        "https://eq2.fandom.com/wiki/Primogen_Laenzuo",
+        "https://eq2.fandom.com/wiki/Talk:Mistmyr_Manor",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Mistmyr_Manor"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

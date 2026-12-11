@@ -1,0 +1,64 @@
+{
+  "zone_name": "Befallen: Cavern of the Afflicted",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Befallen:_Cavern_of_the_Afflicted",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Cavern_of_the_Afflicted",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Fallen Scholar Edgars",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Fallen_Scholar_Edgars",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Fallen_Scholar_Edgars",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Cavern_of_the_Afflicted"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "The Undead Jester",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/The_Undead_Jester",
+      "sources": [
+        "https://eq2.fandom.com/wiki/The_Undead_Jester",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Cavern_of_the_Afflicted"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ever-burning Soul",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ever-burning_Soul",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ever-burning_Soul"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Plague-ridden Crawler Queen",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Plague-ridden_Crawler_Queen",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Plague-ridden_Crawler_Queen",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Cavern_of_the_Afflicted"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "The Bonegrinder",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/The_Bonegrinder",
+      "sources": [
+        "https://eq2.fandom.com/wiki/The_Bonegrinder",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Befallen:_Cavern_of_the_Afflicted"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

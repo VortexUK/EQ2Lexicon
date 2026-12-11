@@ -1,0 +1,87 @@
+{
+  "zone_name": "Kurn's Tower",
+  "overview_md": "An x2 raid zone in the Fens of Nathsar, added to The Shadow Odyssey in Game Update 52 (June 2009) and billed as an extremely challenging new x2. It shares its map with the group instance **Kurn's Tower: Breaching the Void**.\n\n## Story\n\nThe tower was built outside Sebilis for Warlord Kurn Machta, the First Iksar Empire's executioner and interrogator. An escaped prisoner tunnelled out of its depths, the Burynai came in through that tunnel, and Kurn ended up tortured on his own devices and raised as an undead servant. After Najena's magic revealed a void tear eating at the tower, the Bellywhumpers dug a new way in.\n\n## Getting In\n\n- Click the **rope** at **-1824, -384, -1833** in the Fens of Nathsar.\n- At least one raid member must have finished **Dragonbone Weapon Parts**, part of the Bellywhumpers' Kurn's Tower access line. It starts with Pudge the Brave in the warrens under the tower.\n\n## Layout and Boss Order\n\nThe raid climbs the tower from the bottom floor to the top:\n\n1. **The Expanse of Bone** (bottom floor) - **Haggle Baron Klok** walks a loop around this floor.\n2. **The disc platform**, reached from a teleporter near **The Great Lift** - **Sir Rouland**.\n3. **The Atrium of Silence** (second floor, up the lift from Sir Rouland) - **Ilenee's Despair** and **Ilenee's Betrayal**, fought together as one encounter. They spawn in rooms off the atrium: Despair in the Nerteros Chamber (south doorway), Betrayal in the Vesper Chamber (east doorway).\n4. **The Pinnacle of Tolerance** (top floor) - **Ione the Lifebringer**, with Warlord Kurn Machta held in chains beside her.\n\n## Raid-Wide Notes\n\n- The zone has a **lot of trash**. Most fights suit a raid built around a single main-tank group, but the Ilenee twins need **two tank groups**.\n- **First-floor trash:** clear everything before Klok, since anything left alive joins his fight. One kind of mob comes alone with a nasty instant-kill AE, so casters stand at maximum range from the MT. The other comes as a pack of five: one heroic and four x2. Kill the four, and when the heroic drops to about **15-20%** it calls in a burynai that charges the raid from where the pack stood. The MT grabs it and the raid burns it down.\n- **Remnants of Theer** surround the ring at the top of the lift after Sir Rouland and are easy to miss. Stay inside the ring; their curse causes fear.\n- The quest **Return to the Cursed Tower** (from Kraytoc Killingfrost, Order of Rime) sends you here to kill Ione for a golden orb; with the quest, her death plays a cinematic.\n\n## Loot\n\nThe first three encounters each drop an item from the Ward of Elements armour set on top of their own loot. Ione can drop up to three items, including rares from her own table.",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Kurn's_Tower_(Zone)",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Kurn's_Tower",
+    "https://eq2wire.com/2009/05/13/gu52-return-to-kunark/",
+    "https://eq2wire.com/2009/05/26/gu52-now-on-test-update-notes/",
+    "https://eq2wire.com/2009/08/04/kurns-tower-x2/",
+    "https://eq2wire.com/2010/05/18/is-there-raid-progression-for-small-guilds/",
+    "https://eq2wire.com/2009/06/23/june-23-hotfix/",
+    "https://eq2.fandom.com/wiki/Haggle_Baron_Klok",
+    "https://eq2.fandom.com/wiki/Sir_Rouland",
+    "https://eq2.fandom.com/wiki/Ilenee's_Despair",
+    "https://eq2.fandom.com/wiki/Ilenee's_Betrayal",
+    "https://eq2.fandom.com/wiki/Ione_the_Lifebringer_(Named)",
+    "https://eq2.fandom.com/wiki/Dragonbone_Weapon_Parts",
+    "https://eq2.fandom.com/wiki/Return_to_the_Cursed_Tower",
+    "https://eq2.fandom.com/wiki/Warlord_Kurn_Machta",
+    "https://eq2.fandom.com/wiki/The_Expanse_of_Bone",
+    "https://eq2.fandom.com/wiki/Atrium_of_Silence",
+    "https://eq2.fandom.com/wiki/The_Nerteros_Chamber",
+    "https://eq2.fandom.com/wiki/The_Vesper_Chamber",
+    "https://eq2.fandom.com/wiki/The_Pinnacle_of_Tolerance"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Haggle Baron Klok",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Haggle_Baron_Klok",
+      "strategy_md": "The first named. Haggle Baron Klok walks a loop around the bottom floor, and the fight is about colour: when he marks the raid, everyone has to stand in the bubble of the matching colour.\n\n## Setup\n\n- **Clear every trash mob** on the floor first, or they join the fight.\n- Pull Klok to the **middle of the zone**.\n\n## Mechanics\n\n- **Coloured curse:** about every **15%** of his health, he puts an **incurable elemental detrimental** on most of the raid. It does not say which colour it is: look at the icon in your detrimental window, which is either **red** or **blue**.\n- At the same moment a **red bubble** and a **blue bubble** appear. Stand in the bubble that matches your icon until the detrimental wears off.\n- Anyone in the wrong bubble, or none, when it ends is **charmed** and turns on the raid.\n- **Final phase:** at about **10%** he brings in **six adds**. Mez or off-tank them while the raid finishes Klok.\n\n## Tactics\n\n- Everyone checks their own icon as soon as the curse lands and moves straight away.\n- Keep the off tank or crowd control ready for the add wave near the end.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Haggle_Baron_Klok",
+        "https://eq2.fandom.com/wiki/Kurn's_Tower_(Zone)",
+        "https://eq2wire.com/2009/07/14/july-14th-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Sir Rouland",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Sir_Rouland",
+      "strategy_md": "Sir Rouland fights on a round disc platform high in the tower. The fight is about staying out of the steam and staying on the platform.\n\n## Mechanics\n\n- **Steam grates:** four grates sit in the floor around him. During the fight they **glow** and then blast **steam** that deals heavy damage, ticking for **30% of a player's maximum health**. First two grates go, then three, then all four. You get a few seconds after the glow to reach a safe spot.\n- **\"Time to Fly\":** a message reading \"Time to Fly\" followed by your name appears on your screen, and you also get a **detrimental warning**. A few seconds later you are **knocked forward into the air**. To stay on the platform, run **face-first into one of the pillars** around the ring before it lands.\n\n## Pillar Strategy\n\nOne way to fight him keeps everyone except the tank off the floor:\n\n- The whole raid except the **tank** climbs the **south-east pillar** that leads upward. Getting up is tricky. Once someone with a rez is up there, anyone who can't make the climb can let Sir Rouland kill them near the foot of that pillar (best done with a ranged attack) and be rezzed at the top.\n- The tank stays close enough for heals. The raid must not stand too far down the pillar.\n- Up there, stand **facing Sir Rouland on the right-hand side of the yellow line** that runs down the pillar. Everyone keeps getting nudged out of place, so keep stepping back to that spot or you will be knocked off.\n- Everyone except the tank fights at range, so bring **plenty of ammo**.\n\n## Afterwards\n\nA lift from his platform goes up to the Atrium of Silence. Stay inside the ring when you arrive: **remnants of Theer** stand all around it, and their curse fears.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Kurn's_Tower_(Zone)",
+        "https://eq2.fandom.com/wiki/Sir_Rouland",
+        "https://eq2wire.com/2009/07/07/july-7-2009-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ilenee's Despair",
+      "other_mobs": [
+        "Ilenee's Betrayal"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ilenee's_Despair",
+      "strategy_md": "Two liches, **Ilenee's Despair** and **Ilenee's Betrayal**, are pulled and killed as one encounter. Each needs its own tank, and the raid has to bring both down together.\n\n## Setup\n\n- **Two tanks**, ideally each with a full group behind them.\n- Each tank holds one twin on one of the **second platforms**, the last ones before the doorways into the rooms. The rest of the raid stands on the **first platform**, near the centre.\n- Keep the twins **apart**. If they get close together they gain a buff that gives them a lot of **strikethrough**.\n\n## Mechanics\n\n- **Teleports:** several times a fight (two or three in a typical kill), each twin **ports into one of the four rooms** off the atrium. Her tank runs to her, picks her up and brings her straight back to the platform.\n- **Matched health:** they must **die within 10% of each other**. If their health drifts too far apart, they **heal**. Name one caller in each group to call out both twins' health, and keep them at about the same percentage.\n- **Pulsing AEs:** each twin carries a buff that pulses AE damage, **heat** from one and **noxious** from the other. Neither can be cured.\n- **Despair's stifle:** Ilenee's Despair stifles a random member of the group fighting her. It cannot be cured and only comes off when she teleports.\n\n## Tactics\n\n- Spread DPS so both twins fall at the same pace, and finish them together.\n- After each teleport, get the twin back to her platform fast. The raid stays put on the first platform.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Kurn's_Tower_(Zone)",
+        "https://eq2.fandom.com/wiki/Ilenee's_Despair",
+        "https://eq2.fandom.com/wiki/Ilenee's_Betrayal",
+        "https://eq2wire.com/2010/05/18/is-there-raid-progression-for-small-guilds/",
+        "https://eq2wire.com/2009/06/18/june-18-hotfix/",
+        "https://eq2wire.com/2009/08/04/august-4-2009-hotfix/",
+        "https://eq2wire.com/2009/09/22/shards-of-destiny-game-update-53-notes/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ione the Lifebringer",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ione_the_Lifebringer_(Named)",
+      "strategy_md": "The final boss, at the top of the tower. Ione the Lifebringer keeps **Warlord Kurn Machta** in chains. The raid frees Kurn and takes turns controlling him to hold off her adds while everyone else kills Ione.\n\n## Tactics\n\n1. **Kill the chains** that hold Lord Kurn.\n2. A raider who is **not a healer** clicks Kurn to **possess** him and uses him to fight the **adds**.\n3. Possession works in **rotation**: two other players must take a turn controlling Kurn before the same player can take him again. Kurn has a spell that smooths the handover between controllers.\n4. The rest of the raid **kills Ione** while whoever is controlling Kurn keeps the adds busy.\n\n## Mechanics\n\n- **Blind Righteousness:** an **incurable curse** that **boosts** the stats of the player who gets it. If you have it, put everything into Ione while it lasts.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Kurn's_Tower_(Zone)",
+        "https://eq2.fandom.com/wiki/Ione_the_Lifebringer_(Named)",
+        "https://eq2.fandom.com/wiki/Warlord_Kurn_Machta",
+        "https://eq2wire.com/2009/08/04/august-4-2009-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

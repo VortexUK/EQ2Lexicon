@@ -1,0 +1,83 @@
+{
+  "zone_name": "The Ruins of Guk: Halls of the Fallen",
+  "sources": [
+    "https://eq2.fandom.com/wiki/The_Ruins_of_Guk:_Halls_of_the_Fallen",
+    "https://eq2.fanbyte.com/wiki/eq2_zone:The_Ruins_of_Guk:_Halls_of_the_Fallen",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "An Ancient Fungoid",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/An_Ancient_Fungoid",
+      "sources": [
+        "https://eq2.fandom.com/wiki/An_Ancient_Fungoid",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:The_Ruins_of_Guk:_Halls_of_the_Fallen"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Rideepa the Prideful",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Rideepa_the_Prideful",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Rideepa_the_Prideful",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:The_Ruins_of_Guk:_Halls_of_the_Fallen"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Froppit the Everliving",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Froppit_the_Everliving",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Froppit_the_Everliving",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:The_Ruins_of_Guk:_Halls_of_the_Fallen"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Molinap the Destructor",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Molinap_the_Destructor",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Molinap_the_Destructor",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:The_Ruins_of_Guk:_Halls_of_the_Fallen"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "A Ghoul Usurper",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/A_Ghoul_Usurper",
+      "sources": [
+        "https://eq2.fandom.com/wiki/A_Ghoul_Usurper",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:The_Ruins_of_Guk:_Halls_of_the_Fallen"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Lord Kurpep",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Lord_Kurpep",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Lord_Kurpep",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/eq2_zone:The_Ruins_of_Guk:_Halls_of_the_Fallen"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

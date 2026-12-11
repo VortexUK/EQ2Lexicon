@@ -1,0 +1,69 @@
+{
+  "zone_name": "Kurn's Tower: Breaching the Void",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Kurn's_Tower:_Breaching_the_Void",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Kurn's_Tower:_Breaching_the_Void",
+    "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+  ],
+  "dungeon": true,
+  "encounters": [
+    {
+      "primary_mob": "Jennre Warsinger",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Jennre_Warsinger",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Jennre_Warsinger",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Kurn's_Tower:_Breaching_the_Void"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "An Ancient Void-Touched Wumpus",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/An_Ancient_Void-Touched_Wumpus",
+      "sources": [
+        "https://eq2.fandom.com/wiki/An_Ancient_Void-Touched_Wumpus",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fandom.com/wiki/Void-Touched_Wumpus_Paw"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Telvorsinn",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Telvorsinn",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Telvorsinn",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Kurn's_Tower:_Breaching_the_Void"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Thovalakk",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Thovalakk",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Thovalakk",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Yynzik the Scornridden",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Yynzik_the_Scornridden",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Yynzik_the_Scornridden",
+        "https://eq2.fandom.com/wiki/Census_Achievement_Glossary_Dungeons"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

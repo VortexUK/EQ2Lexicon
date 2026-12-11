@@ -1,0 +1,67 @@
+{
+  "zone_name": "Emperor's Athenaeum",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Emperor's_Athenaeum",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Emperor's_Athenaeum"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "The Athenaeum Curator",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/The_Athenaeum_Curator",
+      "sources": [
+        "https://eq2.fandom.com/wiki/The_Athenaeum_Curator"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Master of the Embalmers",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Master_of_the_Embalmers",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Master_of_the_Embalmers"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Sslatch",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Sslatch",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Sslatch"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Drago",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Drago",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Drago"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Nightfall",
+      "other_mobs": [
+        "Octuss",
+        "Sslortis",
+        "Sunrise"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Nightfall",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Nightfall",
+        "https://eq2.fandom.com/wiki/Octuss",
+        "https://eq2.fandom.com/wiki/Sslortis",
+        "https://eq2.fandom.com/wiki/Sunrise",
+        "https://eq2.fandom.com/wiki/Emperor's_Athenaeum"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

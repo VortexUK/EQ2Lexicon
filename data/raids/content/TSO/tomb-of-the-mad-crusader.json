@@ -1,0 +1,87 @@
+{
+  "zone_name": "Tomb of the Mad Crusader",
+  "overview_md": "An x4 raid zone from The Shadow Odyssey, built on the same map as Befallen: Cavern of the Afflicted.\n\n## Getting In\n\n- Travel to **Befallen** in **The Commonlands**; the entrance sits near the **Hidden Valley griffon** point.\n- Click the Befallen door (**Enter the Cavern of the Afflicted**) and pick **Tomb of the Mad Crusader** from the instance list. The tomb and the Cavern share the same door and the same layout.\n\n## Lockout\n\n- Persistence: **2 days 20 hours** minimum before it can be released, **7 days** maximum.\n- Cooldown: **30 minutes**.\n\n## Layout and Boss Order\n\n1. **The Entry Hall** - trash only.\n2. **The Loyalist's Quarters** - **Senior Loyalist Tilas** (with two guards) and **Captain Ikalus** (in the side room that holds Fallen Scholar Edgars in the Cavern version).\n3. **The Lower Depths** - **Thet-em-aua** (her spawn area is The Naga's Pool), then **Xebnok the Wretched**, then **Gynok Moltor** and his four companions.\n\nThe first two named are among the easiest raid targets of the expansion.\n\n## Raid-Wide Notes\n\n- **Entry hall trap:** a patch of **purple sparkles** on the floor of the first hall pulls every mob on the first floor if anyone steps in it. It disappears once the first roamer dies.\n- **Roamers:** there are **2**. Pull them into the hole in the **right-hand wall at the corner** so their knockback cannot throw people around.\n- **Clear the top floor:** any first-floor mob still alive will join the fight as soon as you pull in the Lower Depths.\n- **Pungent salts for Xebnok:** harvest **pungent mineral deposits** at The Naga's Pool (Thet-em-aua's spot, around **101, -60, -90**). The salts are no-zone and temporary, with **10 charges**, so gather them on the same run you fight Xebnok.",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Tomb_of_the_Mad_Crusader",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Tomb_of_the_Mad_Crusader",
+    "https://eq2wire.com/2008/11/16/tso-dungeons-with-locations-difficulty/",
+    "https://eq2wire.com/2008/11/17/tso-raid-zones-by-difficulty/",
+    "https://eq2.fandom.com/wiki/Pungent_salts"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Senior Loyalist Tilas",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Senior_Loyalist_Tilas",
+      "strategy_md": "The first named in the tomb and one of the simplest fights in The Shadow Odyssey: a straightforward tank and spank.\n\n## Setup\n\n- Found in **The Loyalist's Quarters**, around **9, 1, -57**.\n- He comes with **2 reanimated guards**.\n- Wedge the **MT** against a wall or corner. Where you tank him matters little.\n\n## Abilities\n\n- **Dreadful Sweep** - crushing.\n- **Dreadful Swipe** - slashing.\n- **Sparkling Dust of Despair** - magic.\n\nNothing else he does is worth noting, and **no potions** are needed.\n\n## Tactics\n\n- Pull, settle him on the MT, and burn him down. The guards share the pull, so clear them as part of the fight.\n- Treat it as a warm-up for the rest of the zone. This fight is about as easy as they come.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Senior_Loyalist_Tilas",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Senior_Loyalist_Tilas",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:a_reanimated_guard",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Tomb_of_the_Mad_Crusader"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Captain Ikalus",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Captain_Ikalus",
+      "strategy_md": "The second named in The Loyalist's Quarters. Another tank and spank, but he resets hate often, so the off tank has to stay alert.\n\n## Setup\n\n- He waits in the **side room** of The Loyalist's Quarters.\n- **Adds:** he comes with **2 eternal loyalists and 2 reanimated guards**.\n- Wedge the **MT** in place; any spot that pins him works.\n\n## Mechanics\n\n- **Memory wipes:** he drops hate on the MT often. The **OT** must be ready to pick him up straight away.\n- **Cloak of the Undead Captain:** when hit, he has a **5% chance** to fire **Bolt From the Dead** at the attacker. The bolt interrupts, stuns, deals magic damage and lowers physical and arcane mitigation.\n- **Winds of Asyphyxia:** a poison AE that drains **25%** power up front and **15% every 6 seconds** after that. Damage falls off with range, in steps at **10 m** and **15 m**, so people who don't need to be in melee should stand back.\n- He also uses **Barrage**, **Mangle** and **Rampaging Blow**. None of his AEs is serious, though a few light-armour players may die to them or to the hate wipes.\n\n## Tactics\n\n- Keep the OT high on hate so he lands there, not on a healer, after each wipe.\n- Ranged and healers stay outside **15 m** to take the smallest Winds hits.\n- No potions are needed.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Captain_Ikalus",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Captain_Ikalus",
+        "https://eq2.fanbyte.com/wiki/EQ2_Zone:Tomb_of_the_Mad_Crusader"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Thet-em-aua",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Thet-em-aua",
+      "strategy_md": "A naga at The Naga's Pool in the Lower Depths. The fight is decided by add control: marked raiders have to catch and kill her disciples before they reach her.\n\n## Setup\n\n- Stack the **whole raid just behind the MT** for the pull. The opening AE hits twice, so use **Blade Dance** or **Tortoise Shell**.\n- The **MT** holds her centrally. That keeps the runs to the adds short and their walk to her long.\n- **DPS** stand opposite the tank, on the edge of her targeting ring. **Healers** go on the other side.\n- Assign **one healer** to the upper add spot to support the raiders fighting adds there.\n- Bring **noxious cure potions**.\n\n## Mechanics\n\n- **Pungent Mist** (about **30 s**): a poison AE that depends on range. Inside **10 m** it roots and cuts noxious mitigation; from **10-75 m** it slows and drops accuracy heavily. It hits hardest within **9 m**. **Cure it**; potions are fine.\n- **Acrid Cloud** (about **32 s**): a minor disease AE on its own, but it hits much harder if Pungent Mist is still on you. If the two overlap, expect a near wipe.\n- **Curse of the Thet:** a haste debuff with slower casting and reuse. While it is on you, starting a cast can trigger **Thetian Thunderclap**, which drains 25% power. **Do not cure it**; Pungent Mist is the only effect to cure.\n- **Mark of the Serpent:** about **every 45 s**, **4 raiders** are marked. The mark drains power, removes crit chance and blurs vision, but it is the only way to hit the adds.\n- **a thet disciple x3:** they spawn about **10 s** after the marks and head for her. Kill each within **35 s** of spawning. Any that reach her set off **Ancient Wrath of the Thet**.\n\n## Add Team\n\n- Everyone sets up a **macro** that tells the raid leader and shouts to the zone when they are marked.\n- The leader sends each marked player to one of **three intercept spots**: top, middle and bottom. Healers and support go to the top to work together. The strongest single-target DPS goes to the bottom.\n- An add caught in the middle is dragged up to the top so the add healer can reach it.\n- Once their add is dead, each player returns to the DPS or healer spot.\n\n## Tank Notes\n\nIf the **MT** is marked, the **OT** picks her up straight away.\n\n## Practice\n\nHave raiders practise killing a heroic single-target mob in under **35 s**. Even keeping the disciples busy until the next wave is enough to win.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Thet-em-aua",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Thet-em-aua"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Xebnok the Wretched",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Xebnok_the_Wretched",
+      "strategy_md": "A fight built on AE and burst DPS and quick tank swaps. Two add types come in on a schedule, and you need **pungent salts** from the previous room.\n\n## Before the Pull\n\n- At least **6 people** harvest **pungent salts** from the pungent mineral deposits at The Naga's Pool, where Thet-em-aua spawns.\n- Bring **elemental cure potions**.\n- Plan for **three tanks**: the MT, a swap tank, and a third tank (or warded, defensive scouts) for the Tormentors.\n\n## Pull and Positioning\n\n- The raid stacks at the pull spot. When the **MT** engages, the **second off tank** grabs both **An Undead Tormentor** adds, and the raid kills them fast.\n- Xebnok has a **knockback**. The MT tanks him at the **foot of his metal ramp**, with the swap tank beside him.\n- Healers stand away from the middle of the raid, still in range of the tanks but clear of the Detonators' knockbacks.\n\n## Mechanics\n\n- **An Undead Detonator** groups spawn in **one of three** places. One assigned puller drags them to the raid, where **AE DPS** destroys them. If they live too long, the raid **wipes**. Each one casts an **AE knockback**.\n- **Overwhelming Intimidation** (about **45 s**): an incurable mental power drain with an **AE fear**. Afterwards Xebnok **drops the top hate target** and turns to the second. The swap tank takes him once it wears off. Most melee joust it.\n- **Spinning Fury:** a crushing AE that **all melee joust**. Ranged must not pull aggro, because Spinning Fury aimed at the raid is deadly.\n- **Bolt of Fearful Servitude** (about **40 s**): focus damage on a semi-random target. Wards absorb it.\n- **Mental Breakdown:** an incurable effect that stuns, roots, stifles and dazes, leaving the victim sobbing. People hit by it call it out, and a raider uses **pungent salts** on them.\n- **Winds of Asyphyxia:** a curable poison AE that drains power. Like Captain Ikalus's version, it hits harder inside **10 m** and **15 m**.\n- **Consume Soul:** Xebnok **heals** every time a raider dies, so deaths drag the fight out.\n- **Intimidating Presence** cuts crit, haste and casting speed. He also applies an elemental debuff that limits DPS; cure elemental removes it.\n- Xebnok can also **charm**.\n\n## Kill Order\n\n1. **An Undead Tormentor** x2 at the start.\n2. **An Undead Detonator** groups as soon as each wave arrives. Hold big AEs for them.\n3. **Xebnok** between waves.\n\nWhenever Detonators are up, they die before anything else.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Xebnok_the_Wretched",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Xebnok_the_Wretched",
+        "https://eq2.fandom.com/wiki/Pungent_salts",
+        "https://eq2wire.com/2009/03/31/game-update-51/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Gynok Moltor",
+      "other_mobs": [
+        "Marn Moltor",
+        "Vin Moltor",
+        "Zathra Kalystin",
+        "Nax Sorast"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Gynok_Moltor_(Tomb_of_the_Mad_Crusader)",
+      "strategy_md": "The final encounter: Gynok and four companions, **Marn Moltor**, **Vin Moltor**, **Zathra Kalystin** and **Nax Sorast**. All five must die. They raise each other, drain power hard and punish slow curing.\n\n## Setup\n\n- Start the event by clicking the **wall sconce** in the side room; it looks like an arm. Assign **one person** to it.\n- **Tanking:** the usual plan is **one tank on all four adds** (a **Shadowknight** is preferred) and **one on Gynok**. A **third tank** stands ready to take Gynok if the MT dies to Touch of Death. Putting every mob on one tank also works, but losing that tank means a wipe.\n- He **knocks back**, so fight in a corner if you can.\n- The add group needs **3 healers**. Bring **power regeneration**, plus **arcane and poison cure potions**.\n\n## Mechanics\n\n- **Touch of Death** (Gynok, about **38 s**, interruptible): heavy disease damage on his target's group. It drains all power, lowers effective level, and heals him. He also heals whenever someone **dies with it on**.\n- **Dusts of Disintegration** (about **35 s**): magic damage on the group of Gynok's target. **Sickening Circle** comes every **45 s**.\n- **Raiment of the Gnollslayer:** when hit, Gynok can fire **Thunderous Bolt** back at the attacker, a knockback with a crit debuff.\n- **Purple vision:** from time to time one raider's screen turns purple. That player must be **next to Gynok when it fades**, or the **raid wipes**. They must not damage or debuff him, or Thunderous Bolt will knock them out of place.\n- **Fist of the Norrathian Star** (Marn and Vin, about **40 s**): a single-target curse that **kills its target if not cured**. Run a **cure rotation** for it. The two MT-group healers save their cures for Touch of Death.\n- **Failing Spirit** (Zathra, about **40 s**): a raid AE that does little damage.\n- **Nax Sorast:** drains a lot of power and strips detrimental effects from the mobs on a timer.\n- If **Marn or Vin** is still up when Gynok falls **below 30%**, they may start heavy raid AEs.\n- The adds have short-range directional AEs, so melee must position to avoid them.\n\n## Resurrections and Kill Order\n\n- **Zathra** raises one fallen companion during the fight and also raises himself, so Zathra and one of Marn or Vin must each die twice.\n- Once the first add dies, you have **4 minutes** before Gynok raises **2** adds.\n\n1. Bring all four adds to around **20%**.\n2. Kill **Vin** (or Marn), then **Zathra**.\n3. After the raises, kill the two lowest adds, then **Zathra** again.\n4. Switch to **Gynok** and let AE finish the last add before he hits 30%.\n\nThe full kill order is **Vin, Zathra, Nax, Marn, Zathra, Vin, Gynok**.\n\nThe raid needs at least **100k** DPS.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Gynok_Moltor_(Tomb_of_the_Mad_Crusader)",
+        "https://eq2.fandom.com/wiki/Marn_Moltor",
+        "https://eq2.fandom.com/wiki/Vin_Moltor",
+        "https://eq2.fandom.com/wiki/Zathra_Kalystin",
+        "https://eq2.fandom.com/wiki/Nax_Sorast",
+        "https://everquest.allakhazam.com/wiki/eq2_mob:Gynok_Moltor"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

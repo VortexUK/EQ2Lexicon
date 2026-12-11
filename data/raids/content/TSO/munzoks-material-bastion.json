@@ -1,0 +1,103 @@
+{
+  "zone_name": "Munzok's Material Bastion",
+  "overview_md": "An x4 raid zone from The Shadow Odyssey: Munzok's void anchor, moored off the coast of Lavastorm. It shares its layout with the Anchor of Bazzul.\n\n## Getting In\n\n- The entrance is in **Lavastorm**, around **100, -121, 500**.\n- You must finish the x2 raid **Ward of Elements** first. Its quest, **Out of Her Element...**, ends with **Najena** and then **Farminh Al'Ladar** in Najena's Dungeon, and rewards the **Earring of Void Channeling**.\n- Wear the earring. It **raises your effective level**, but only inside the Bastion; you need it to fight the mobs here. It also carries a **Tempest Call** shapechange into an elemental warrior, and it starts the zone quest **Hook, Line, and... Anchor?** (Yzlak, Ozyk, Umzok, then Gozak).\n- Gear with **Positive Channeling of the Void** is recommended for the zone.\n\n## Lockout\n\n- At launch: **4 days 20 hours** minimum before release, **7 days** maximum.\n- Game Update 56 (May 2010) cut it to **2 days 20 hours**, in line with the other raids of the tier.\n\n## Layout and Boss Order\n\n1. **Chamber of the Arts** - four masters guard the prison cells: **Rwznak** (Fighting Arts), **Omzuk** (Divine), **Iztak** (Arcane) and **Nynzok** (Stealth). When all four are dead, **Yzlak, Master of All Forms** spawns. Afterwards **Moosh** appears: the vengeful spirit of an ogre who promises help against Munzok.\n2. **The Blademaster's Chamber** - **Ozyk, Master of Blades**. After the kill, Moosh calls you over and hands out the **Shard of Reverse Void Energy** for the next fight.\n3. **Hall of the Adjutant** - **Umzok, Senior Adjutant**.\n4. **Munzok the Corruptor** - the first time you attack him he flees and sends **Gozak, Destroyer of the Kazar** in his place, at the Cliffs of Munzok.\n5. **Munzok the Corruptor** again, for the final fight.\n\n## Raid-Wide Notes\n\n- **Void enforcers** are not social, but pulling one next to a named brings the named in too.\n- An **auxiliary crystal** at **272.59, 0.98, 719.11** can be damaged through its right-click option; it starts to hum and give off acrid fumes.\n- Collect **Channeling Crystals of the Sullonites** from Aiden in Ward of Elements before you come: the Gozak fight depends on them.\n- **Sense of Urgency** asks for Munzok dead within **120 minutes** of the instance being created. **Flawless Victory** needs each of Yzlak, Ozyk, Gozak, Umzok and Munzok killed with no deaths.",
+  "sources": [
+    "https://eq2.fandom.com/wiki/Munzok%27s_Material_Bastion",
+    "https://eq2.fandom.com/wiki/Lavastorm",
+    "https://eq2.fandom.com/wiki/Out_of_Her_Element...",
+    "https://eq2.fandom.com/wiki/Earring_of_Void_Channeling",
+    "https://eq2.fandom.com/wiki/Hook,_Line,_and..._Anchor%3F",
+    "https://eq2.fandom.com/wiki/A_void_enforcer_(MMB)",
+    "https://eq2.fandom.com/wiki/Channeling_Crystal_of_the_Sullonites",
+    "https://eq2.fandom.com/wiki/Sense_of_Urgency:_Munzok%27s_Material_Bastion",
+    "https://eq2.fandom.com/wiki/Flawless_Victory:_Munzok%27s_Material_Bastion",
+    "https://eq2.fanbyte.com/wiki/EQ2_Zone:Munzok%27s_Material_Bastion",
+    "https://eq2wire.com/2009/04/03/x2-and-x4-on-47/",
+    "https://eq2wire.com/2009/04/14/update-notes-tuesday-april-14-2009/",
+    "https://eq2wire.com/2010/05/25/game-update-56-halas-reborn-notes/"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Yzlak",
+      "other_mobs": [
+        "Rwznak",
+        "Nynzok",
+        "Omzuk",
+        "Iztak"
+      ],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Yzlak",
+      "strategy_md": "A two-stage encounter in the Chamber of the Arts. Four masters come first; Yzlak, Master of All Forms, appears once they are dead and brings all of their powers with him.\n\n## Stage One: The Four Masters\n\n- **Rwznak** always stands at the front of the prison cells. **Omzuk** and **Iztak** pick a new cell to guard each time the encounter resets. **Nynzok** joins once the fight starts.\n- Do not run past the masters or into an empty cell: it deals a heavy crushing hit.\n- **Rwznak** (Fighting Arts): slashing melee and **Infuriating Madness**, which forces those around him to target him and locks their target.\n- **Omzuk** (Divine): heals the group, mostly on Rwznak, though the healing can be out-damaged. His **Divine Blast** is a divine AE that drains **10%** power every tick and slows heavily.\n- **Iztak** (Arcane): **Icy Tempest**, a cold AE and DoT that hits hardest inside **9 m** and drops again past **15 m**. He also puts an elemental DoT on players.\n- **Nynzok** (Stealth): wipes hate and lands frequent **Assassinate** hits.\n- A kill order that worked: **Rwznak, Iztak, Nynzok, Omzuk**.\n- All four must die to move on. If the other three go down before Nynzok has shown up, the zone may not progress.\n\n## Stage Two: Yzlak\n\nYzlak spawns and attacks as soon as the last master dies.\n\n- **Presences:** Arcane, Combat, Divine and Stealthy Presence give him each master's signature attack: **Icy Tempest**, **Furious Melee**, **Divine Blast** and **Assassinate**.\n- **Icy Tempest:** much heavier than Iztak's, with the same range steps at **9 m** and **15 m**. Anyone who does not need to be close should stand back.\n- **Divine Blast:** divine AE that drains power and slows.\n- **Aura of Fluxing Energy:** when hit, an **11%** chance to strike the attacker with cold and magic damage and a short root.\n- **Infuriating Madness:** a curable curse that forces its target and the **two players nearest** to them onto Yzlak and locks their targets. Cure it. **Frustrating Madness** does the same to a single player.\n- **Clones:** Yzlak makes clones of raid members; clones of priests have less health. After a while each clone turns into a **Yzlak Presence** add, which any class can damage.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Yzlak",
+        "https://eq2.fandom.com/wiki/Rwznak",
+        "https://eq2.fandom.com/wiki/Nynzok",
+        "https://eq2.fandom.com/wiki/Omzuk",
+        "https://eq2.fandom.com/wiki/Iztak",
+        "https://eq2wire.com/2009/05/12/may-12-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Ozyk",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Ozyk",
+      "strategy_md": "Ozyk, Master of Blades, holds the Blademaster's Chamber. He is a heavy melee fight with exploding adds.\n\n## Abilities\n\n- **Blademaster's Boon:** every melee swing also sends attacks at other targets, so anyone else in his melee range gets hit too.\n- **Cloak of the Blademaster:** when hit, an **11%** chance to knock the attacker back and slash them.\n\n## Void Sappers\n\n- **Void sapper** adds spawn during the fight and explode a while after they appear.\n- Kill them quickly, then move away from their bodies: the blast covers **10 m**.\n- Raiders can loot **Timed Explosive Charges** during the fight. They stack, cast instantly and recast quickly. Used on a void sapper, a charge knocks it back, stuns it and deals heat damage; it does nothing to other targets.\n\n## After the Kill\n\nMoosh calls the raid over and gives out the **Shard of Reverse Void Energy**, which the Umzok fight needs.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Ozyk",
+        "https://eq2.fandom.com/wiki/Timed_Explosive_Charge",
+        "https://eq2.fandom.com/wiki/Shard_of_Reverse_Void_Energy",
+        "https://eq2wire.com/2009/05/12/may-12-hotfix/",
+        "https://eq2wire.com/2009/06/23/june-23-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Gozak",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Gozak",
+      "strategy_md": "Gozak, Destroyer of the Kazar, is the nightblood Munzok sends in his place when he flees at the Cliffs of Munzok. The fight turns on the **Channeling Crystal of the Sullonites**: normal tanks cannot survive his melee.\n\n## Gozak's Strike\n\n- Every melee hit he lands casts **Gozak's Strike**, focus magic damage far beyond any player's maximum health, repeated every fraction of a second.\n- A target under the **Defender of Kazar** effect takes only a small share of it instead.\n- The **Channeling Crystal of the Sullonites** (a wrist item from Aiden in Ward of Elements) casts **Channel a Kazarian Champion**: the user hosts the essence of a powerful Sullonite, a giant cyclops summoned for the purpose and then possessed. Without that form, melee players are killed in one hit.\n\n## Tanking with the Crystals\n\n- Bring as many crystals as you can, at least **two or three**.\n- One crystal owner channels the champion and holds Gozak's aggro away from the raid.\n- The crystal has a **6 minute** reuse, so chain the owners: the next one channels and takes over as the previous form ends, or slightly before.\n\n## Other Abilities\n\n- **Nether Bolt:** when damaged, he strikes the attacker with magic damage, disarms, interrupts and stifles them, and briefly makes them immune to beneficial spells.\n- **Abyssal Frostbite, Abyssal Rot, Abyssal Wizardry:** cold, disease and magic DoTs that each drain **35%** power every 5 seconds.\n- **Abyssal Flames:** a heat DoT every 2 seconds.\n- **Nether Cloud:** a poison hit and DoT that is strongest within **10 m** and drops at **15 m**. It cuts physical mitigation and slows spell casting and reuse.\n- **Ripping Voidclaws:** a slashing AE, stepped at **10 m** and **15 m**, that lowers crit chance, potency and DPS.\n- **Stunning Blaze:** a heat AE that stuns. He also uses **Greater Fire Swarm**.\n\nOn his death Gozak warns that the Kazar's enemies always return. His kill completes the last step of **Hook, Line, and... Anchor?**",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Gozak",
+        "https://eq2.fandom.com/wiki/Channeling_Crystal_of_the_Sullonites",
+        "https://eq2.fandom.com/wiki/Munzok%27s_Material_Bastion",
+        "https://eq2.fandom.com/wiki/Hook,_Line,_and..._Anchor%3F",
+        "https://eq2wire.com/2009/07/14/july-14th-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Umzok",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Umzok",
+      "strategy_md": "Umzok, Senior Adjutant, holds the Hall of the Adjutant. He activates automatons and gains power from their deaths. The **Shard of Reverse Void Energy** from Moosh turns that power to the raid's side.\n\n## The Shard\n\n- Moosh gives it out after Ozyk. Only **one** can be held in the raid at a time; ask Moosh for it if it is not already in someone's bags.\n- It casts **Reverse Energy Vortex**, which lasts **8 seconds**, has a **1 second** cast and a **15 second** recast. If the vortex is on a target when it dies, the void energy from that death is redirected.\n- Moosh's advice: the monsters Umzok activates feed him power when they die, but the shard used just before one dies gives the gain to you instead.\n\n## Automatons\n\n- Umzok brings **activated automatons** into the fight. They buff him over time, and he sacrifices them to take their buff.\n- Put the shard on each automaton that joins, timed so the vortex is still running when it dies. That buffs the raid and debuffs Umzok.\n- **Channeled Void Energy** raises his weapon damage and potency.\n\n## Abilities\n\n- **Adjutant's Aura:** when hit, an **11%** chance to stun the attacker briefly with **Void Beam**.\n- **Piercing Darkness:** a piercing AE and DoT that is heaviest inside **7 m**, lighter to **15 m** and lighter again beyond. It blurs vision.\n- **Toxic Mists:** a poison AE and DoT, stepped at **9 m** and **15 m**, that also blurs vision.\n- **Void Slam:** a cold AE with a knockback, stepped at **9 m** and **15 m**.\n- **Pure Void Energy:** focus damage.\n- Potions can dispel his AE spells, so bring cure potions.\n\n## Tactics\n\n- Raiders who do not need to be close stand beyond **15 m** to take the smallest AE hits.\n- Kill each automaton under the vortex and keep the shard on its recast.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Umzok",
+        "https://eq2.fandom.com/wiki/Shard_of_Reverse_Void_Energy",
+        "https://eq2.fandom.com/wiki/Munzok%27s_Material_Bastion",
+        "https://eq2wire.com/2009/06/23/june-23-hotfix/",
+        "https://eq2wire.com/2009/07/14/july-14th-hotfix/"
+      ],
+      "name_confidence": "wiki"
+    },
+    {
+      "primary_mob": "Munzok",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": "https://eq2.fandom.com/wiki/Munzok_the_Corruptor",
+      "strategy_md": "The final fight with Munzok the Corruptor. It is a straight burn, but it needs several tanks, add control, a protective bubble and four posts handled by the right archetypes.\n\n## Before the Pull\n\n- **Dismiss every pet** except deity pets and familiars: summoner pets, healer pets, channeler interceptors, warders, squires. Setting them to passive is not enough; if a pet is charmed, the fight resets.\n- Bring **at least three tanks**: Munzok charms and wipes hate.\n- He drains power, curses and puts noxious DoTs on the raid. Bring potions and clickies.\n- Munzok can be pulled anywhere in the room.\n\n## The Bubble\n\n- An **Energized Void Ripper** (a grey nightblood) spawns. When it dies it leaves an **unstable void protrusion**, a blue-purple bubble that protects everyone inside from **Munzok's Edict**.\n- Everyone stands in the bubble except players running to a post. Overlapping bubbles protect as well.\n\n## Adds\n\n- Munzok calls groups of **abyssal ragers** (nightbloods) from time to time. They are a normal part of the fight; the OT picks them up and the raid burns them down.\n- **Elemental Augers** also join.\n- None of his adds cast curable spells, so save cures for Munzok's own effects.\n- A tank he charms carries an **abyssal channeling** proc that deals mental damage.\n\n## The Posts\n\n- Four posts stand in the room: **divine**, **protective**, **stealth** and **mage**.\n- Their bases light up in turn: **healer, fighter, scout, mage**. When one glows, a player of that archetype runs to it and right-clicks the lower part to disable it.\n- Missing **two in a row** resets the encounter.\n\n## Abilities\n\n- **Void Inferno:** a heat and magic AE that drains power, heaviest within **10 m**, lighter at **14 m** and beyond.\n- **Ripping Voidforce:** hits slightly less hard on players close to him.\n- **Dark Energy of the Void:** a ball of dark energy that gets stronger each time it passes from one player to another.\n- **Eternal Void Presence:** players lose **51%** more power whenever they spend it. Melee hits can trigger **Void Distortion** (clears your target, interrupts, dazes, lowers STR, INT and damage); spells can trigger **Void Feedback** (interrupts, lowers crit and potency).\n- **Eternal Void Aura:** hostile spells and melee hits each have a **5%** chance to trigger a power drain with crit and potency loss, or a daze that stops hostile casting.\n- **Munzok's Sigil of Interference:** starting a spell can trigger **Dark Feedback**, an interrupt with a **9%** power drain, about twice a minute; combat arts have a **7%** chance to trigger **Dark Nullification**, an interrupt, power drain and short stun. Expect heals and rezzes to be cut off.\n- **Acrid Aura:** focus poison damage.",
+      "sources": [
+        "https://eq2.fandom.com/wiki/Munzok_the_Corruptor",
+        "https://eq2wire.com/2009/07/14/july-14th-hotfix/",
+        "https://eq2wire.com/2009/07/29/july-2-hotfix/",
+        "https://eq2wire.com/2009/08/12/august-12th-update/",
+        "https://eq2wire.com/2009/10/21/october-21-hotfix/",
+        "https://eq2wire.com/2009/11/18/hotfix-for-november-18-2009/"
+      ],
+      "name_confidence": "wiki"
+    }
+  ]
+}

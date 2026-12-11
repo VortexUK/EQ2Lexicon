@@ -1,0 +1,39 @@
+{
+  "zone_name": "Halls of the Unseen: The Takeover",
+  "dungeon": true,
+  "sources": [
+    "https://eq2.fandom.com/wiki/Halls_of_the_Unseen:_The_Takeover"
+  ],
+  "encounters": [
+    {
+      "primary_mob": "Drarson McCale",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": null,
+      "sources": [
+        "https://eq2.fandom.com/wiki/Halls_of_the_Unseen:_The_Takeover"
+      ],
+      "name_confidence": "parse"
+    },
+    {
+      "primary_mob": "Evana L'Alval",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": null,
+      "sources": [
+        "https://eq2.fandom.com/wiki/Halls_of_the_Unseen:_The_Takeover"
+      ],
+      "name_confidence": "parse"
+    },
+    {
+      "primary_mob": "Misa Ravensoul",
+      "other_mobs": [],
+      "stage": null,
+      "wiki_url": null,
+      "sources": [
+        "https://eq2.fandom.com/wiki/Halls_of_the_Unseen:_The_Takeover"
+      ],
+      "name_confidence": "parse"
+    }
+  ]
+}
