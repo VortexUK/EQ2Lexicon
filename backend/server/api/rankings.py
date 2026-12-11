@@ -286,6 +286,9 @@ def invalidate_zones_cache(zone_name: str | None = None, *, reclassify: bool = T
     _encounter_required_mobs.cache_clear()
     _raid_boss_names.cache_clear()
     _zone_canonical_map.cache_clear()
+    from backend.server.api import raid_progression  # noqa: PLC0415 — it imports this module
+
+    raid_progression.on_zones_changed()
 
 
 @lru_cache(maxsize=1)

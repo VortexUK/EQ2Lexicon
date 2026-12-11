@@ -28,5 +28,7 @@ describe('PrivacyPage', () => {
     // The two retention promises the code enforces.
     expect(screen.getByText(/Voice-channel presence \(Discord ids\)/)).toBeInTheDocument()
     expect(screen.getAllByText(/90 days/).length).toBeGreaterThan(0)
+    expect(screen.getByText('Kill-submission screenshots')).toBeInTheDocument()
+    expect(screen.getByText(/progression activity log keeps the display name of whoever submitted or decided/)).toBeInTheDocument()
   })
 })

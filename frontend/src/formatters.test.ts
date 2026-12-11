@@ -1,7 +1,70 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest'
 import {
   fmtNum, fmtDuration, fmtLocalDate, fmtLocalTime, fmtLocalDateTime, fmtRelative,
+  fmtLocalDateTimeSeconds, fmtGap, fmtBytes, fmtUtcDateTimeSeconds, possessive,
 } from './formatters'
+
+describe('possessive', () => {
+  it("adds 's, or a bare apostrophe after a final s", () => {
+    expect(possessive('Tidewrack Covenant')).toBe("Tidewrack Covenant's")
+    expect(possessive('The Gilded Ferrets')).toBe("The Gilded Ferrets'")
+    expect(possessive('HOLLOW BLADES')).toBe("HOLLOW BLADES'")
+    expect(possessive('a guild')).toBe("a guild's")
+  })
+})
+
+describe('fmtUtcDateTimeSeconds', () => {
+  it('formats in UTC regardless of the machine zone', () => {
+    expect(fmtUtcDateTimeSeconds(0)).toBe('1970-01-01 00:00:00')
+    expect(fmtUtcDateTimeSeconds(Date.UTC(2026, 11, 4, 21, 14, 9) / 1000)).toBe('2026-12-04 21:14:09')
+    expect(fmtUtcDateTimeSeconds(Date.UTC(2026, 0, 2, 3, 4, 5) / 1000)).toBe('2026-01-02 03:04:05')
+  })
+})
+
+describe('fmtBytes', () => {
+  it('shows bytes below 1 KB as whole bytes', () => {
+    expect(fmtBytes(0)).toBe('0 B')
+    expect(fmtBytes(512)).toBe('512 B')
+  })
+  it('steps by 1024 with one decimal', () => {
+    expect(fmtBytes(3.4 * 1024)).toBe('3.4 KB')
+    expect(fmtBytes(41.2 * 1024 * 1024)).toBe('41.2 MB')
+    expect(fmtBytes(1.5 * 1024 ** 3)).toBe('1.5 GB')
+  })
+})
+
+describe('fmtLocalDateTimeSeconds', () => {
+  it('produces "YYYY-MM-DD HH:MM:SS" from local time', () => {
+    const unix = 1779191137
+    const got = fmtLocalDateTimeSeconds(unix)
+    expect(got).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/)
+    expect(got.startsWith(fmtLocalDate(unix))).toBe(true)
+    expect(got.endsWith(`:${String(new Date(unix * 1000).getSeconds()).padStart(2, '0')}`)).toBe(true)
+  })
+})
+
+describe('fmtGap', () => {
+  it('drops leading zero units', () => {
+    expect(fmtGap(0)).toBe('0s')
+    expect(fmtGap(9)).toBe('9s')
+    expect(fmtGap(47 * 60 + 12)).toBe('47m 12s')
+    expect(fmtGap(3600 + 5)).toBe('1h 00m 05s')
+  })
+
+  it('shows days, hours, minutes and padded seconds', () => {
+    expect(fmtGap(2 * 86400 + 4 * 3600 + 13 * 60 + 5)).toBe('2d 4h 13m 05s')
+    expect(fmtGap(86400)).toBe('1d 0h 00m 00s')
+  })
+
+  it('pads minutes after a larger unit and rounds fractions', () => {
+    expect(fmtGap(3600 + 7 * 60 + 30)).toBe('1h 07m 30s')
+    expect(fmtGap(61.4)).toBe('1m 01s')
+  })
+
+  it('clamps negatives to zero', () => {
+    expect(fmtGap(-5)).toBe('0s')
+  })
+})
 
 describe('fmtNum', () => {
   it('formats integers with locale grouping', () => {

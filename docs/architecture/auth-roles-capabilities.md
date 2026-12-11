@@ -48,6 +48,7 @@ Current `KNOWN_ROLES`:
 | `supporter` | Cosmetic crown badge next to the holder's name; awarded by an admin for donations (Support page, `/api/supporters`) | `has_role` |
 | `subscriber` | Raid-attendance features while they are in limited preview (guild Attendance tab, parser attendance endpoints, the bot's attendance summary). Admins always pass. | `has_role` |
 | `api` | Read-only third-party export API (`/api/export/v1/*`). Opt-in per account and paired with a bearer token, so access is attributable and can be revoked by removing the role or the token. Admins pass. | `has_role` |
+| `progression_curator` | Run the guild progression board: manual kills (of raid bosses and of specials) and the officer kill-submission queue (`/api/admin/progression/*`, `require_progression_curator`), except for their own guilds: a curator may not decide a submission or record or remove a kill for a guild one of their approved characters is in (unresolvable guilds refuse all; admins are exempt). Removing, restoring, reopening and the activity log split: curators remove (soft delete), only admins restore, reopen and read the log (`removed`, `.../restore`, `.../reopen`, `activity`). Curators see the specials list, but adding and removing a special is admin-only (`require_admin`; the list's `can_manage_specials` says which). Like every known role it can be requested through the role-request flow; an admin decides. | `curate_progression` capability via `role_permissions` (migration 0030) |
 
 Role requests are immutable audit history; approving one also inserts the
 `user_roles` row, and that grant can later be revoked without rewriting the
@@ -70,8 +71,11 @@ Resolution, cheapest first:
    checks the roster. Skipping this when officers lack the capability avoids
    the claims + roster lookup.
 
-Today the only capability is `edit_content`, granted to `contributor`. Officers
-do not hold it: content editing is admin/contributor only.
+Two capabilities exist: `edit_content`, granted to `contributor`, and
+`curate_progression`, granted to `progression_curator`. Officers hold
+neither: content editing is admin/contributor only, and curating the
+progression board is admin/curator only (officers submit kills for their own
+guild through a separate, per-guild check).
 
 `KNOWN_CAPABILITIES` is the programmer-facing allowlist.
 `require_capability` raises `ValueError` at route-definition (import) time for

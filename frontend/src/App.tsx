@@ -33,6 +33,7 @@ const AAPlanSharePage   = lazy(() => import('./pages/AAPlanSharePage'))
 const DownloadsPage     = lazy(() => import('./pages/DownloadsPage'))
 const RecruitingPage    = lazy(() => import('./pages/RecruitingPage'))
 const PrivacyPage       = lazy(() => import('./pages/PrivacyPage'))
+const ProgressionManagePage = lazy(() => import('./pages/ProgressionManagePage'))
 
 /** Routes readable WITHOUT a login — the privacy policy must be, by definition. */
 const PUBLIC_PATHS = new Set(['/privacy'])
@@ -405,6 +406,7 @@ function App() {
         <Route path="/consumables" element={<RaidConsumablesPage />} />
         <Route path="/parses"      element={<ParsesPage />} />
         <Route path="/rankings"    element={<RankingsPage />} />
+        <Route path="/rankings/progression/manage" element={<ProgressionManagePage />} />
         <Route path="/stats"       element={<StatsPage />} />
         <Route path="/simulator"   element={<SimulatorPage />} />
         <Route path="/downloads"   element={<DownloadsPage />} />

@@ -1,4 +1,5 @@
 export { Badge } from './Badge'
 export { Button, LinkButton } from './Button'
 export { Card } from './Card'
+export { Modal } from './Modal'
 export { SectionLabel } from './SectionLabel'

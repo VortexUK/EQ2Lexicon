@@ -139,3 +139,173 @@ that cannot change classification (reorders, featured-raid curation) pass
 Each request resolves `current_world()` in the async handler and passes the
 world down explicitly. Do not read `current_world()` inside executor threads
 unless they were started with `run_sync` (which copies contextvars).
+
+## Guild progression board
+
+Code: `backend/server/api/raid_progression.py` (+ `.sql`), route
+`GET /api/rankings/progression?xpac=<short>` (same login gate as the boards;
+default expansion as `/api/rankings/filters` reports it).
+
+**Scoring.** Each guild scores once per boss, from its own first kill. The
+server first is the earliest kill by any guild. The step is the hour: with
+`h = floor((guild_first - server_first) / 3600)` capped at 336 (14 days),
+`points = round(top - (top - floor) * ln(1 + h/24) / ln(15))`: 100 for the
+server first and anything under an hour behind, 99 at one hour, 93 at
+twelve, 87 at a day, then 80, 74, … down to 50 from day 14. Timestamps stay
+epoch seconds: each kill carries `behind_s` (seconds behind the server
+first) and `place` (its order among the guilds' first kills of that boss,
+by exact second; guilds tied to the second go by name; `server_first` is
+place 1). A guild's total is the sum; ties go to the guild whose latest
+scoring kill came first, then by name. The response also lists the
+expansion's raid zones (`zones`: `{zone, bosses_total, bosses}`, the boss
+names in encounter order, zones in the /raids featured-lane order, then x4
+before x2, then name), its specials (`specials: [{name}]`, by name),
+`specials_total`, and per guild `zone_kills` and `specials_killed`.
+
+**Clears.** A guild has cleared a zone when it has a first kill of every
+boss in the zone's current list; the clear time is the latest of those
+kills. Per guild, `zone_clears: {zone: {cleared_at, place, behind_s}}`, placed
+by clear time, ties by guild name. Clears carry no points and specials are
+not part of any zone. A boss added to a zone later un-clears it until the
+guild kills that boss too.
+
+**Sources.**
+
+- Raid bosses: the kills dataset above, raid scope only, for curated
+  encounters of zones typed `raid_x4` or `raid_x2` in the expansion
+  (`_raid_bosses_by_expansion`, cleared by `invalidate_zones_cache`).
+  Guildless kills are ignored and do not start the clock.
+- Specials: bosses a curator adds per server (contested bosses and other
+  mobs the rankings never rank), each with its own top and floor
+  (`parses.progression_specials`, migration 0029). A special counts from the
+  ranking upload of every fight whose `title_key` is `boss_key(name)` (guilded,
+  7+ players) fought in a zone the catalogue places in the special's
+  expansion (the fight's zone canonicalised through the zones names and
+  aliases; a zone the catalogue does not know never counts) and, when that
+  expansion is the server's current one and its start is known (the era
+  lock `rankings._era_lock_for`), started at or after that start
+  (`_special_parse_kill_counts`). A curated encounter mob or encounter name
+  cannot be a special (409); a special whose name later becomes one is
+  "shadowed": the board and the submit targets ignore it (that boss ranks as
+  itself) and the curator list marks it `shadowed: true`.
+- Manual kills (`parses.progression_manual_kills`): one live row per guild
+  per target, the target being a special (`special_id`) or a listed raid boss
+  (`zone` + `boss`, stored under the catalogue's spelling). Recorded by a
+  curator or written by approving a submission; recording the same guild and
+  target again soft-deletes the old row and inserts a new one (new id). When a guild has a parse and a
+  manual kill of the same boss, the earlier wins (`encounter_id` is null when
+  the manual one does; at the same second the parse wins and keeps its link).
+  A manual kill of a boss that has left the curated list is ignored.
+
+**Curators.** The curator routes need the `curate_progression` capability:
+the `progression_curator` role (migration 0030) or an admin. Their paths keep
+the `/api/admin/progression/` prefix: `specials` (list; adding and removing
+a special is admin-only, and the list's `can_manage_specials` says whether
+the caller may), `specials/{id}/kills`, `kills` (`POST {special_id | zone+boss, guild_name,
+killed_at, note?}`, `GET` newest first), `kills/{id}` (remove), and the
+submission queue below. Lists carry display names (`created_by_name`,
+`recorded_by_name`, `submitted_by_name`, `decided_by_name`), never Discord
+ids. Every write drops the world's cached boards (otherwise 60 s) and bumps
+the world's generation; a board build that started before a write does not
+store its result. The expansion selector is every expansion with a curated
+`raid_x4` or `raid_x2` zone (`_raid_expansions`, newest first), so an
+expansion whose raids are all x2 appears too; the default is the server's
+current expansion, else the newest.
+
+**Conflict of interest.** A curator who is not an admin may not approve or
+reject a submission from a guild they belong to, nor record or remove a
+manual kill for it (403: "You cannot decide a submission from your own
+guild." / "You cannot record or remove kills for your own guild."). Belonging
+is any of the caller's approved claims on the server being in that guild,
+resolved from the character cache and census store like the officer check
+(`_claim_guilds`); when a character's guild cannot be resolved, every guild is
+refused. Admins (`ADMIN_DISCORD_IDS`) are exempt. The queue carries
+`can_decide` and the kill lists `can_remove` so the page can disable buttons.
+
+**Nothing removed is lost.** Specials and manual kills are soft-deleted
+(`deleted_at`, `deleted_by`); every read, every list and the unique indexes
+skip deleted rows. A removed special's kills stay untouched and drop off the
+board with it. Admin-only (`require_admin`): `GET /api/admin/progression/removed`
+(removed specials and kills, with `deleted_at` and `deleted_by_name`),
+`POST .../specials/{id}/restore` (409 while a live special has the same name),
+`POST .../kills/{id}/restore` (the guild's live kill of the same target is
+removed in the same transaction) and `POST .../submissions/{id}/reopen` (back
+to pending, decision cleared; reopening an approval removes the manual kill
+that approval wrote, which the submission records as `kill_id`, and restores
+the guild's earlier kill that approval replaced, `replaced_kill_id`, when the
+guild has no live kill of the target by then: response
+`{removed_kill_id, restored_kill_id}`, logged as `kill_restored`; 409 when
+the guild already has another pending submission for the target). Approve,
+kill restore and reopen answer 409 "This boss is no longer on the list."
+when the target's special was removed or the boss left the curated list,
+and approve answers 409 "Someone else just changed this kill; try again."
+when a concurrent write took the guild's kill row first.
+
+**Activity log.** `parses.progression_activity` gets one row, in the same
+transaction, for every submission created, approved, rejected, reopened or
+purged (no actor), special added, removed or restored, and manual kill
+recorded (a replacement included), removed or restored, besides the
+`audit_log` lines. Rows keep the actor's display name at the time; erasure
+nulls the actor and the name. `detail` keys the page reads: `killed_at`,
+`old_killed_at` + `new_killed_at` (a replaced kill, or a curator's corrected
+time on approve), `reason` (a rejection), `points` (a special's top). Admin
+only: `GET /api/admin/progression/activity?limit=100&before=<id>` returns
+`{entries: [{id, at, actor_name, action, guild_name, target, zone, detail}],
+next_before}`, newest first.
+
+**Submissions.** An officer or leader of a guild (an approved claim on the
+server whose roster rank is in the guild's officer ranks, rank 0 always;
+served from the character cache, census store and roster cache, never a live
+Census call) can submit a kill for that guild:
+
+- `GET /api/rankings/progression/submit-options?xpac=` gives the guilds the
+  caller may submit for, the expansion's targets (its raid bosses, then its
+  specials) and `existing`: per guild, the kills the board already counts.
+- `POST /api/rankings/progression/submissions` (multipart: `guild_name`,
+  `kind` `boss` with `zone` + `boss` or `special` with `special_id`,
+  `killed_at`, `note?`, 1 to 4 `images`; 10 an hour per session user, keyed
+  on the session only (`session_user_rate_key`: an `Authorization` header,
+  which this route never reads, does not change the bucket)). Refused with 409
+  when the guild already has a pending submission for the target, or when the
+  kill the board counts is at or before the submitted time (a later time would
+  change nothing).
+- `GET /api/rankings/progression/submissions/mine`: the latest 50 of the
+  caller's guilds.
+
+Screenshots: each file at most 3 MB raw (the app's 12 MiB request cap holds
+four), PNG, JPEG, GIF, WebP or BMP only (Pillow may pick no other decoder),
+at most 20 megapixels in total, re-encoded to WebP (quality 80, at most
+1920 px a side, EXIF orientation applied, then no EXIF, ICC or other
+metadata; an animated image keeps its first frame; a JPEG decodes straight
+at the reduced size) one image at a time per process, and stored as `bytea` in
+`progression_submission_images`. A generated noisy 1920x1080 frame comes out
+at about 180 to 350 KB. They are kept for 90 days after the decision
+(`IMAGE_RETENTION_AFTER_DECISION_S`; 0 would delete them in the decision's
+transaction) and deleted by the retention sweep (`run_tombstone_sweeps`) once
+`decided_at` + 90 days has passed. Undecided submissions are purged with their
+images 90 days after `submitted_at` (or the last reopening), so a pending one
+never loses its images sooner than a decided one. These purges run in their
+own transaction after the tombstone and tamper sweeps, so a failure (logged
+at WARNING) cannot roll the others back. The sweep's summary line
+carries `progression_image_bytes`, the space the screenshots use. Curators see
+the queue at `GET /api/admin/progression/submissions?status=pending|approved|rejected`
+(pending oldest first, at most 200), with `images_total_bytes` for the server
+and each entry's kept `images`. Each pending entry carries
+`existing_kill` (the counted kill, its `source` parse or manual, and `delta_s`
+= submitted minus existing, negative when the submission is earlier),
+`server_first_at` and `would_be_server_first`. Images come from
+`.../submissions/{id}/images/{image_id}` (`no-store`; 404 once purged). `POST .../approve`
+(`{killed_at?, note?}`) writes the guild's manual kill, but never moves one on
+record later, and returns `changed` (whether the board's counted kill moved);
+`POST .../reject` (`{reason?}`) writes no kill. Both are one transaction and
+409 once decided.
+
+**Known limits.**
+
+- Guilds are matched by name (trimmed, lowercased): a renamed guild is two
+  guilds.
+- Kill times are the uploader's clock (`started_at`).
+- Deleting or hiding the parse of a guild's first kill moves its date to the
+  next kill on record, and may move the server first for everyone.
+- Kills made before a boss was curated count once a curator adds it: the
+  board is recomputed from the parses, never frozen.

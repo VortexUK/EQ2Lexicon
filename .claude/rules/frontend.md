@@ -32,6 +32,7 @@ The 2026-05-29 cleanliness audit introduced a set of canonical primitives, hooks
 | `<Card>` | Any surface panel with the gold-tinted edge + soft shadow. Don't hand-roll `border border-border rounded bg-surface` divs. |
 | `<SectionLabel variant>` | Uppercase eyebrow heading. `variant`: `gold` (default, brand) or `muted` (secondary headings in dense forms / admin tables). |
 | `<Badge variant>` | Small rounded status label. `variant`: `success`/`warning`/`danger`/`info`/`muted`/`gold`. Replaces ad-hoc badge styling. |
+| `<Modal>` | Portaled overlay dialog (backdrop, Escape closes). Use it for forms that open over a page. |
 | `<TabButton active onClick>` | The active-underline tab button (gold border-bottom on active). Wrap a group in `<div className="flex border-b border-border">`. |
 | `<Textarea mono>` | Dark-theme textarea. `mono` for code/regex/markdown editors. Includes the Preflight reset so it doesn't render white. |
 | `<DiscordButton href? children?>` | The "Sign in with Discord" link. Defaults to the right href + label; just `<DiscordButton />` is usually all you need. |
@@ -47,7 +48,7 @@ The 2026-05-29 cleanliness audit introduced a set of canonical primitives, hooks
 | `useTooltipPosition({ x, y, width, ... })` | Viewport-aware fixed-position coords with right/bottom flip. Pure helper also exported: `clampTooltipPosition(opts)`. |
 | `useItemTooltip()` | `{ tooltip, showTip, hideTip, moveTip }` — the boilerplate for hover-state-with-mouse-coords used by `<ItemTooltip>`. Colocated with `ItemTooltip.tsx`. |
 | `useDebounce(fn, delay)` | Stable debounced wrapper around `fn`. Cleared on unmount automatically. (No `.cancel()` method yet — see follow-up task #197 if you need synchronous cancel.) |
-| `useAuth()` + `isContributor(auth)` + `isUser(data)` | Auth state hook + the canonical "can the user edit?" derivation + a runtime type guard. Don't compute `auth.user.is_admin \|\| auth.user.static_roles.includes('contributor')` inline. |
+| `useAuth()` + `isContributor(auth)` + `isProgressionCurator(auth)` + `isUser(data)` | Auth state hook + the canonical "can the user edit?" derivation + a runtime type guard. Don't compute `auth.user.is_admin \|\| auth.user.static_roles.includes('contributor')` inline. |
 | `useServer()` | Per-server bootstrap data (`world`, `displayName`, `maxLevel`, `currentXpac`, etc.) — see "Per-server architecture" above. |
 | `useCensusStream<T>` (`subscribe<T>`) | SSE refresh stream. The `subscribe` API is generic; pass the type argument and you won't need an `as Character` cast. |
 
@@ -60,7 +61,7 @@ The 2026-05-29 cleanliness audit introduced a set of canonical primitives, hooks
 
 ### Formatters — `frontend/src/formatters.ts`
 
-`fmtNum`, `fmtNumOrDash`, `fmtDuration`, `fmtLocalDate`, `fmtLocalTime`, `fmtLocalDateTime`, `fmtRelative`. Don't reinvent date arithmetic with inline `new Date(unix * 1000)` — the formatters handle the `* 1000` and the locale/threshold logic. `fmtRelative` switches to a date string for anything older than ~8 weeks.
+`fmtNum`, `fmtNumOrDash`, `fmtDuration`, `fmtLocalDate`, `fmtLocalTime`, `fmtLocalDateTime`, `fmtLocalDateTimeSeconds`, `fmtUtcDateTimeSeconds`, `fmtRelative`, `fmtGap` (compact duration to the second), `fmtBytes`, `possessive`. Don't reinvent date arithmetic with inline `new Date(unix * 1000)` — the formatters handle the `* 1000` and the locale/threshold logic. `fmtRelative` switches to a date string for anything older than ~8 weeks.
 
 ### Design tokens — `frontend/src/index.css`
 

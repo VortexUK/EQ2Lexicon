@@ -138,13 +138,14 @@ def require_admin(request: Request) -> SessionUser:
 # capability also needs role_permissions rows in a users-schema migration;
 # supporter (badge), subscriber (attendance) and api (export) are checked
 # directly with has_role() and have none.
-KNOWN_ROLES: frozenset[str] = frozenset({"contributor", "supporter", "subscriber", "api"})
+# progression_curator gates curate_progression (migration 0030).
+KNOWN_ROLES: frozenset[str] = frozenset({"contributor", "supporter", "subscriber", "api", "progression_curator"})
 
 # Programmer-facing capability allowlist. `require_capability` raises at
 # route-definition time if a typo'd string is used, so a misnamed capability
 # can never silently authorize nothing. Adding a new capability is two lines:
 # add the string here AND seed its role_permissions rows in a users-schema migration.
-KNOWN_CAPABILITIES: frozenset[str] = frozenset({"edit_content"})
+KNOWN_CAPABILITIES: frozenset[str] = frozenset({"edit_content", "curate_progression"})
 
 
 async def is_contributor(user: SessionUser | None) -> bool:
@@ -218,3 +219,7 @@ def require_capability(capability: str):
 # import this name; a future capability-aware route can either build its own
 # (`require_capability("foo")`) or define a sibling alias here.
 require_editor = require_capability("edit_content")
+
+# Progression board curation: decide kill submissions, add/remove specials,
+# record/remove kills by hand (backend/server/api/raid_progression.py).
+require_progression_curator = require_capability("curate_progression")

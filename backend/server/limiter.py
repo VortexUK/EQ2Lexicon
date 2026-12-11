@@ -76,3 +76,10 @@ def upload_rate_key(request: Request) -> str:
 
 # Same keying for authenticated non-upload writes (officer/admin actions).
 user_rate_key = upload_rate_key
+
+# For routes that authenticate by SESSION only: the session user, else the
+# real client IP. Unlike ``user_rate_key`` it ignores any Authorization
+# header, which such a route never checks, so a junk bearer value cannot buy
+# a fresh bucket per request. (The default key already behaves so; the name
+# says why a route must not switch to ``user_rate_key``.)
+session_user_rate_key = request_rate_key

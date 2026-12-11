@@ -159,6 +159,19 @@ def erase_user_sync(
         cur = conn.execute("DELETE FROM tamper_reports WHERE uploader_discord_id = %s", (discord_id,))
         result.tamper_reports_deleted = cur.rowcount
         conn.execute("UPDATE tamper_reports SET acknowledged_by = NULL WHERE acknowledged_by = %s", (discord_id,))
+        # Guild progression board: the admin who added a special or
+        # recorded a kill. The rows stay (server records), the author goes.
+        conn.execute("UPDATE progression_specials SET created_by = NULL WHERE created_by = %s", (discord_id,))
+        conn.execute("UPDATE progression_manual_kills SET recorded_by = NULL WHERE recorded_by = %s", (discord_id,))
+        # Kill submissions: the officer who sent one and the curator who
+        # decided it. The submission rows stay for the curators' history.
+        conn.execute("UPDATE progression_submissions SET submitted_by = NULL WHERE submitted_by = %s", (discord_id,))
+        conn.execute("UPDATE progression_submissions SET decided_by = NULL WHERE decided_by = %s", (discord_id,))
+        # Removals (soft deletes) and the activity log: the name at the
+        # time identifies the person too, so it goes with the id.
+        conn.execute("UPDATE progression_specials SET deleted_by = NULL WHERE deleted_by = %s", (discord_id,))
+        conn.execute("UPDATE progression_manual_kills SET deleted_by = NULL WHERE deleted_by = %s", (discord_id,))
+        conn.execute("UPDATE progression_activity SET actor = NULL, actor_name = NULL WHERE actor = %s", (discord_id,))
         conn.commit()
 
     return result

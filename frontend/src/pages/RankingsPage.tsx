@@ -8,6 +8,8 @@ import { fmtDuration, fmtLocalDate, fmtNum } from '../formatters'
 import { percentileColor } from '../percentileColors'
 import { useClasses } from '../useClasses'
 import { safeSetParams } from '../lib/searchParams'
+import ProgressionBoard from './rankings/ProgressionBoard'
+import ProgressionToolbar from './rankings/ProgressionToolbar'
 
 // Canonical EQ2 archetype order for the grouped class dropdown.
 const ARCHETYPE_ORDER = ['Fighter', 'Priest', 'Scout', 'Mage']
@@ -120,6 +122,8 @@ export default function RankingsPage() {
   const [boss, setBoss] = useState(() => searchParams.get('boss') || '')
   const [metric, setMetric] = useState(() => searchParams.get('metric') || 'dps')
   const [cls, setCls] = useState(() => searchParams.get('class') || '')
+  // The guild progression board replaces the per-boss board while active.
+  const [progression, setProgression] = useState(() => searchParams.get('view') === 'progression')
   const { byName: classByName } = useClasses()
   // Explicit ?xpac in URL overrides the zone-derived expansion. null = derive.
   const [xpacOverride, setXpacOverride] = useState<string | null>(
@@ -183,6 +187,7 @@ export default function RankingsPage() {
   // is slightly stale, state remains the source of truth.
   useEffect(() => {
     const next = new URLSearchParams()
+    if (progression) next.set('view', 'progression')
     if (size)    next.set('size',   size)
     if (zone)    next.set('zone',   zone)
     if (boss)    next.set('boss',   boss)
@@ -190,13 +195,14 @@ export default function RankingsPage() {
     if (cls)     next.set('class',  cls)
     if (xpacOverride) next.set('xpac', xpacOverride)
     safeSetParams(setSearchParams as (...args: unknown[]) => void, [next, { replace: true }])
-  }, [size, zone, boss, metric, cls, xpacOverride, setSearchParams])
+  }, [progression, size, zone, boss, metric, cls, xpacOverride, setSearchParams])
 
   // ── Click handlers ───────────────────────────────────────────────────────
   // Picking a zone from the top bar also selects its first boss.
   const pickZone = useCallback(
     (scopeKey: string, zoneName: string, zones: FilterZone[]) => {
       const z = zones.find(x => x.zone === zoneName)
+      setProgression(false)
       setSize(scopeKey)
       setZone(zoneName)
       setBoss(z?.bosses[0] ?? '')
@@ -236,7 +242,7 @@ export default function RankingsPage() {
 
   // ── Board fetch ──────────────────────────────────────────────────────────
   const boardUrl = useMemo(() => {
-    if (!size || !zone || !boss) return null
+    if (progression || !size || !zone || !boss) return null
     const u = new URL('/api/rankings', window.location.origin)
     u.searchParams.set('size', size)
     u.searchParams.set('zone', zone)
@@ -244,7 +250,7 @@ export default function RankingsPage() {
     u.searchParams.set('metric', metric)
     if (cls && metric !== 'speed' && metric !== 'guild_dps') u.searchParams.set('class', cls)
     return u.toString()
-  }, [size, zone, boss, metric, cls])
+  }, [progression, size, zone, boss, metric, cls])
 
   const { data: board, loading } = useFetch<RankingsResponse>(boardUrl)
 
@@ -256,7 +262,7 @@ export default function RankingsPage() {
 
   return (
     <main className="page-enter mx-auto max-w-5xl px-4 py-6">
-      {/* Top — category nav: Raids · Expansion · Dungeons · Raid Guides */}
+      {/* Top — category nav: Expansion · Raids · Dungeons · Progression · Raid Guides */}
       <div className="mb-5">
         <FilterBar>
           {raidExpansions.length > 0 && (
@@ -268,24 +274,40 @@ export default function RankingsPage() {
           )}
           <FilterDropdown
             label="Raids"
-            active={size === 'raid'}
-            value={size === 'raid' ? zone : ''}
+            active={!progression && size === 'raid'}
+            value={!progression && size === 'raid' ? zone : ''}
             options={raidZonesForXpac.map(z => ({ value: z.zone, label: z.zone }))}
             onChange={v => pickZone('raid', v, raidZonesForXpac)}
           />
           <FilterDropdown
             label="Dungeons"
-            active={size === 'group'}
-            value={size === 'group' ? zone : ''}
+            active={!progression && size === 'group'}
+            value={!progression && size === 'group' ? zone : ''}
             options={groupZonesForXpac.map(z => ({ value: z.zone, label: z.zone }))}
             onChange={v => pickZone('group', v, groupZonesForXpac)}
           />
+          {/* A plain segment (no menu), styled as a FilterDropdown bar trigger. */}
+          <button
+            type="button"
+            aria-pressed={progression}
+            onClick={() => setProgression(true)}
+            className={`flex appearance-none items-center border-0 px-4 py-2 font-heading text-sm tracking-wide transition-colors cursor-pointer ${
+              progression ? 'bg-gold/10 text-gold-bright' : 'bg-transparent text-gold hover:bg-gold/10 hover:text-gold-bright'
+            }`}
+          >
+            Progression
+          </button>
           <FilterDropdown label="Raid Guides" disabled value="" options={[]} onChange={() => {}} />
         </FilterBar>
       </div>
 
       {/* Middle — selected zone title + type */}
-      {zone ? (
+      {progression ? (
+        <div className="mb-5">
+          <h2 className="font-heading text-[1.8rem] leading-tight text-gold">Progression</h2>
+          <p className="mt-0.5 text-sm text-text-muted">Guild raid progression</p>
+        </div>
+      ) : zone ? (
         <div className="mb-5">
           <h2 className="font-heading text-[1.8rem] leading-tight text-gold">{zone}</h2>
           <p className="mt-0.5 text-sm text-text-muted">{size === 'raid' ? 'Raid Zone' : 'Dungeon'}</p>
@@ -306,7 +328,10 @@ export default function RankingsPage() {
       )}
 
       {/* Lower — view filters: Type / Boss / Class */}
-      {size && zone && (
+      {progression && <ProgressionToolbar xpac={xpac || undefined} />}
+      {progression && <ProgressionBoard xpac={xpac || undefined} />}
+
+      {!progression && size && zone && (
         <div className="mb-4">
           <FilterBar>
             <FilterDropdown value={metric} options={metrics} onChange={v => setMetric(v)} />
@@ -327,11 +352,11 @@ export default function RankingsPage() {
         </div>
       )}
 
-      {loading && <p className="text-text-muted">Loading…</p>}
-      {!loading && size && zone && boss && board && board.rows.length === 0 && (
+      {!progression && loading && <p className="text-text-muted">Loading…</p>}
+      {!progression && !loading && size && zone && boss && board && board.rows.length === 0 && (
         <p className="text-text-muted">No ranked kills recorded for this boss yet.</p>
       )}
-      {!loading && board && board.rows.length > 0 && size && zone && boss && (
+      {!progression && !loading && board && board.rows.length > 0 && size && zone && boss && (
         <Card className="p-0 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>

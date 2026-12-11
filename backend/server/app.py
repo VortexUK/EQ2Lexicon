@@ -73,6 +73,7 @@ from backend.server.api.notifications import router as notifications_router
 from backend.server.api.parses import router as parses_router
 from backend.server.api.progression import router as progression_router
 from backend.server.api.raid_planning import router as raid_planning_router
+from backend.server.api.raid_progression import router as raid_progression_router
 from backend.server.api.raid_schedule import router as raid_schedule_router
 from backend.server.api.raid_strategies import router as raid_strategies_router
 from backend.server.api.rankings import router as rankings_router
@@ -495,7 +496,9 @@ def create_app(session_secret: str | None = None) -> FastAPI:
                 _log.exception("[retention] parse sweep failed")
             try:
                 swept = await asyncio.to_thread(parse_cleanup.run_tombstone_sweeps)
-                if any(swept.values()):
+                # progression_image_bytes is a size, logged with the counts
+                # but not a reason to log on its own.
+                if any(v for k, v in swept.items() if k != "progression_image_bytes"):
                     _log.info("[retention] tombstones %s", swept)
             except Exception:
                 _log.exception("[retention] tombstone sweep failed")
@@ -645,6 +648,7 @@ def create_app(session_secret: str | None = None) -> FastAPI:
         refresh_router,
         parses_router,
         rankings_router,
+        raid_progression_router,
         classes_router,
         zones_router,
         zones_admin_router,

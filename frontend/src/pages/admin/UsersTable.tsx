@@ -12,6 +12,11 @@ import {
   fmt,
 } from './types'
 
+/** Display labels for role chips whose wire name reads badly; others show as sent. */
+const ROLE_LABEL: Record<string, string> = {
+  progression_curator: 'Progression curator',
+}
+
 // ── UserRow ───────────────────────────────────────────────────────────────────
 
 function UserRow({ user, onAction }: { user: UserItem; onAction: () => void }) {
@@ -119,7 +124,7 @@ function UserRow({ user, onAction }: { user: UserItem; onAction: () => void }) {
               key={role}
               className="text-[0.7rem] text-gold-bright bg-gold/15 border border-gold/40 rounded-sm px-1.5 py-[1px] uppercase tracking-[0.04em]"
             >
-              {role}
+              {ROLE_LABEL[role] ?? role}
             </span>
           ))}
           {user.roles.length === 0 && (
@@ -216,6 +221,30 @@ function UserRow({ user, onAction }: { user: UserItem; onAction: () => void }) {
               title="Grant read-only export-API access (rankings + ability breakdowns for third-party tools)"
             >
               Grant api
+            </Button>
+          )}
+          {/* Progression curator — reviews guild kill submissions and
+              keeps the progression board's specials and hand-recorded
+              kills (/rankings/progression/manage). */}
+          {user.roles.includes('progression_curator') ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => toggleRole('progression_curator', false)}
+              disabled={busy}
+              title="Revoke the Progression curator role"
+            >
+              Revoke progression curator
+            </Button>
+          ) : (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => toggleRole('progression_curator', true)}
+              disabled={busy}
+              title="Grant the Progression curator role (reviews progression kill submissions, specials and hand-recorded kills)"
+            >
+              Make progression curator
             </Button>
           )}
         </div>

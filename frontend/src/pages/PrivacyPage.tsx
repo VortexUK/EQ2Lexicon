@@ -51,6 +51,8 @@ Tokens you create for the upload clients are stored hashed. We keep the token's 
 ### Other things you do on the site
 Favourite characters, saved AA plans (optionally shared by link), raid availability, item-watch entries, guild raid schedules and settings, guild recruitment profiles and uploaded guild logos (each save and logo upload records which Discord account made it), role requests and the notes on them, and download counts for the clients. Officer actions record which Discord account took them.
 
+Guild officers can submit raid kills for the progression board with screenshots. The screenshots are stored for **90 days** after a progression curator decides on the submission and then deleted; the progression activity log keeps the display name of whoever submitted or decided.
+
 ### Server logs and security
 Our application logs record, per request, a request id, your Discord id when signed in, and the server world. A small number of security-relevant events also record your **IP address and browser user agent**: an invalid or non-approved API token, a failed upload signature, a rejected malformed upload, and a client exceeding its upload budget. Our hosting provider's edge also keeps standard HTTP access logs (IP address, user agent, path, status, timing) for every request. We do not run analytics, advertising, or tracking scripts of any kind.
 
@@ -100,6 +102,7 @@ Because uploads describe whole raids, the site holds in-game **character names**
 | Duplicate uploads of one boss kill | collapsed to one after 3 days |
 | Attendance (characters) | until an officer deletes the session |
 | Voice-channel presence (Discord ids) | 90 days |
+| Kill-submission screenshots | 90 days after a curator's decision |
 | Tamper and quarantine reports | until reviewed and purged by an administrator |
 | Application and hosting logs | 30 days (Railway's retention on our plan) |
 | Backups | rolling 7 days |

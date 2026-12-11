@@ -1,0 +1,158 @@
+// ── Shared types for the progression board, kill submissions and curation ────
+
+export interface ProgressionKill {
+  boss: string
+  zone: string | null
+  special: boolean
+  killed_at: number
+  /** Seconds behind the server first; 0 for the first. */
+  behind_s: number
+  /** 1 = server first, 2 = second guild to kill it, … */
+  place: number
+  points: number
+  server_first?: boolean
+  encounter_id: number | null
+}
+
+export interface ProgressionGuild {
+  rank: number
+  guild_name: string
+  points: number
+  server_firsts: number
+  /** Kills per zone name; a missing zone is 0. */
+  zone_kills: Record<string, number>
+  specials_killed: number
+  /** Only zones the guild has fully cleared. Absent from older API containers. */
+  zone_clears?: Record<string, ZoneClear>
+  kills: ProgressionKill[]
+}
+
+export interface ZoneClear {
+  cleared_at: number
+  /** 1 = server first clear. */
+  place: number
+  /** Seconds behind the first clear; 0 for the first. */
+  behind_s: number
+}
+
+export interface ProgressionZone {
+  zone: string
+  bosses_total: number
+  /** The zone's bosses in order. Absent from older API containers. */
+  bosses?: string[]
+}
+
+export interface ProgressionResponse {
+  expansion: string
+  expansions: { short: string; name: string }[]
+  zones: ProgressionZone[]
+  specials_total: number
+  /** The specials in order. Absent from older API containers. */
+  specials?: { name: string }[]
+  scoring: { top: number; floor: number; days: number; step?: string }
+  guilds: ProgressionGuild[]
+}
+
+/** Something a kill can be recorded against: a raid boss or a special. */
+export type KillTarget =
+  | { kind: 'boss'; zone: string; boss: string }
+  | { kind: 'special'; special_id: number; name: string }
+
+export interface SubmitOptions {
+  /** Guilds the user may submit for; empty = cannot submit. */
+  guilds: string[]
+  expansion: string
+  targets: KillTarget[]
+  /** Kills the board already counts, per guild the caller can submit for. */
+  existing?: Record<string, ExistingKill[]>
+}
+
+export interface ExistingKill {
+  kind: 'boss' | 'special'
+  zone: string | null
+  boss: string
+  killed_at: number
+}
+
+export type SubmissionStatus = 'pending' | 'approved' | 'rejected'
+
+export interface Submission {
+  id: number
+  guild_name: string
+  kind: 'boss' | 'special'
+  zone: string | null
+  boss: string
+  killed_at: number
+  note: string | null
+  status: SubmissionStatus
+  submitted_at: number
+  decided_at: number | null
+  decision_note: string | null
+}
+
+export interface CuratorSubmission extends Submission {
+  submitted_by_name: string | null
+  /** Screenshots; kept 90 days after a decision, then purged (empty). */
+  images: { id: number; byte_size: number }[]
+  /** Pending only: the kill the board already counts for this guild and boss. */
+  existing_kill?: {
+    killed_at: number
+    encounter_id: number | null
+    source: 'parse' | 'manual'
+    /** Submitted time minus existing time; negative = the submission is earlier. */
+    delta_s: number
+  } | null
+  server_first_at?: number | null
+  would_be_server_first?: boolean
+  /** False when the curator is in the submitting guild. Missing = true (older API). */
+  can_decide?: boolean
+  decided_by_name?: string | null
+}
+
+/** An entry of the admin-only progression activity log. */
+export interface ActivityEntry {
+  id: number
+  at: number
+  actor_name: string | null
+  action: string
+  guild_name: string | null
+  target: string | null
+  zone: string | null
+  detail: Record<string, unknown> | null
+}
+
+export interface RemovedSpecial {
+  id: number
+  name: string
+  expansion_short: string
+  points_top: number
+  points_floor: number
+  created_by_name?: string | null
+  deleted_at: number
+  deleted_by_name: string | null
+}
+
+export interface RemovedKill extends HandKill {
+  deleted_at: number
+  deleted_by_name: string | null
+}
+
+export interface HandKill {
+  id: number
+  guild_name: string
+  killed_at: number
+  note: string | null
+  special_id: number | null
+  special_name: string | null
+  zone: string | null
+  boss: string | null
+  /** False when the curator is in this guild. Missing = true (older API). */
+  can_remove?: boolean
+  recorded_by_name?: string | null
+}
+
+export const SUBMISSION_BADGE: Record<SubmissionStatus, 'warning' | 'success' | 'danger'> = {
+  pending: 'warning',
+  approved: 'success',
+  rejected: 'danger',
+}

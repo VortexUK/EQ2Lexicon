@@ -146,8 +146,14 @@ TAMPER_REPORT_ACKED_RETENTION_DAYS = 90
 
 
 def run_tombstone_sweeps(now: int | None = None) -> dict[str, int]:
-    """Expire ingest_log purge tombstones and old tamper reports. Returns
-    ``{"tombstones_expired": n, "tamper_reports_expired": m}``."""
+    """Expire ingest_log purge tombstones, old tamper reports, undecided
+    progression-board kill submissions (with their screenshots) and the
+    screenshots of decided ones past their keep window. Returns the counts
+    plus ``progression_image_bytes``, the screenshots still stored (a size,
+    not a count: the caller's "anything happened" test skips it).
+
+    The progression purges run in their own transaction after the others,
+    so a failure in one cannot roll back the other."""
     now = int(time.time()) if now is None else now
     conn = parses_db.init_db()
     try:
@@ -160,4 +166,39 @@ def run_tombstone_sweeps(now: int | None = None) -> dict[str, int]:
         conn.commit()
     finally:
         conn.close()
-    return {"tombstones_expired": tombstones, "tamper_reports_expired": tamper}
+    return {
+        "tombstones_expired": tombstones,
+        "tamper_reports_expired": tamper,
+        **_run_progression_purges(now),
+    }
+
+
+def _run_progression_purges(now: int) -> dict[str, int]:
+    """The progression board's 90-day submission and screenshot purges, in
+    a transaction of their own. A failure is logged and reported as zeros;
+    the next sweep tries again."""
+    # Local import: the board module imports the rankings, which import
+    # this package's store; the sweep only needs these at run time.
+    from backend.server.api.raid_progression import (  # noqa: PLC0415
+        image_bytes_total_sync,
+        purge_decided_images_sync,
+        purge_stale_submissions_sync,
+    )
+
+    conn = parses_db.init_db()
+    try:
+        submissions = purge_stale_submissions_sync(conn, now)
+        images = purge_decided_images_sync(conn, now)
+        image_bytes = image_bytes_total_sync(conn)
+        conn.commit()
+    except Exception as exc:  # noqa: BLE001 -- one sweep must not stop the other
+        conn.rollback()
+        _log.warning("[retention] progression purge failed: %s", exc)
+        return {"progression_submissions_expired": 0, "progression_images_expired": 0, "progression_image_bytes": 0}
+    finally:
+        conn.close()
+    return {
+        "progression_submissions_expired": submissions,
+        "progression_images_expired": images,
+        "progression_image_bytes": image_bytes,
+    }

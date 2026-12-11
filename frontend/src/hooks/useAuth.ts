@@ -96,6 +96,15 @@ export function isSubscriber(auth: AuthState): boolean {
     (auth.user.is_admin || auth.user.static_roles.includes('subscriber'))
 }
 
+/** True if the authed user is an admin or has the 'progression_curator' role —
+ *  the gate for reviewing progression kill submissions, specials and
+ *  hand-recorded kills (/rankings/progression/manage). The server enforces
+ *  the same rule on the /api/admin/progression routes. */
+export function isProgressionCurator(auth: AuthState): boolean {
+  return auth.status === 'authenticated' &&
+    (auth.user.is_admin || auth.user.static_roles.includes('progression_curator'))
+}
+
 /** True if the authed user is an admin (env-driven, see ADMIN_DISCORD_IDS).
  *  Stricter than `isContributor` — used to gate admin-only affordances like
  *  the featured raid expansion / zone curation UI on /raids. */
