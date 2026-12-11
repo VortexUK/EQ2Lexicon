@@ -284,7 +284,7 @@ export function ExpansionSection({
     const overId = String(over.id)
 
     let destLaneName: string | null | undefined = undefined
-    let toIdx: number = -1
+    let toIdx: number
 
     if (overId.startsWith(ZONE_ID_PREFIX)) {
       // Dropped on a zone — destination is that zone's lane.
