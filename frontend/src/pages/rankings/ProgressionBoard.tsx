@@ -1,31 +1,39 @@
 /**
  * ProgressionBoard — the guild progression view of the Rankings page.
  *
- * Guilds earn points for their first kill of each raid boss in an expansion:
+ * Guilds earn points for their first kill of each raid boss in an expansion.
+ * Two scoring systems, switched by the By time / By place tabs (`scoring`
+ * prop, owned by the page so it can live in the URL): by time (default) is
  * full points for the server first, falling (each hour when
- * `scoring.step === 'hour'`) to the floor from day `scoring.days` on.
+ * `scoring.step === 'hour'`) to the floor from day `scoring.days` on; by
+ * place is full points for the first guild and `scoring.step_points` fewer
+ * for each place after, never below the floor.
  * Admin-defined "specials" (contested bosses and the like) score the same
  * way. The table has one `killed/total` column per raid zone, in the order
  * the API sends `zones`, plus Specials; hovering, focusing or tapping a cell
  * opens a panel with that guild's kills there (KillsPopover.tsx).
- * Data: GET /api/rankings/progression?xpac=<short> (xpac omitted = the
- * server's current expansion).
+ * Data: GET /api/rankings/progression?xpac=<short>&scoring=place (xpac
+ * omitted = the server's current expansion; scoring omitted = by time).
  */
 import { Link } from 'react-router-dom'
 
 import { Card } from '../../components/ui'
+import { TabButton } from '../../components/ui/TabButton'
 import { useFetch } from '../../hooks/useFetch'
 import { fmtNum } from '../../formatters'
 import { KillsCell, KillsPanel, specialRows, useKillsPopover, zoneRows } from './KillsPopover'
-import type { ProgressionResponse } from './types'
+import type { ProgressionResponse, ScoringMode } from './types'
 
 export { fmtBehind } from './KillsPopover'
-export type { ProgressionGuild, ProgressionKill, ProgressionResponse } from './types'
+export type { ProgressionGuild, ProgressionKill, ProgressionResponse, ScoringMode } from './types'
 
 /** Cell key: [guild, zone] — zone null for the Specials column. */
 const cellKey = (guild: string, zone: string | null) => JSON.stringify([guild, zone])
 
-function scoringRule({ top, floor, days, step }: ProgressionResponse['scoring']): string {
+function scoringRule({ mode, top, floor, days, step, step_points }: ProgressionResponse['scoring']): string {
+  if (mode === 'place') {
+    return `${top} points for the first guild to kill a boss, ${step_points ?? 10} fewer for each place after, never less than ${floor}.`
+  }
   return step === 'hour'
     ? `${top} points for the server first, falling each hour to ${floor} from day ${days}.`
     : `${top} points for a kill within a day of the server first, falling to ${floor} from day ${days}.`
@@ -61,21 +69,46 @@ function OpenPanel({ data, popover }: { data: ProgressionResponse; popover: Retu
   )
 }
 
-export default function ProgressionBoard({ xpac }: { xpac?: string }) {
-  const url = xpac
-    ? `/api/rankings/progression?xpac=${encodeURIComponent(xpac)}`
-    : '/api/rankings/progression'
-  const { data, loading, error } = useFetch<ProgressionResponse>(url)
+const SCORING_TABS: { mode: ScoringMode; label: string }[] = [
+  { mode: 'time', label: 'By time' },
+  { mode: 'place', label: 'By place' },
+]
+
+interface Props {
+  xpac?: string
+  /** Active scoring system; the page owns it. Default by time. */
+  scoring?: ScoringMode
+  /** Omit to hide the tabs. */
+  onScoring?: (mode: ScoringMode) => void
+}
+
+export default function ProgressionBoard({ xpac, scoring = 'time', onScoring }: Props) {
+  const query = new URLSearchParams()
+  if (xpac) query.set('xpac', xpac)
+  if (scoring !== 'time') query.set('scoring', scoring)
+  const qs = query.toString()
+  const { data, loading, error } = useFetch<ProgressionResponse>(`/api/rankings/progression${qs ? `?${qs}` : ''}`)
   const popover = useKillsPopover()
 
-  if (loading) return <p className="text-text-muted">Loading…</p>
-  if (error) return <p className="text-danger">Couldn't load the progression board: {error}</p>
+  const tabs = onScoring && (
+    <div className="mb-3 flex border-b border-border" role="group" aria-label="Scoring system">
+      {SCORING_TABS.map(t => (
+        <TabButton key={t.mode} active={scoring === t.mode} onClick={() => onScoring(t.mode)}>
+          {t.label}
+        </TabButton>
+      ))}
+    </div>
+  )
+
+  if (loading) return <>{tabs}<p className="text-text-muted">Loading…</p></>
+  if (error) return <>{tabs}<p className="text-danger">Couldn't load the progression board: {error}</p></>
   if (!data) return null
 
   const zones = data.zones ?? []
   const showSpecials = (data.specials_total ?? 0) > 0
   return (
     <>
+      {tabs}
       <p className="mb-3 text-sm text-text-muted">{scoringRule(data.scoring)}</p>
       {data.guilds.length === 0 ? (
         <p className="text-text-muted">No kills recorded for this expansion yet.</p>

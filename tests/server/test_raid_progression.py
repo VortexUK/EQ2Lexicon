@@ -55,6 +55,28 @@ def test_points_table(hours: int, points: int) -> None:
     assert rp.points_for_hours(hours) == points
 
 
+@pytest.mark.parametrize(
+    ("place", "points"),
+    [(1, 100), (2, 90), (3, 80), (9, 20), (10, 10), (11, 10), (40, 10), (0, 100)],
+)
+def test_place_points_table(place: int, points: int) -> None:
+    assert rp.points_for_place(place) == points
+
+
+def test_place_points_scale_from_a_specials_top() -> None:
+    assert [rp.points_for_place(p, 200) for p in (1, 2, 10, 11)] == [200, 180, 20, 20]
+    # A top too small to split in ten still loses a point a place, never below one.
+    assert [rp.points_for_place(p, 5) for p in (1, 2, 5, 9)] == [5, 4, 1, 1]
+
+
+@pytest.mark.parametrize(
+    ("value", "mode"),
+    [(None, "time"), ("", "time"), ("time", "time"), ("place", "place"), (" Place ", "place"), ("nope", "time")],
+)
+def test_scoring_mode_falls_back_to_time(value: str | None, mode: str) -> None:
+    assert rp.scoring_mode(value) == mode
+
+
 def test_points_use_a_specials_own_range() -> None:
     assert rp.points_for_hours(0, 200, 20) == 200
     assert rp.points_for_hours(14 * 24, 200, 20) == 20
@@ -129,7 +151,42 @@ def test_group_scope_dungeon_and_other_expansion_kills_are_excluded() -> None:
     assert board == []
 
 
-def test_raid_x2_bosses_count() -> None:
+def test_the_two_systems_can_rank_guilds_in_opposite_order() -> None:
+    # Quick is first to Alpha and an hour behind on Beta, but six guilds got
+    # Beta in that hour. Patient is first to Beta and two days behind on Alpha.
+    kills = [
+        _k("Alpha", "Quick", T0, eid=1),
+        _k("Alpha", "Patient", T0 + 2 * DAY, eid=2),
+        _k("Beta", "Patient", T0, eid=3),
+        *[_k("Beta", f"Filler {i}", T0 + 60 * i, eid=10 + i) for i in range(1, 7)],
+        _k("Beta", "Quick", T0 + HOUR, eid=4),
+    ]
+    by_time = rp.build_board(kills, BOSSES)
+    by_place = rp.build_board(kills, BOSSES, scoring="place")
+    assert [(g["guild_name"], g["points"]) for g in by_time[:2]] == [("Quick", 199), ("Patient", 180)]
+    assert [(g["guild_name"], g["points"]) for g in by_place[:2]] == [("Patient", 190), ("Quick", 130)]
+    # Each kill carries both values; ``points`` is the chosen system's.
+    late = next(k for k in _guild(by_place, "Quick")["kills"] if k["boss"] == "Beta")
+    assert (late["place"], late["points"], late["points_time"], late["points_place"]) == (8, 30, 99, 30)
+    same = next(k for k in _guild(by_time, "Quick")["kills"] if k["boss"] == "Beta")
+    assert (same["points"], same["points_time"], same["points_place"]) == (99, 99, 30)
+    # Place scoring ignores the gap: a minute behind costs a full place.
+    assert _guild(by_place, "Filler 1")["points"] == 90 and _guild(by_time, "Filler 1")["points"] == 100
+
+
+def test_place_scoring_uses_a_specials_top_and_ignores_its_floor() -> None:
+    special = {"id": 7, "name": "Doom Rock", "points_top": 200, "points_floor": 150}
+    manual = [
+        {"special_id": 7, "guild_name": "One", "killed_at": T0},
+        {"special_id": 7, "guild_name": "Two", "killed_at": T0 + 30 * DAY},
+    ]
+    board = rp.build_board([], BOSSES, [special], [], manual, scoring="place")
+    assert [(g["guild_name"], g["points"]) for g in board] == [("One", 200), ("Two", 180)]
+    board = rp.build_board([], BOSSES, [special], [], manual)
+    assert [(g["guild_name"], g["points"]) for g in board] == [("One", 200), ("Two", 150)]
+
+
+def test_a_second_raid_zones_bosses_count() -> None:
     (g,) = rp.build_board([_k("Gamma", "Exordium", T0, zone="Small Raid")], BOSSES)
     assert g["kills"][0]["boss"] == "Gamma" and g["kills"][0]["zone"] == "Small Raid"
 
@@ -154,6 +211,8 @@ def test_special_from_a_parse() -> None:
         "behind_s": 0,
         "place": 1,
         "points": 100,
+        "points_time": 100,
+        "points_place": 100,
         "server_first": True,
         "encounter_id": 55,
     }
@@ -437,7 +496,7 @@ def _zone(conn: Any, zid: int, name: str, xpac: str, types: tuple[str, ...], enc
         )
 
 
-def test_raid_bosses_by_expansion_reads_raid_x4_and_raid_x2_zones(zones_schema: str) -> None:
+def test_raid_bosses_by_expansion_reads_raid_x4_zones_only(zones_schema: str) -> None:
     from backend.eq2db.zones import catalogue as zones_db
 
     conn = zones_db.init_db()
@@ -455,8 +514,10 @@ def test_raid_bosses_by_expansion_reads_raid_x4_and_raid_x2_zones(zones_schema: 
             ("RoK", "Old Raid", "Epsilon"),
             ("TSO", "Big Raid", "Alpha"),
             ("TSO", "Big Raid", "Beta"),
-            ("TSO", "Small Raid", "Gamma"),
         )
+        # Small Raid is x2 only: ranked per boss, but not a board target.
+        assert rp._find_raid_boss("Small Raid", "Gamma") is None
+        assert rp._find_raid_boss("big raid", "alpha") == ("Big Raid", "Alpha")
         assert rp._find_expansion_short("tso") == "TSO"
         assert rp._find_expansion_short("nope") is None
         # A curator edit clears the list.
@@ -469,7 +530,7 @@ def test_raid_bosses_by_expansion_reads_raid_x4_and_raid_x2_zones(zones_schema: 
         rp._raid_bosses_by_expansion.cache_clear()
 
 
-def test_raid_zones_follow_the_featured_lanes_then_type_then_name(zones_schema: str) -> None:
+def test_raid_zones_follow_the_featured_lanes_then_name_and_skip_x2(zones_schema: str) -> None:
     from backend.eq2db.zones import catalogue as zones_db
 
     conn = zones_db.init_db()
@@ -477,7 +538,7 @@ def test_raid_zones_follow_the_featured_lanes_then_type_then_name(zones_schema: 
         _zone(conn, 1, "Big Raid", "TSO", ("raid_x4",), ("Alpha",))
         _zone(conn, 2, "Small Raid", "TSO", ("raid_x2",), ("Gamma",))
         _zone(conn, 3, "Zed Raid", "TSO", ("raid_x4",), ("Zeta",))
-        _zone(conn, 4, "Tier One Raid", "TSO", ("raid_x2",), ("Eta",))
+        _zone(conn, 4, "Tier One Raid", "TSO", ("raid_x4",), ("Eta",))
         _zone(conn, 5, "Tier Two Raid", "TSO", ("raid_x4",), ("Theta",))
         _zone(conn, 6, "Empty Raid", "TSO", ("raid_x4",), ())
         _zone(conn, 7, "A Dungeon", "TSO", ("dungeon",), ("Delta",))
@@ -501,7 +562,6 @@ def test_raid_zones_follow_the_featured_lanes_then_type_then_name(zones_schema: 
             ("TSO", "Tier One Raid"),
             ("TSO", "Tier Two Raid"),
             ("TSO", "Zed Raid"),
-            ("TSO", "Small Raid"),
         )
     finally:
         rp._raid_zones_by_expansion.cache_clear()
@@ -654,13 +714,14 @@ def test_special_parse_kills_count_only_in_the_specials_expansion(parses_db_path
     assert _guilds(("RoK", T0 + 100 * DAY)) == ["Early", "Tso"]
 
 
-def test_raid_expansions_include_an_x2_only_expansion(zones_schema: str) -> None:
+def test_raid_expansions_skip_an_x2_only_expansion(zones_schema: str) -> None:
     from backend.eq2db.zones import catalogue as zones_db
 
     conn = zones_db.init_db()
     try:
         _zone(conn, 1, "Big Raid", "TSO", ("raid_x4",), ("Alpha",))
-        _zone(conn, 2, "Duo Raid", "EoF", ("raid_x2",), ("Beta",))  # x2 only
+        _zone(conn, 2, "Elder Raid", "EoF", ("raid_x4",), ("Beta",))
+        _zone(conn, 5, "Duo Raid", "KoS", ("raid_x2",), ("Gamma",))  # x2 only: not on the board
         _zone(conn, 3, "A Dungeon", "DoV", ("dungeon",), ("Delta",))  # no raids
         _zone(conn, 4, "Empty Raid", "SF", ("raid_x4",), ())  # no roster
         conn.execute("UPDATE zones SET expansion_year = CASE expansion_short WHEN 'TSO' THEN 2008 ELSE 2006 END")
@@ -1060,7 +1121,14 @@ async def test_board_happy_path(app, admin_env) -> None:
                 {"Big Raid": {"cleared_at": T0 + 2 * DAY, "place": 1, "behind_s": 0}},
                 {},
             ]
-            assert body["scoring"] == {"top": 100, "floor": 50, "days": 14, "step": "hour"}
+            assert body["scoring"] == {
+                "mode": "time",
+                "modes": ["time", "place"],
+                "top": 100,
+                "floor": 50,
+                "days": 14,
+                "step": "hour",
+            }
             assert [(g["guild_name"], g["zone_kills"], g["specials_killed"]) for g in body["guilds"]] == [
                 ("Exordium", {"Big Raid": 2}, 0),
                 ("Second", {"Big Raid": 1}, 1),
@@ -1082,6 +1150,8 @@ async def test_board_happy_path(app, admin_env) -> None:
                     "behind_s": 0,
                     "place": 1,
                     "points": 100,
+                    "points_time": 100,
+                    "points_place": 100,
                     "server_first": True,
                     "encounter_id": None,
                 },
@@ -1093,10 +1163,35 @@ async def test_board_happy_path(app, admin_env) -> None:
                     "behind_s": 3 * DAY,
                     "place": 2,
                     "points": 74,
+                    "points_time": 74,
+                    "points_place": 90,
                     "server_first": False,
                     "encounter_id": 13,
                 },
             ]
+
+            # The other system: same kills, ranked by place. Second was second
+            # to Alpha (90) and first to Doom Rock (100).
+            place = (await client.get("/api/rankings/progression?scoring=place")).json()
+            assert place["scoring"] == {
+                "mode": "place",
+                "modes": ["time", "place"],
+                "top": 100,
+                "floor": 10,
+                "step_points": 10,
+            }
+            assert [(g["rank"], g["guild_name"], g["points"]) for g in place["guilds"]] == [
+                (1, "Exordium", 200),
+                (2, "Second", 190),
+            ]
+            alpha = next(k for k in place["guilds"][1]["kills"] if k["boss"] == "Alpha")
+            assert (alpha["points"], alpha["points_time"], alpha["points_place"]) == (90, 74, 90)
+            # One system's cached board is never served for the other, and an
+            # unknown value is the default.
+            again = (await client.get("/api/rankings/progression")).json()
+            assert again["scoring"]["mode"] == "time" and again["guilds"][1]["points"] == 174
+            junk = (await client.get("/api/rankings/progression?scoring=nope")).json()
+            assert junk["scoring"]["mode"] == "time" and junk["guilds"][1]["points"] == 174
 
             # Another expansion, and an unknown one falls back to the default.
             rok = (await client.get("/api/rankings/progression?xpac=rok")).json()
@@ -1125,7 +1220,7 @@ async def test_board_with_no_curated_expansions(app, parses_db_path: str) -> Non
     assert body == {
         "expansion": None,
         "expansions": [],
-        "scoring": {"top": 100, "floor": 50, "days": 14, "step": "hour"},
+        "scoring": {"mode": "time", "modes": ["time", "place"], "top": 100, "floor": 50, "days": 14, "step": "hour"},
         "bosses_total": 0,
         "specials_total": 0,
         "zones": [],

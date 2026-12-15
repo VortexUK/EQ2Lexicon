@@ -137,6 +137,29 @@ describe('RankingsPage progression view', () => {
     expect(boardCalls(fetchMock)).toBe(0)
   })
 
+  it('switches the scoring system, mirrors it in the URL and drops it on the default', async () => {
+    const fetchMock = stubRankingsFetch()
+    render(<MemoryRouter initialEntries={['/rankings?view=progression']}><RankingsPage /><LocationProbe /></MemoryRouter>)
+    expect(await screen.findByRole('link', { name: 'Lanternwick Compact' })).toBeInTheDocument()
+    expect(screen.getByTestId('search').textContent).not.toContain('scoring')
+
+    await userEvent.click(screen.getByRole('button', { name: 'By place' }))
+    await waitFor(() =>
+      expect(fetchMock).toHaveBeenCalledWith('/api/rankings/progression?xpac=TSO&scoring=place', expect.any(Object)),
+    )
+    expect(screen.getByTestId('search').textContent).toContain('scoring=place')
+
+    await userEvent.click(screen.getByRole('button', { name: 'By time' }))
+    await waitFor(() => expect(screen.getByTestId('search').textContent).not.toContain('scoring'))
+  })
+
+  it('seeds place scoring from the URL', async () => {
+    const fetchMock = stubRankingsFetch()
+    render(<MemoryRouter initialEntries={['/rankings?view=progression&scoring=place']}><RankingsPage /></MemoryRouter>)
+    expect(await screen.findByRole('link', { name: 'Lanternwick Compact' })).toBeInTheDocument()
+    expect(fetchMock).toHaveBeenCalledWith('/api/rankings/progression?xpac=TSO&scoring=place', expect.any(Object))
+  })
+
   it('keeps responding when setSearchParams throws a SecurityError', async () => {
     vi.resetModules()
     vi.doMock('react-router-dom', async () => {
@@ -151,6 +174,9 @@ describe('RankingsPage progression view', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Progression' }))
     expect(await screen.findByRole('link', { name: 'Lanternwick Compact' })).toBeInTheDocument()
     await waitFor(() => expect(screen.getByRole('button', { name: 'Progression' })).toHaveAttribute('aria-pressed', 'true'))
+    // The scoring tabs still switch with the URL write failing.
+    await userEvent.click(screen.getByRole('button', { name: 'By place' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'By place' })).toHaveClass('border-gold'))
     vi.doUnmock('react-router-dom')
   })
 })

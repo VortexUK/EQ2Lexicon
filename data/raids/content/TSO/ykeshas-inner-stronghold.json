@@ -69,28 +69,6 @@
       "name_confidence": "wiki"
     },
     {
-      "primary_mob": "Kroakus the Stout",
-      "other_mobs": [],
-      "stage": null,
-      "wiki_url": "https://eq2.fandom.com/wiki/Kroakus_the_Stout",
-      "strategy_md": "A froglok named in Ykesha's Throneroom, fought with two froglok warpriests. Only his abilities have been recorded.\n\n## Setup\n\n- Found in **Ykesha's Throneroom**.\n- The encounter is Kroakus with **two froglok warpriests**.\n\n## Abilities\n\n- **Cloak of the Reanimated Hero:** when hit, a **10%** chance to fire **Deadbolt** at the attacker. It interrupts, deals divine damage plus a divine damage-over-time, and lowers the target's potency for **8 seconds**.\n- **Venomous Cloud:** a poison AE that also **stifles** everyone it hits.\n- **Rapidfire Slash** - slashing.\n- **Swampburst** - poison.",
-      "sources": [
-        "https://eq2.fandom.com/wiki/Kroakus_the_Stout"
-      ],
-      "name_confidence": "wiki"
-    },
-    {
-      "primary_mob": "Uglaz the Ruthless",
-      "other_mobs": [],
-      "stage": null,
-      "wiki_url": "https://eq2.fandom.com/wiki/Uglaz_the_Ruthless",
-      "strategy_md": "A boarfiend named in Ykesha's Throneroom, fought with two dire warbeasts. Only his abilities have been recorded.\n\n## Setup\n\n- Found in **Ykesha's Throneroom**.\n- The encounter is Uglaz with **two dire warbeasts**.\n\n## Abilities\n\n- **Battlecloud:** a poison hit followed by poison damage **every 3 seconds**. It is a **noxious** detriment and can be cured. It deals less damage the farther the target stands from Uglaz, stepping down at **10 m** and again at **15 m**, so raiders beyond **15 m** take the least. It can also lower the target's **crit chance** and **mitigation against physical damage**.\n- **Mighty Smash**, **Swirling Blades** and **Wrath of Fur** - all crushing.",
-      "sources": [
-        "https://eq2.fandom.com/wiki/Uglaz_the_Ruthless"
-      ],
-      "name_confidence": "wiki"
-    },
-    {
       "primary_mob": "Ykesha",
       "other_mobs": [
         "Archmagus Rezarp",

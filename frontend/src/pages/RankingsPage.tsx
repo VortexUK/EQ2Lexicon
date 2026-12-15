@@ -8,7 +8,7 @@ import { fmtDuration, fmtLocalDate, fmtNum } from '../formatters'
 import { percentileColor } from '../percentileColors'
 import { useClasses } from '../useClasses'
 import { safeSetParams } from '../lib/searchParams'
-import ProgressionBoard from './rankings/ProgressionBoard'
+import ProgressionBoard, { type ScoringMode } from './rankings/ProgressionBoard'
 import ProgressionToolbar from './rankings/ProgressionToolbar'
 
 // Canonical EQ2 archetype order for the grouped class dropdown.
@@ -124,6 +124,10 @@ export default function RankingsPage() {
   const [cls, setCls] = useState(() => searchParams.get('class') || '')
   // The guild progression board replaces the per-boss board while active.
   const [progression, setProgression] = useState(() => searchParams.get('view') === 'progression')
+  // The progression board's scoring system; by time unless the URL says place.
+  const [scoring, setScoring] = useState<ScoringMode>(
+    () => (searchParams.get('scoring') === 'place' ? 'place' : 'time'),
+  )
   const { byName: classByName } = useClasses()
   // Explicit ?xpac in URL overrides the zone-derived expansion. null = derive.
   const [xpacOverride, setXpacOverride] = useState<string | null>(
@@ -188,6 +192,7 @@ export default function RankingsPage() {
   useEffect(() => {
     const next = new URLSearchParams()
     if (progression) next.set('view', 'progression')
+    if (progression && scoring !== 'time') next.set('scoring', scoring)
     if (size)    next.set('size',   size)
     if (zone)    next.set('zone',   zone)
     if (boss)    next.set('boss',   boss)
@@ -195,7 +200,7 @@ export default function RankingsPage() {
     if (cls)     next.set('class',  cls)
     if (xpacOverride) next.set('xpac', xpacOverride)
     safeSetParams(setSearchParams as (...args: unknown[]) => void, [next, { replace: true }])
-  }, [progression, size, zone, boss, metric, cls, xpacOverride, setSearchParams])
+  }, [progression, scoring, size, zone, boss, metric, cls, xpacOverride, setSearchParams])
 
   // ── Click handlers ───────────────────────────────────────────────────────
   // Picking a zone from the top bar also selects its first boss.
@@ -329,7 +334,7 @@ export default function RankingsPage() {
 
       {/* Lower — view filters: Type / Boss / Class */}
       {progression && <ProgressionToolbar xpac={xpac || undefined} />}
-      {progression && <ProgressionBoard xpac={xpac || undefined} />}
+      {progression && <ProgressionBoard xpac={xpac || undefined} scoring={scoring} onScoring={setScoring} />}
 
       {!progression && size && zone && (
         <div className="mb-4">

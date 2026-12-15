@@ -693,7 +693,7 @@ async def test_a_board_build_that_raced_a_write_is_not_cached(app, env: Env) -> 
             assert (await client.get("/api/rankings/progression")).status_code == 200
         assert rp._board_cache == {}
         assert (await client.get("/api/rankings/progression")).status_code == 200
-    assert list(rp._board_cache) == [(WORLD, "TSO")]
+    assert list(rp._board_cache) == [(WORLD, "TSO", "time")]
 
 
 @pytest.mark.asyncio
@@ -702,7 +702,7 @@ async def test_the_board_cache_is_cleared_by_invalidate_zones_cache(app, env: En
 
     async with api_client(app) as client:
         await client.get("/api/rankings/progression")
-    assert list(rp._board_cache) == [(WORLD, "TSO")]
+    assert list(rp._board_cache) == [(WORLD, "TSO", "time")]
     with patch.object(rankings.parses_db, "invalidate_is_player_cache"):
         rankings.invalidate_zones_cache(None, reclassify=False)
     assert rp._board_cache == {}

@@ -433,6 +433,8 @@ async def test_approve_writes_the_kill_keeps_images_and_shows_on_the_board(app, 
             "behind_s": 0,
             "place": 1,
             "points": 100,
+            "points_time": 100,
+            "points_place": 100,
             "server_first": True,
             "encounter_id": None,
         }

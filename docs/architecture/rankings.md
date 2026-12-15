@@ -143,10 +143,10 @@ unless they were started with `run_sync` (which copies contextvars).
 ## Guild progression board
 
 Code: `backend/server/api/raid_progression.py` (+ `.sql`), route
-`GET /api/rankings/progression?xpac=<short>` (same login gate as the boards;
+`GET /api/rankings/progression?xpac=<short>&scoring=time|place` (same login gate as the boards;
 default expansion as `/api/rankings/filters` reports it).
 
-**Scoring.** Each guild scores once per boss, from its own first kill. The
+**Scoring by time (default).** Each guild scores once per boss, from its own first kill. The
 server first is the earliest kill by any guild. The step is the hour: with
 `h = floor((guild_first - server_first) / 3600)` capped at 336 (14 days),
 `points = round(top - (top - floor) * ln(1 + h/24) / ln(15))`: 100 for the
@@ -158,9 +158,19 @@ by exact second; guilds tied to the second go by name; `server_first` is
 place 1). A guild's total is the sum; ties go to the guild whose latest
 scoring kill came first, then by name. The response also lists the
 expansion's raid zones (`zones`: `{zone, bosses_total, bosses}`, the boss
-names in encounter order, zones in the /raids featured-lane order, then x4
-before x2, then name), its specials (`specials: [{name}]`, by name),
+names in encounter order, zones in the /raids featured-lane order, then by
+name), its specials (`specials: [{name}]`, by name),
 `specials_total`, and per guild `zone_kills` and `specials_killed`.
+
+**Scoring by place.** `scoring=place` scores the same kills by finishing
+order instead: `top` for the first guild, a tenth of `top` less for each
+place after, never less than a tenth (100, 90, 80 … 10, 10). A special
+scales from its own top; its floor applies to time scoring only. The gap in
+time is ignored, ties and clears are unchanged. Anything other than `place`
+means by time. The response's `scoring.mode` says which was used, `points`
+(per kill and per guild) and `rank` follow it, every kill also carries
+`points_time` and `points_place`, and the two boards are cached separately.
+On the page the choice is the By time / By place tabs (`?scoring=place`).
 
 **Clears.** A guild has cleared a zone when it has a first kill of every
 boss in the zone's current list; the clear time is the latest of those
@@ -172,7 +182,8 @@ guild kills that boss too.
 **Sources.**
 
 - Raid bosses: the kills dataset above, raid scope only, for curated
-  encounters of zones typed `raid_x4` or `raid_x2` in the expansion
+  encounters of zones typed `raid_x4` in the expansion (x2 raids keep their
+  per-boss rankings but are not on this board)
   (`_raid_bosses_by_expansion`, cleared by `invalidate_zones_cache`).
   Guildless kills are ignored and do not start the clock.
 - Specials: bosses a curator adds per server (contested bosses and other
@@ -208,9 +219,8 @@ submission queue below. Lists carry display names (`created_by_name`,
 ids. Every write drops the world's cached boards (otherwise 60 s) and bumps
 the world's generation; a board build that started before a write does not
 store its result. The expansion selector is every expansion with a curated
-`raid_x4` or `raid_x2` zone (`_raid_expansions`, newest first), so an
-expansion whose raids are all x2 appears too; the default is the server's
-current expansion, else the newest.
+`raid_x4` zone (`_raid_expansions`, newest first); the default is the
+server's current expansion, else the newest.
 
 **Conflict of interest.** A curator who is not an admin may not approve or
 reject a submission from a guild they belong to, nor record or remove a

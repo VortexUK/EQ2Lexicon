@@ -9,7 +9,11 @@ export interface ProgressionKill {
   behind_s: number
   /** 1 = server first, 2 = second guild to kill it, … */
   place: number
+  /** Points under the board's active scoring system. */
   points: number
+  /** Both systems' values. Absent from older API containers. */
+  points_time?: number
+  points_place?: number
   server_first?: boolean
   encounter_id: number | null
 }
@@ -42,6 +46,21 @@ export interface ProgressionZone {
   bosses?: string[]
 }
 
+/** How the board scores a kill: by hours behind the server first, or by finishing place. */
+export type ScoringMode = 'time' | 'place'
+
+export interface ProgressionScoring {
+  /** Absent from older API containers, which only score by time. */
+  mode?: ScoringMode
+  top: number
+  floor: number
+  /** Time scoring: the floor applies from this day on. */
+  days?: number
+  step?: string
+  /** Place scoring: points lost per place after the first. */
+  step_points?: number
+}
+
 export interface ProgressionResponse {
   expansion: string
   expansions: { short: string; name: string }[]
@@ -49,7 +68,7 @@ export interface ProgressionResponse {
   specials_total: number
   /** The specials in order. Absent from older API containers. */
   specials?: { name: string }[]
-  scoring: { top: number; floor: number; days: number; step?: string }
+  scoring: ProgressionScoring
   guilds: ProgressionGuild[]
 }
 

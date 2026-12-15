@@ -17,11 +17,18 @@ a first kill of every boss in a raid zone's current list has CLEARED it
 (``zone_clears``: the latest of those kills, placed against the other
 guilds' clears); clears carry no points.
 
+``scoring=place`` is the alternative system, chosen per request (the
+time-based one above is the default): a boss is worth ``top`` to the
+first guild to kill it and a tenth of ``top`` less for each place after,
+never less than a tenth of ``top`` (100, 90, 80 ... 10, 10). Everything
+else (what counts, ties, clears) is the same in both.
+
 What counts as a kill:
 
 * **Raid bosses** come from the rankings kills dataset
   (``rankings._kills_swr``): raid-scope kills (7+ players) of a curated
-  encounter in a zone typed ``raid_x4`` or ``raid_x2`` of the expansion.
+  encounter in a zone typed ``raid_x4`` of the expansion (x2 raids keep
+  their per-boss rankings but are not on this board).
   Guildless kills are ignored entirely and never start the clock. Guilds
   are matched on their lowercased, trimmed name.
 * **Specials** are bosses a curator adds per server (contested bosses and
@@ -147,7 +154,7 @@ _RAID_MIN_PLAYERS = rankings._SCOPES["group"][1] + 1
 
 #: Built boards, {(world, expansion): (monotonic time, payload)}.
 _BOARD_TTL_S = 60
-_board_cache: dict[tuple[str, str], tuple[float, dict]] = {}
+_board_cache: dict[tuple[str, str, str], tuple[float, dict]] = {}
 
 # Input bounds.
 _NAME_MAX = 100
@@ -187,6 +194,25 @@ _OWN_GUILD_KILLS = "You cannot record or remove kills for your own guild."
 # ---------------------------------------------------------------------------
 # Scoring (pure)
 # ---------------------------------------------------------------------------
+
+
+#: The scoring systems a board can be asked for; the first is the default.
+SCORING_MODES = ("time", "place")
+#: Place scoring: each place after the first loses a 1/PLACE_STEPS share of
+#: ``top``, and no kill scores less than one share (100, 90 ... 10, 10).
+PLACE_STEPS = 10
+
+
+def scoring_mode(value: str | None) -> str:
+    """The scoring system a request asked for; anything unknown is the default."""
+    wanted = (value or "").strip().lower()
+    return wanted if wanted in SCORING_MODES else SCORING_MODES[0]
+
+
+def points_for_place(place: int, top: int = TOP) -> int:
+    """Points for being the ``place``-th guild (1 = server first) to kill a boss."""
+    step = max(1, top // PLACE_STEPS)
+    return max(top - step * (max(1, int(place)) - 1), step)
 
 
 def points_for_hours(hours: int, top: int = TOP, floor: int = FLOOR) -> int:
@@ -320,8 +346,13 @@ def build_board(
     special_parse_kills: Iterable[dict] = (),
     manual_kills: Iterable[dict] = (),
     manual_boss_kills: Iterable[dict] = (),
+    scoring: str = "time",
 ) -> list[dict]:
     """The ranked guild rows for one expansion. No I/O.
+
+    ``scoring`` picks what ``points`` (per kill and per guild) and the
+    ranking use: "time" or "place". Every kill carries both values as
+    ``points_time`` and ``points_place``.
 
     ``kills``: rankings kill dicts (``id``, ``title``, ``zone``,
     ``guild_name``, ``started_at``, ``scope``). ``bosses``: the expansion's
@@ -354,6 +385,8 @@ def build_board(
                 row = guilds[guild_key] = {"guild_name": guild, "_first": killed_at, "kills": []}
             elif killed_at < row["_first"]:
                 row["guild_name"], row["_first"] = guild, killed_at
+            by_time = points_for_hours(behind_s // _HOUR_S, top, floor)
+            by_place = points_for_place(place, top)
             row["kills"].append(
                 {
                     "boss": name,
@@ -362,7 +395,9 @@ def build_board(
                     "killed_at": killed_at,
                     "behind_s": behind_s,
                     "place": place,
-                    "points": points_for_hours(behind_s // _HOUR_S, top, floor),
+                    "points": by_place if scoring == "place" else by_time,
+                    "points_time": by_time,
+                    "points_place": by_place,
                     "server_first": place == 1,
                     "encounter_id": encounter_id,
                 }
@@ -447,7 +482,7 @@ def zone_entries(bosses: Iterable[tuple[str, str]], zone_order: Iterable[str]) -
 @lru_cache(maxsize=1)
 def _raid_bosses_by_expansion() -> tuple[tuple[str, str, str], ...]:
     """(expansion_short, canonical zone, encounter name) for every curated
-    encounter of a ``raid_x4`` / ``raid_x2`` zone, in each zone's encounter
+    encounter of a ``raid_x4`` zone, in each zone's encounter
     order. Per-process; cleared by ``rankings.invalidate_zones_cache`` on
     curator edits."""
     conn = zones_db.init_db()
@@ -460,10 +495,10 @@ def _raid_bosses_by_expansion() -> tuple[tuple[str, str, str], ...]:
 
 @lru_cache(maxsize=1)
 def _raid_zones_by_expansion() -> tuple[tuple[str, str], ...]:
-    """(expansion_short, zone) for every ``raid_x4`` / ``raid_x2`` zone with
+    """(expansion_short, zone) for every ``raid_x4`` zone with
     a curated roster, in display order: featured zones as the /raids lanes
     order them (uncategorised lane, then categories, then position), then
-    the rest, x4 before x2, by name. Cleared with the boss list."""
+    the rest by name. Cleared with the boss list."""
     conn = zones_db.init_db()
     try:
         rows = conn.execute(_SQL["list_raid_zones_ordered"]).fetchall()
@@ -474,10 +509,9 @@ def _raid_zones_by_expansion() -> tuple[tuple[str, str], ...]:
 
 @lru_cache(maxsize=1)
 def _raid_expansions() -> tuple[dict, ...]:
-    """``{short, name}`` of every expansion with a ``raid_x4`` or ``raid_x2``
-    zone that has a curated roster, newest first: the board's selector (the
-    rankings' own list is built from the x4 tree and the dungeons, so it
-    misses an expansion whose raids are all x2). Cleared with the boss list."""
+    """``{short, name}`` of every expansion with a ``raid_x4`` zone that
+    has a curated roster, newest first: the board's selector. Cleared with
+    the boss list."""
     conn = zones_db.init_db()
     try:
         rows = conn.execute(_SQL["list_raid_expansions"]).fetchall()
@@ -617,7 +651,7 @@ def _load_board_data(world: str, expansion: str | None) -> tuple[list[dict], lis
     return specials, parse_kills, manual, boss_kills
 
 
-def _build_board_sync(world: str, expansion: str, kills: list[dict]) -> dict:
+def _build_board_sync(world: str, expansion: str, kills: list[dict], scoring: str = "time") -> dict:
     bosses = [(zone, enc) for xpac, zone, enc in _raid_bosses_by_expansion() if xpac == expansion]
     zone_order = [zone for xpac, zone in _raid_zones_by_expansion() if xpac == expansion]
     specials, parse_kills, manual, boss_kills = _load_board_data(world, expansion)
@@ -626,7 +660,7 @@ def _build_board_sync(world: str, expansion: str, kills: list[dict]) -> dict:
         "specials_total": len(specials),
         "zones": zone_entries(bosses, zone_order),
         "specials": [{"name": s["name"]} for s in specials],
-        "guilds": build_board(kills, bosses, specials, parse_kills, manual, boss_kills),
+        "guilds": build_board(kills, bosses, specials, parse_kills, manual, boss_kills, scoring=scoring),
     }
 
 
@@ -640,7 +674,7 @@ def _counted_sync(world: str, kills: list[dict], expansion: str | None = None) -
 
 def _resolve_expansion(xpac: str | None) -> tuple[str | None, list[dict]]:
     """(expansion to show, the board's expansions: every one with a raid_x4
-    or raid_x2 zone, newest first). An unknown or missing ``xpac`` gives the
+    zone, newest first). An unknown or missing ``xpac`` gives the
     default the rankings use: the server's current expansion when it has
     raids (short code or full name), else the newest."""
     expansions = [dict(e) for e in _raid_expansions()]
@@ -662,29 +696,33 @@ def _resolve_expansion(xpac: str | None) -> tuple[str | None, list[dict]]:
 
 @router.get("/rankings/progression")
 @limiter.limit("60/minute")
-async def get_progression_board(request: Request, xpac: str | None = None) -> dict:
+async def get_progression_board(request: Request, xpac: str | None = None, scoring: str | None = None) -> dict:
     """The guild progression board for one expansion (default: the
     rankings' default expansion). An unknown ``xpac`` falls back to the
-    default; the response's ``expansion`` says which one was used."""
+    default; the response's ``expansion`` says which one was used.
+    ``scoring`` is "time" (default) or "place"; anything else is the
+    default, and the response's ``scoring.mode`` says which was used."""
     _require_user(request)
     world = current_world()
     expansion, expansions = _resolve_expansion(xpac)
-    base = {
-        "expansion": expansion,
-        "expansions": expansions,
-        "scoring": {"top": TOP, "floor": FLOOR, "days": DECAY_DAYS, "step": "hour"},
-    }
+    mode = scoring_mode(scoring)
+    rule: dict[str, Any] = {"mode": mode, "modes": list(SCORING_MODES), "top": TOP}
+    if mode == "place":
+        rule.update(floor=TOP // PLACE_STEPS, step_points=TOP // PLACE_STEPS)
+    else:
+        rule.update(floor=FLOOR, days=DECAY_DAYS, step="hour")
+    base = {"expansion": expansion, "expansions": expansions, "scoring": rule}
     if expansion is None:
         return {**base, "bosses_total": 0, "specials_total": 0, "zones": [], "specials": [], "guilds": []}
 
-    key = (world, expansion)
+    key = (world, expansion, mode)
     hit = _board_cache.get(key)
     if hit is not None and time.monotonic() - hit[0] < _BOARD_TTL_S:
         return {**base, **hit[1]}
 
     started = _generation(world)
     kills = await rankings._kills_swr(world)
-    board = await run_sync(_build_board_sync, world, expansion, kills)
+    board = await run_sync(_build_board_sync, world, expansion, kills, mode)
     if _generation(world) == started:
         _board_cache[key] = (time.monotonic(), board)
     return {**base, **board}

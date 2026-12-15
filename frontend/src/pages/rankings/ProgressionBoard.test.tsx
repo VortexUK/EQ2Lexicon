@@ -104,6 +104,38 @@ describe('ProgressionBoard table', () => {
     expect(screen.getByText(/100 points for a kill within a day of the server first, falling to 50 from day 14\./)).toBeInTheDocument()
   })
 
+  it('shows no scoring tabs unless the page handles the switch', async () => {
+    mockFetch(BOARD)
+    renderBoard('TSO')
+    await screen.findByText('Quillfern Vanguard')
+    expect(screen.queryByRole('button', { name: 'By place' })).not.toBeInTheDocument()
+  })
+
+  it('asks for place scoring, explains it and reports a tab click', async () => {
+    const fetchMock = mockFetch({
+      ...BOARD,
+      scoring: { mode: 'place', modes: ['time', 'place'], top: 100, floor: 10, step_points: 10 },
+    })
+    const onScoring = vi.fn()
+    render(<MemoryRouter><ProgressionBoard xpac="TSO" scoring="place" onScoring={onScoring} /></MemoryRouter>)
+    await screen.findByText('Quillfern Vanguard')
+    expect(fetchMock).toHaveBeenCalledWith('/api/rankings/progression?xpac=TSO&scoring=place', expect.any(Object))
+    expect(
+      screen.getByText('100 points for the first guild to kill a boss, 10 fewer for each place after, never less than 10.'),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'By place' })).toHaveClass('border-gold')
+    expect(screen.getByRole('button', { name: 'By time' })).not.toHaveClass('border-gold')
+    await userEvent.click(screen.getByRole('button', { name: 'By time' }))
+    expect(onScoring).toHaveBeenCalledWith('time')
+  })
+
+  it('keeps the tabs on screen while the board loads', () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})) as unknown as typeof fetch)
+    render(<MemoryRouter><ProgressionBoard scoring="time" onScoring={() => {}} /></MemoryRouter>)
+    expect(screen.getByText('Loading…')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'By place' })).toBeInTheDocument()
+  })
+
   it('omits xpac when none is selected', async () => {
     const fetchMock = mockFetch(BOARD)
     renderBoard()

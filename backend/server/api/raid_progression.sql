@@ -10,32 +10,32 @@
 -- ---------------------------------------------------------------------------
 
 -- :name list_raid_bosses_by_expansion
--- Every curated encounter of a zone typed raid_x4 or raid_x2, with the
+-- Every curated encounter of a zone typed raid_x4 (x2 raids rank per boss
+-- but are not on the progression board), with the
 -- canonical zone name the rankings kills carry, in the zone's encounter
 -- order.
 SELECT z.expansion_short, z.name AS zone, e.encounter_name
 FROM zone_encounters e
 JOIN zones z ON z.id = e.zone_id
-WHERE EXISTS (SELECT 1 FROM zone_types t WHERE t.zone_id = z.id AND t.type IN ('raid_x4', 'raid_x2'))
+WHERE EXISTS (SELECT 1 FROM zone_types t WHERE t.zone_id = z.id AND t.type = 'raid_x4')
 ORDER BY z.expansion_short, z.name, e.position, e.encounter_name;
 
 -- :name list_raid_zones_ordered
--- Every raid_x4 / raid_x2 zone with a curated roster, in the order the
+-- Every raid_x4 zone with a curated roster, in the order the
 -- board lists them: featured zones as the /raids lanes show them (the
 -- uncategorised lane first, then categories by their position, then each
--- zone's position), then the rest, x4 before x2, by name.
+-- zone's position), then the rest by name.
 SELECT z.expansion_short, z.name AS zone,
        f.zone_id IS NOT NULL AS featured,
        CASE WHEN f.category IS NULL THEN -1 ELSE COALESCE(c.position, 2147483647) END AS lane,
-       COALESCE(f.position, 0) AS lane_position,
-       EXISTS (SELECT 1 FROM zone_types x WHERE x.zone_id = z.id AND x.type = 'raid_x4') AS is_x4
+       COALESCE(f.position, 0) AS lane_position
 FROM zones z
 LEFT JOIN featured_raid_zones f ON f.zone_id = z.id
 LEFT JOIN featured_raid_categories c
        ON c.expansion_short = z.expansion_short AND c.name = f.category
-WHERE EXISTS (SELECT 1 FROM zone_types t WHERE t.zone_id = z.id AND t.type IN ('raid_x4', 'raid_x2'))
+WHERE EXISTS (SELECT 1 FROM zone_types t WHERE t.zone_id = z.id AND t.type = 'raid_x4')
   AND EXISTS (SELECT 1 FROM zone_encounters e WHERE e.zone_id = z.id)
-ORDER BY z.expansion_short, featured DESC, lane, lane_position, is_x4 DESC, z.name;
+ORDER BY z.expansion_short, featured DESC, lane, lane_position, z.name;
 
 -- :name find_expansion_short
 -- The stored spelling of an expansion short code, matched case-insensitively.
@@ -336,12 +336,12 @@ SELECT COALESCE(sum(byte_size), 0)::bigint AS total
 FROM progression_submission_images;
 
 -- :name list_raid_expansions
--- Every expansion with a raid_x4 or raid_x2 zone that has a curated roster,
+-- Every expansion with a raid_x4 zone that has a curated roster,
 -- newest first (the rankings' own ordering: expansion_year).
 SELECT z.expansion_short, max(z.expansion_name) AS expansion_name, max(z.expansion_year) AS expansion_year
 FROM zones z
 WHERE z.expansion_short IS NOT NULL
-  AND EXISTS (SELECT 1 FROM zone_types t WHERE t.zone_id = z.id AND t.type IN ('raid_x4', 'raid_x2'))
+  AND EXISTS (SELECT 1 FROM zone_types t WHERE t.zone_id = z.id AND t.type = 'raid_x4')
   AND EXISTS (SELECT 1 FROM zone_encounters e WHERE e.zone_id = z.id)
 GROUP BY z.expansion_short
 ORDER BY max(z.expansion_year) DESC NULLS LAST, z.expansion_short;

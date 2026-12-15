@@ -53,17 +53,6 @@
       "name_confidence": "wiki"
     },
     {
-      "primary_mob": "A Void Annihilator",
-      "other_mobs": [],
-      "stage": null,
-      "wiki_url": "https://eq2.fandom.com/wiki/A_Void_Annihilator",
-      "strategy_md": "",
-      "sources": [
-        "https://eq2.fandom.com/wiki/A_Void_Annihilator"
-      ],
-      "name_confidence": "parse"
-    },
-    {
       "primary_mob": "Anashti Sul",
       "other_mobs": [],
       "stage": null,
