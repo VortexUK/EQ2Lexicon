@@ -61,7 +61,9 @@ The uploader name (`logger_name`) is client-supplied. An upload is
 `uploader_verified` only when the token owner holds an approved claim on that
 character for that world. Unverified uploads are kept for their uploader but
 get no guild attribution and never rank, so a valid account cannot post fights
-under a rival guild's roster.
+under a rival guild's roster. Approving the claim credits that account's own
+recent uploads as the character (`backend/server/api/parses/claimed_uploads.py`);
+another account's uploads under the same name stay unverified.
 
 ## Plausibility gate
 

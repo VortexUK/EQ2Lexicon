@@ -6,11 +6,12 @@ import logging
 from datetime import datetime
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 from backend.server import server_context, spell_audit
 from backend.server.api.claim import invalidate_user_claim_cache_all_worlds
+from backend.server.api.parses.claimed_uploads import credit_claimed_uploads
 from backend.server.api.role_requests import RoleRequestEntry
 from backend.server.auth_deps import KNOWN_ROLES
 from backend.server.auth_deps import require_admin as _require_admin
@@ -227,7 +228,7 @@ async def list_all_claims(
 
 
 @router.post("/admin/claims/{claim_id}/approve", response_model=ClaimDetail)
-async def approve_claim(claim_id: int, request: Request) -> ClaimDetail:
+async def approve_claim(claim_id: int, request: Request, background: BackgroundTasks) -> ClaimDetail:
     """Approve a pending claim.  Supersedes any existing approved claim for the user."""
     admin = _require_admin(request)
     result = await review_claim(claim_id, "approved", admin["id"])
@@ -241,6 +242,7 @@ async def approve_claim(claim_id: int, request: Request) -> ClaimDetail:
         character=result["character_name"],
         discord_id=result["discord_id"],
     )
+    background.add_task(credit_claimed_uploads, result["discord_id"], result["character_name"], result["world"])
     return ClaimDetail(**result)
 
 

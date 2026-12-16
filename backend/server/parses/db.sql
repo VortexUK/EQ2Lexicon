@@ -176,6 +176,24 @@ UPDATE encounters SET hidden_at = NULL, hidden_by = NULL WHERE id = %s AND hidde
 -- :name set_encounter_guild_name
 UPDATE encounters SET guild_name = %s WHERE id = %s;
 
+-- :name select_unverified_uploads
+-- One account's uploads as one character that were stored before the claim on
+-- it was approved, with the guild and level frozen on that character's own row.
+SELECT e.id, e.guild_name, c.guild_name AS snapshot_guild, c.level AS snapshot_level
+FROM encounters e
+LEFT JOIN LATERAL (
+    SELECT guild_name, level FROM combatants
+    WHERE encounter_id = e.id AND LOWER(name) = LOWER(e.uploaded_by)
+    ORDER BY id LIMIT 1
+) c ON TRUE
+WHERE e.world = %s AND e.source_dsn = %s AND LOWER(e.uploaded_by) = LOWER(%s)
+  AND e.uploader_verified = 0 AND e.ingested_at >= %s
+ORDER BY e.started_at ASC, e.id ASC;
+
+-- :name verify_upload
+UPDATE encounters SET uploader_verified = 1, guild_name = %s
+WHERE id = %s AND uploader_verified = 0;
+
 -- :name get_combatants_for_encounter
 SELECT * FROM combatants WHERE encounter_id = %s ORDER BY damage DESC;
 

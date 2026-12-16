@@ -30,7 +30,9 @@ payload that is allowed in.
 6. **Claim binding** (`_uploader_claimed`): the logger must be a character the
    token owner has an approved claim on for that world. Unverified uploads are
    kept for their uploader but get no guild attribution, no guild backfill, and
-   never rank.
+   never rank. When the claim is approved, the owner's uploads as that
+   character from the last 30 days are verified, given their guild, grouped
+   again and ranked (`backend/server/api/parses/claimed_uploads.py`).
 7. **Guild + snapshot lookup from cache/store only** (see below).
 8. **Insert** in one transaction on the executor, then two optional background
    tasks after the response.

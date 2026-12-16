@@ -509,6 +509,22 @@ class ParsesStore(PgCatalogue):
         return cur.rowcount > 0
 
     @staticmethod
+    def unverified_uploads(conn: Any, world: str, source_dsn: str, uploader: str, since: int) -> list[dict]:
+        """Uploads one account stored as ``uploader`` without an approved claim, since ``since``."""
+        rows = conn.execute(_SQL["select_unverified_uploads"], (world, source_dsn, uploader, since)).fetchall()
+        return [dict(r) for r in rows]
+
+    @staticmethod
+    def verify_upload(conn: Any, encounter_id: int, guild_name: str | None) -> bool:
+        """Mark an upload verified, set its guild and group it again (the guild
+        is part of the fight key). False when it was already verified or gone."""
+        cur = conn.execute(_SQL["verify_upload"], (guild_name, encounter_id))
+        if cur.rowcount:
+            fights.reattach_encounter(conn, encounter_id)
+        conn.commit()
+        return cur.rowcount > 0
+
+    @staticmethod
     def get_combatants_for_encounter(conn: Any, encounter_id: int) -> list[dict]:
         rows = conn.execute(
             _SQL["get_combatants_for_encounter"],

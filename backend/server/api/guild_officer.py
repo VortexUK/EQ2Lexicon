@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from pydantic import BaseModel
 
 from backend.server.api.claim import invalidate_user_claim_cache_all_worlds
 from backend.server.api.guild import _leader_chars, _officer_chars, _roster_rank_map, _validate_guild_name
+from backend.server.api.parses.claimed_uploads import credit_claimed_uploads
 from backend.server.auth_deps import require_admin as _require_admin
 from backend.server.core import session_access
 from backend.server.core.audit_log import audit_log
@@ -119,7 +120,9 @@ async def get_guild_claims(guild_name: str, request: Request) -> list[GuildClaim
 
 @router.post("/guild/{guild_name}/claims/{claim_id}/approve", response_model=GuildClaimItem)
 @limiter.limit("30/minute", key_func=user_rate_key)
-async def officer_approve_claim(guild_name: str, claim_id: int, request: Request) -> GuildClaimItem:
+async def officer_approve_claim(
+    guild_name: str, claim_id: int, request: Request, background: BackgroundTasks
+) -> GuildClaimItem:
     """Approve a pending claim.  Officers cannot approve their own claims."""
     _validate_guild_name(guild_name)
     user = request.session.get("user")
@@ -147,6 +150,7 @@ async def officer_approve_claim(guild_name: str, claim_id: int, request: Request
         guild=guild_name,
         via="officer",
     )
+    background.add_task(credit_claimed_uploads, result["discord_id"], result["character_name"], claim["world"])
     return GuildClaimItem(
         id=result["id"],
         discord_id=result["discord_id"],

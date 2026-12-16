@@ -294,6 +294,7 @@ class TestOfficerApproveClaim:
         """Valid approve → 200 with the approved claim."""
         claim = _fake_claim(discord_id="other-user")
         approved = {**claim, "status": "approved"}
+        credit = AsyncMock(return_value=0)
         with (
             patch(
                 "backend.server.api.guild_officer._officer_chars",
@@ -311,6 +312,7 @@ class TestOfficerApproveClaim:
             patch(
                 "backend.server.api.guild_officer.invalidate_user_claim_cache_all_worlds",
             ),
+            patch("backend.server.api.guild_officer.credit_claimed_uploads", new=credit),
         ):
             async with AsyncClient(
                 transport=ASGITransport(app=app),
@@ -320,6 +322,7 @@ class TestOfficerApproveClaim:
                 r = await client.post("/api/guild/Exordium/claims/1/approve")
         assert r.status_code == 200
         assert r.json()["character_name"] == "Sihtric"
+        credit.assert_awaited_once_with("other-user", "Sihtric", claim["world"])
 
     # -- scope: an officer may only review pending claims for members of THEIR
     #    guild on THIS world. Every out-of-scope case is an identical 404 so the
