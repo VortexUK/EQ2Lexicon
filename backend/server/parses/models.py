@@ -237,11 +237,19 @@ class Combatant:
         *,
         encounter_id: int,
         snapshot: CombatantSnapshot,
+        detected_cls: str | None = None,
     ) -> dict[str, object]:
         """Return a ``{column_name: value}`` dict for ``insert_combatant``.
         ``ally`` is converted to its 0/1 stored form; datetimes to unix.
         ``snapshot`` carries the identity fields (level/guild/cls/ilvl)
-        resolved at ingest time (NULLs are fine — non-players don't resolve)."""
+        resolved at ingest time (NULLs are fine — non-players don't resolve).
+        ``detected_cls`` is the class voted from the fight's abilities
+        (``class_detection``); when given it is the stored ``cls`` and the
+        Census class is kept beside it in ``cls_census``."""
+        if detected_cls:
+            cls_source: str | None = "parse"
+        else:
+            cls_source = "census" if snapshot.cls else None
         return {
             "encounter_id": encounter_id,
             "name": self.name,
@@ -278,8 +286,10 @@ class Combatant:
             "threat_delta": self.threat_delta,
             "level": snapshot.level,
             "guild_name": snapshot.guild_name,
-            "cls": snapshot.cls,
+            "cls": detected_cls or snapshot.cls,
             "ilvl": snapshot.ilvl,
+            "cls_census": snapshot.cls,
+            "cls_source": cls_source,
         }
 
 

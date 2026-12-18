@@ -175,6 +175,9 @@ class CombatantSummary(BaseModel):
     level: int | None = None
     guild_name: str | None = None
     cls: str | None = None
+    # The class Census listed when the fight's abilities showed another one
+    # (a persona): set only when it differs from ``cls``, for the tooltip.
+    cls_census: str | None = None
     duration_s: int
     damage: int
     damage_perc: float

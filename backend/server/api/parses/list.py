@@ -824,6 +824,9 @@ async def get_parse(
             level=c.get("level"),
             guild_name=c.get("guild_name"),
             cls=c.get("cls"),
+            cls_census=(
+                c.get("cls_census") if c.get("cls_source") == "parse" and c.get("cls_census") != c.get("cls") else None
+            ),
             duration_s=c["duration_s"],
             damage=c["damage"],
             damage_perc=c["damage_perc"],

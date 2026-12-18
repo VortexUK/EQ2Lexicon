@@ -23,6 +23,7 @@ interface MockCombatant {
   level: number | null
   guild_name: string | null
   cls: string | null
+  cls_census?: string | null
   duration_s?: number
   damage?: number
   damage_perc?: number
@@ -153,6 +154,18 @@ describe('ParsePage Allies/Pets split', () => {
     expect(screen.getByText('a krait warrior')).toBeInTheDocument()
     expect(screen.getByText('Allies')).toBeInTheDocument()
     expect(screen.getByText('Pets')).toBeInTheDocument()
+  })
+
+  it('explains a class that differs from the listed one', async () => {
+    mockFetch([
+      combatant({ id: 1, name: 'Alpha', ally: true, is_player: true, cls: 'Warlock', cls_census: 'Wizard' }),
+      combatant({ id: 2, name: 'Bravo', ally: true, is_player: true, cls: 'Templar' }),
+    ])
+    renderPage()
+    expect(await screen.findByText('‹Warlock›')).toHaveAttribute(
+      'title', 'Played as Warlock in this fight. The character is listed as Wizard.',
+    )
+    expect(screen.getByText('‹Templar›')).not.toHaveAttribute('title')
   })
 
   it('renders bucket-promoted players (is_player=true, cls=null) in Allies', async () => {

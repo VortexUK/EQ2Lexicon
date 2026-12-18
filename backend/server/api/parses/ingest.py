@@ -44,7 +44,7 @@ from backend.server.core.validation import sanitize_world as _sanitize_world
 from backend.server.core.validation import validate_character_name as _validate_character_name
 from backend.server.db import get_active_claims
 from backend.server.limiter import client_ip, limiter, upload_rate_key
-from backend.server.parses import fights, plausibility
+from backend.server.parses import class_detection, fights, plausibility
 from backend.server.parses.db import store as parses_db
 from backend.server.parses.models import (
     AttackType,
@@ -60,7 +60,7 @@ from backend.server.parses.models import (
     _to_ts,
     _to_unix,
 )
-from backend.server.parses.pet_detection import classify_combatants
+from backend.server.parses.pet_detection import classify_combatants, is_known_pet_name
 
 _log = logging.getLogger(__name__)
 
@@ -698,6 +698,45 @@ def _check_idempotency_sync(
     return ("skipped", None, 0, 0, 0)
 
 
+def _detect_classes(
+    combatants: list,
+    attack_types: list,
+    snapshots: dict[str, CombatantSnapshot] | None,
+) -> dict[str, str]:
+    """Each player's class voted from the abilities in this upload (lower-cased
+    name to class; only the decided ones). Census reports one class per
+    character and a character can play as another (personas), so the fight's
+    own evidence wins and the snapshot's Census class is the fallback.
+
+    Only player-shaped allies are considered, so a pet or a mob is never given
+    a class. Never raises: a failure here must not lose the upload.
+    """
+    try:
+        names = [
+            c.name
+            for c in combatants
+            if c.ally
+            and c.name
+            and c.name != "Unknown"
+            and " " not in c.name
+            and _validate_character_name(c.name) is not None
+            and not is_known_pet_name(c.name)
+        ]
+        if not names:
+            return {}
+        census = {k.lower(): v.cls for k, v in (snapshots or {}).items()}
+        detected = class_detection.detect_classes(
+            ((a.combatant_name, a.attack_name) for a in attack_types), names, census
+        )
+    except Exception as exc:
+        _log.warning("[parses-class] class detection failed: %s", exc)
+        return {}
+    differ = sum(1 for name, cls in detected.items() if census.get(name) and census[name] != cls)
+    if differ:
+        _log.debug("[parses-class] %s of %s players differ from Census", differ, len(names))
+    return detected
+
+
 def _insert_encounter_rows_sync(
     conn: Any,
     enc: Encounter,
@@ -772,7 +811,8 @@ def _insert_encounter_rows_sync(
         import json
 
         parses_db.set_encounter_client_warnings(conn, encounter_id, json.dumps(cleaned))
-    name_to_id = parses_db.insert_combatants_bulk(conn, encounter_id, combatants, snapshots)
+    detected = _detect_classes(combatants, attack_types, snapshots)
+    name_to_id = parses_db.insert_combatants_bulk(conn, encounter_id, combatants, snapshots, detected)
     n_dt = parses_db.insert_damage_types_bulk(conn, name_to_id, damage_types)
     n_at = parses_db.insert_attack_types_bulk(conn, name_to_id, attack_types)
     parses_db.bind_ingest_log(conn, enc.encid, encounter_id, world)

@@ -138,16 +138,24 @@ class ParsesStore(PgCatalogue):
         encounter_id: int,
         combatants: list[Combatant],
         snapshots: dict[str, CombatantSnapshot] | None = None,
+        detected_classes: dict[str, str] | None = None,
     ) -> dict[str, int]:
         """Insert combatant rows. ``snapshots`` (name → CombatantSnapshot) carries
-        the level/guild/class frozen at ingest time; missing names store NULLs."""
+        the level/guild/class frozen at ingest time; missing names store NULLs.
+        ``detected_classes`` (lower-cased name → class) is the class voted from
+        the fight itself, which wins over the snapshot's Census class."""
+        detected = detected_classes or {}
         snap_by_lower = {k.lower(): v for k, v in (snapshots or {}).items()}
         name_to_id: dict[str, int] = {}
         for c in combatants:
             snap = snap_by_lower.get(c.name.lower(), _EMPTY_SNAPSHOT)
             cur = conn.execute(
                 _SQL["insert_combatant"],
-                c.as_db_params(encounter_id=encounter_id, snapshot=snap),
+                c.as_db_params(
+                    encounter_id=encounter_id,
+                    snapshot=snap,
+                    detected_cls=detected.get(c.name.lower()),
+                ),
             )
             row = cur.fetchone()
             name_to_id[c.name] = int(row["id"]) if row else 0
@@ -161,14 +169,23 @@ class ParsesStore(PgCatalogue):
     ) -> int:
         """Fill in level/guild/class on already-inserted combatant rows once the
         (possibly slow) Census resolution finishes in the background. Matches by
-        combatant name within the encounter. Returns rows updated."""
+        combatant name within the encounter. Returns rows updated. A class
+        already decided from the fight is kept; the Census class is recorded
+        in ``cls_census`` either way."""
         if not snapshots:
             return 0
         n = 0
         for name, snap in snapshots.items():
             cur = conn.execute(
                 _SQL["update_combatant_snapshot"],
-                (snap.level, snap.guild_name, snap.cls, snap.ilvl, encounter_id, name),
+                {
+                    "level": snap.level,
+                    "guild_name": snap.guild_name,
+                    "cls": snap.cls,
+                    "ilvl": snap.ilvl,
+                    "encounter_id": encounter_id,
+                    "name": name,
+                },
             )
             n += cur.rowcount
         conn.commit()

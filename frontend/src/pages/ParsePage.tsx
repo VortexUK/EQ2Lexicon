@@ -32,6 +32,9 @@ export interface CombatantSummary {
   level: number | null
   guild_name: string | null
   cls: string | null
+  // Set only when the fight's abilities showed a different class from the one
+  // the character is listed as (a persona): the listed class, for the tooltip.
+  cls_census?: string | null
   duration_s: number
   damage: number
   damage_perc: number
@@ -482,6 +485,9 @@ function NameCell({
         <span
           className="text-[0.7rem] whitespace-nowrap opacity-85"
           style={{ color: classColor ?? 'var(--text-muted)' }}
+          title={c.cls_census && c.cls === cls
+            ? `Played as ${cls} in this fight. The character is listed as ${c.cls_census}.`
+            : undefined}
         >
           ‹{cls}›
         </span>

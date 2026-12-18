@@ -64,6 +64,16 @@ def is_known_pet_name(name: str) -> bool:
     return bool(EQ2_PET_PATTERN.match(lower))
 
 
+def _census_class(c: dict) -> str | None:
+    """The class Census gave this combatant, whatever ``cls`` now holds.
+    Rows from before ``cls_source`` existed carry the Census class in ``cls``."""
+    if c.get("cls_census"):
+        return c["cls_census"]
+    if c.get("cls_source") == "parse":
+        return None
+    return c.get("cls") or None
+
+
 def classify_combatants(
     combatants: list[dict],
     zone_category: Literal["raid", "dungeon", "other"],
@@ -79,7 +89,9 @@ def classify_combatants(
       2. name in {"", "Unknown"} → pet
       3. " " in name → pet (multi-word)
       4. EQ2_PET_PATTERN.match(name) or name in KNOWN_EXAMPLES → pet
-      5. cls is truthy → player (Census-resolved at ingest or async fill)
+      5. Census knows the character → player (resolved at ingest or async
+         fill). A class voted from the fight's abilities does not count:
+         a pet renamed after a player casts class spells too.
       6. survived 1-5 → unconfirmed. Bucket-fill applies (see below).
 
     Bucket-fill:
@@ -119,7 +131,7 @@ def classify_combatants(
         if is_known_pet_name(name):
             pets.append(c)
             continue
-        if c.get("cls"):
+        if _census_class(c):
             players.append(c)
             continue
         unconfirmed.append(c)

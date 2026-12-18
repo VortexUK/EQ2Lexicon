@@ -1,9 +1,11 @@
 """Distill the live class-reference dumps into a compact spell→class map.
 
 Input:  scripts/dev/live_class_refs/<Class>.json  (download_live_class_refs.py)
-Output: base spell name (roman numerals stripped, lower-cased) → sorted class
-        list. This is the lookup EQ2Parser embeds for combatant class
-        detection and ability source tagging (class / raid / item).
+Output: data/classes/spell_classes.json, base spell name (roman numerals
+        stripped, lower-cased) → sorted class list. The site reads it to
+        vote a combatant's class at parse ingest, and EQ2Parser embeds a
+        copy for class detection and ability source tagging (class / raid /
+        item). Regenerate both together.
 
 Filtering: spells granted by race/tradition/trait/tradeskill channels cross
 classes and would pollute detection; class-identifying channels are kept
@@ -46,6 +48,10 @@ CLASS_CHANNELS = {
     "focusabilities",
 }
 
+# The site votes combatant classes from this file at parse ingest
+# (backend/server/parses/class_detection.py); EQ2Parser embeds a copy.
+_DEFAULT_OUT = Path(__file__).parent.parent.parent / "data" / "classes" / "spell_classes.json"
+
 _ROMAN_RE = re.compile(r"\s+[IVXLC]+$")
 
 # "When any damage is received this spell will cast Divine Prayer on target."
@@ -78,7 +84,7 @@ def effect_casts_by_base(spells_db: Path) -> tuple[dict[str, set[str]], dict[str
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", default=str(Path(__file__).parent / "spell_classes.json"))
+    ap.add_argument("--out", default=str(_DEFAULT_OUT))
     ap.add_argument("--spells-db", default=str(Path(__file__).parent.parent.parent / "data" / "spells" / "spells.db"))
     args = ap.parse_args()
 

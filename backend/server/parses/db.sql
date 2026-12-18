@@ -29,7 +29,7 @@ INSERT INTO combatants (
     heals_taken, damage_taken, deaths,
     to_hit, crit_dam_perc, crit_heal_perc, crit_types,
     threat_str, threat_delta,
-    level, guild_name, cls, ilvl
+    level, guild_name, cls, ilvl, cls_census, cls_source
 ) VALUES (
     %(encounter_id)s, %(name)s, %(ally)s,
     %(started_at)s, %(ended_at)s, %(duration_s)s,
@@ -41,13 +41,23 @@ INSERT INTO combatants (
     %(heals_taken)s, %(damage_taken)s, %(deaths)s,
     %(to_hit)s, %(crit_dam_perc)s, %(crit_heal_perc)s, %(crit_types)s,
     %(threat_str)s, %(threat_delta)s,
-    %(level)s, %(guild_name)s, %(cls)s, %(ilvl)s
+    %(level)s, %(guild_name)s, %(cls)s, %(ilvl)s, %(cls_census)s, %(cls_source)s
 )
 RETURNING id;
 
+-- The background Census fill. A class decided from the fight (cls_source
+-- 'parse') is kept: Census only fills cls where the fight did not say.
 -- :name update_combatant_snapshot
-UPDATE combatants SET level = %s, guild_name = %s, cls = %s, ilvl = %s
-WHERE encounter_id = %s AND name = %s;
+UPDATE combatants SET
+    level = %(level)s, guild_name = %(guild_name)s, ilvl = %(ilvl)s,
+    cls_census = %(cls)s,
+    cls = CASE WHEN cls_source = 'parse' THEN cls ELSE %(cls)s END,
+    cls_source = CASE
+        WHEN cls_source = 'parse' THEN cls_source
+        WHEN %(cls)s::text IS NULL THEN NULL
+        ELSE 'census'
+    END
+WHERE encounter_id = %(encounter_id)s AND name = %(name)s;
 
 -- :name update_combatant_is_player
 UPDATE combatants SET is_player = %s WHERE id = %s;
