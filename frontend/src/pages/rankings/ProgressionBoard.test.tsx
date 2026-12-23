@@ -8,8 +8,9 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 
-import { fmtLocalDateTimeSeconds } from '../../formatters'
+import { fmtLocalDate, fmtLocalDateTimeSeconds } from '../../formatters'
 import ProgressionBoard, { fmtBehind } from './ProgressionBoard'
+import { clearBonusRule, waveDividerIndex } from './waves'
 import { anchorPanel } from './KillsPopover'
 import type { ProgressionResponse } from './types'
 
@@ -20,18 +21,26 @@ const BOARD: ProgressionResponse = {
   expansion: 'TSO',
   expansions: [{ short: 'TSO', name: 'The Shadow Odyssey' }],
   zones: [
-    { zone: HOLLOW, bosses_total: 2, bosses: ['Gorvax the Unlit', 'Selmira Thornwake'] },
-    { zone: VEXMIRE, bosses_total: 4, bosses: ['Ondrel Saltglass', 'The Drowned Choir', 'Pelk Marrowtide', 'Ysolde Undertow'] },
+    { zone: HOLLOW, bosses_total: 2, bosses: ['Gorvax the Unlit', 'Selmira Thornwake'], wave: 'launch' },
+    { zone: VEXMIRE, bosses_total: 4, bosses: ['Ondrel Saltglass', 'The Drowned Choir', 'Pelk Marrowtide', 'Ysolde Undertow'], wave: 'mid' },
+  ],
+  waves: [
+    { key: 'launch', label: 'Launch', zones: [HOLLOW] },
+    { key: 'mid', label: 'Mid content', zones: [VEXMIRE] },
   ],
   specials_total: 2,
   specials: [{ name: 'The Murk Tyrant' }, { name: 'Caskwyrm' }],
-  scoring: { top: 100, floor: 50, days: 14, step: 'hour' },
+  scoring: {
+    top: 100, floor: 50, days: 14, step: 'hour',
+    clear_bonus: { launch: { top: 200, floor: 100 }, mid: { top: 100, floor: 50 } },
+  },
   guilds: [
     {
       rank: 1, guild_name: 'Quillfern Vanguard', points: 1234, server_firsts: 3,
       zone_kills: { [HOLLOW]: 2, [VEXMIRE]: 1 },
       specials_killed: 1,
       zone_clears: { [HOLLOW]: { cleared_at: 1765100009, place: 1, behind_s: 0 } },
+      wave_clears: { launch: { cleared_at: 1765100009, place: 1, behind_s: 0, points: 200, points_time: 200, points_place: 200 } },
       kills: [
         { boss: 'Gorvax the Unlit', zone: HOLLOW, special: false, killed_at: 1765000007,
           behind_s: 0, place: 1, points: 100, encounter_id: 4321 },
@@ -47,6 +56,7 @@ const BOARD: ProgressionResponse = {
       rank: 2, guild_name: 'Order of Tallowmere', points: 640, server_firsts: 0,
       zone_kills: { [HOLLOW]: 2 }, specials_killed: 0,
       zone_clears: { [HOLLOW]: { cleared_at: 1765400000, place: 3, behind_s: 86400 + 2 * 3600 + 3 * 60 + 11 } },
+      wave_clears: { launch: { cleared_at: 1765400000, place: 3, behind_s: 86400 + 2 * 3600 + 3 * 60 + 11, points: 174, points_time: 174, points_place: 160 } },
       kills: [],
     },
   ],
@@ -76,14 +86,21 @@ describe('ProgressionBoard table', () => {
     expect(link.getAttribute('href')).toBe('/guild/Quillfern%20Vanguard')
 
     const headers = screen.getAllByRole('columnheader').map(h => h.textContent)
-    expect(headers).toEqual(['Rank', 'Guild', HOLLOW, VEXMIRE, 'Specials', 'Points', 'Server firsts'])
+    expect(headers).toEqual(['Rank', 'Guild', HOLLOW, VEXMIRE, 'Specials', 'Points'])
     expect(screen.getByRole('columnheader', { name: /Vexmire/ })).toHaveAttribute('title', VEXMIRE)
 
     const first = within(rowOf('Quillfern Vanguard'))
     expect(first.getByText('2/2')).toHaveClass('text-gold') // completed zone
     expect(first.getByText('1/4')).not.toHaveClass('text-gold')
     expect(first.getByText('1/2')).toBeInTheDocument()
-    expect(first.getByText('1,234')).toBeInTheDocument()
+    // Points carry the server-first count in brackets (hover lists the bosses); none means no brackets.
+    const firsts = first.getByText('(3)')
+    expect(firsts).toHaveAttribute('aria-label', '3 server firsts')
+    expect(firsts).toHaveAttribute('title', 'Server firsts: Gorvax the Unlit')
+    expect(within(rowOf('Order of Tallowmere')).queryByText(/^\(\d+\)$/)).toBeNull()
+    // The column sits in one full-height band placed from its header cell.
+    expect(screen.getByRole('columnheader', { name: 'Points' })).toHaveAttribute('data-points')
+    expect(rowOf('Quillfern Vanguard').closest('div')?.querySelector('[data-points-band]')).toHaveClass('bg-gold/5', 'inset-y-0')
 
     // A zone missing from zone_kills counts as 0 and is muted.
     const second = within(rowOf('Order of Tallowmere'))
@@ -127,6 +144,103 @@ describe('ProgressionBoard table', () => {
     expect(screen.getByRole('button', { name: 'By time' })).not.toHaveClass('border-gold')
     await userEvent.click(screen.getByRole('button', { name: 'By time' }))
     expect(onScoring).toHaveBeenCalledWith('time')
+  })
+
+  it('draws one dotted line over the whole table, at the first mid-content column', async () => {
+    mockFetch(BOARD)
+    const { container } = renderBoard('TSO')
+    await screen.findByText('Quillfern Vanguard')
+    const line = container.querySelector('[data-wave-divider]') as HTMLElement
+    expect(line).toHaveClass('border-dotted', 'inset-y-0')
+    expect(line.style.left).toBe('0px') // jsdom lays nothing out; the column's offsetLeft is 0
+    expect(screen.getByRole('columnheader', { name: /Vexmire/ })).toHaveAttribute('data-divider', 'true')
+    expect(screen.getByRole('columnheader', { name: HOLLOW })).not.toHaveAttribute('data-divider')
+  })
+
+  it('draws no line when every zone is launch content', async () => {
+    mockFetch({ ...BOARD, zones: BOARD.zones.map(z => ({ ...z, wave: 'launch' as const })) })
+    const { container } = renderBoard('TSO')
+    await screen.findByText('Quillfern Vanguard')
+    expect(container.querySelector('[data-wave-divider]')).toBeNull()
+  })
+
+  it('puts the divider before the first mid-content zone that follows a launch zone', () => {
+    expect(waveDividerIndex(BOARD.zones)).toBe(1)
+    expect(waveDividerIndex(BOARD.zones.map(z => ({ ...z, wave: 'launch' as const })))).toBe(-1)
+    expect(waveDividerIndex(BOARD.zones.map(({ wave: _wave, ...z }) => z))).toBe(-1)
+    // Mid content first (an odd lane order) still gets no divider: nothing is before it.
+    expect(waveDividerIndex([...BOARD.zones].reverse())).toBe(-1)
+  })
+
+  it('explains the clear bonus for the waves the board has, in both systems', async () => {
+    mockFetch(BOARD)
+    renderBoard('TSO')
+    await screen.findByText('Quillfern Vanguard')
+    expect(
+      screen.getByText('A 200-point bonus for clearing all the launch zones and 100 for clearing all the mid-content zones, falling to 100 and 50 from day 14.'),
+    ).toBeInTheDocument()
+    expect(
+      clearBonusRule(
+        { mode: 'place', top: 100, floor: 10, step_points: 10, clear_bonus: { launch: { top: 200, floor: 20 }, mid: { top: 100, floor: 10 } } },
+        BOARD.waves,
+      ),
+    ).toBe('A 200-point bonus for clearing all the launch zones and 100 for clearing all the mid-content zones, a tenth less for each place after the first, never less than 20 and 10.')
+    // An expansion with no mid content only mentions the launch bonus; an older API gets no sentence.
+    expect(clearBonusRule(BOARD.scoring, [{ key: 'launch', label: 'Launch', zones: [HOLLOW] }])).toBe(
+      'A 200-point bonus for clearing all the launch zones, falling to 100 from day 14.',
+    )
+    expect(clearBonusRule({ top: 100, floor: 50, days: 14 }, undefined)).toBeNull()
+  })
+
+  it('itemises the clear bonus in the Points cell', async () => {
+    mockFetch(BOARD)
+    renderBoard('TSO')
+    await screen.findByText('Quillfern Vanguard')
+    const first = within(rowOf('Quillfern Vanguard'))
+    expect(first.getByText('+200 clears')).toBeInTheDocument()
+    expect(first.getByText('1,234').closest('td')).toHaveAttribute(
+      'title',
+      '1,034 from kills + 200 for clearing the launch (server first)',
+    )
+    const second = within(rowOf('Order of Tallowmere'))
+    expect(second.getByText('+174 clears')).toBeInTheDocument()
+    expect(second.getByText('640').closest('td')).toHaveAttribute('title', '466 from kills + 174 for clearing the launch (#3)')
+  })
+
+  it('hangs a gold, silver or bronze medal on the first three guilds to clear a wave', async () => {
+    const mid = { cleared_at: 1765500000, place: 2, behind_s: 3600, points: 99, points_time: 99, points_place: 90 }
+    const [first, second] = BOARD.guilds
+    mockFetch({
+      ...BOARD,
+      guilds: [
+        { ...first, wave_clears: { ...first.wave_clears, mid } },
+        second,
+        { ...second, guild_name: 'Fourth Lantern', rank: 3, points: 300, wave_clears: { launch: { ...second.wave_clears!.launch!, place: 4 } } },
+      ],
+    })
+    renderBoard('TSO')
+    await screen.findByText('Quillfern Vanguard')
+    const medals = within(rowOf('Quillfern Vanguard')).getAllByRole('img')
+    expect(medals.map(m => m.getAttribute('aria-label'))).toEqual([
+      'Gold medal: first to clear all the launch zones',
+      'Silver medal: second to clear all the mid-content zones',
+    ])
+    expect(medals[0]).toHaveTextContent('\u{1F947}')
+    expect(medals[0]).toHaveAttribute('title', `Gold medal: first to clear all the launch zones, on ${fmtLocalDate(1765100009)}`)
+    expect(medals[1]).toHaveTextContent('\u{1F948}')
+    const bronze = within(rowOf('Order of Tallowmere')).getByRole('img')
+    expect(bronze).toHaveTextContent('\u{1F949}')
+    expect(bronze).toHaveAttribute('aria-label', 'Bronze medal: third to clear all the launch zones')
+    // Fourth place and later wear nothing.
+    expect(within(rowOf('Fourth Lantern')).queryByRole('img')).not.toBeInTheDocument()
+  })
+
+  it('shows plain points when a guild has no clear bonus or the API has none', async () => {
+    mockFetch({ ...BOARD, guilds: BOARD.guilds.map(({ wave_clears: _w, ...g }) => g) })
+    renderBoard('TSO')
+    await screen.findByText('Quillfern Vanguard')
+    expect(screen.queryByText(/clears$/)).not.toBeInTheDocument()
+    expect(screen.getByText('1,234').closest('td')).not.toHaveAttribute('title')
   })
 
   it('keeps the tabs on screen while the board loads', () => {

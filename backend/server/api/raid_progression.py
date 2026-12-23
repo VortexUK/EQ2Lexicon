@@ -102,7 +102,7 @@ import json
 import logging
 import math
 import time
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from functools import lru_cache
@@ -219,6 +219,30 @@ def points_for_hours(hours: int, top: int = TOP, floor: int = FLOOR) -> int:
     """Points for a first kill ``hours`` whole hours after the server first."""
     h = max(0, min(int(hours), DECAY_HOURS))
     return int(round(top - (top - floor) * math.log1p(h / 24) / math.log1p(DECAY_DAYS)))
+
+
+#: The board's two waves of zones, in order: the zones an expansion launched
+#: with and its mid-content update. A zone's wave is its /raids lane: the
+#: category whose name reads "Mid Content" (any spacing or hyphen) is mid,
+#: every other category and the uncategorised lane are launch.
+WAVES = ("launch", "mid")
+WAVE_LABELS = {"launch": "Launch", "mid": "Mid content"}
+#: The bonus for clearing every zone of a wave: this for the first guild,
+#: then the kill rules (by time: half of it from day DECAY_DAYS; by place:
+#: a tenth less per place, never under a tenth).
+CLEAR_BONUS_TOP = {"launch": 200, "mid": 100}
+
+
+def wave_of(category: str | None) -> str:
+    """The wave of a zone in the /raids lane ``category`` (None = the
+    uncategorised lane)."""
+    key = "".join(ch for ch in (category or "").lower() if ch.isalpha())
+    return "mid" if key in ("midcontent", "mid") else "launch"
+
+
+def clear_bonus_floor(top: int, scoring: str) -> int:
+    """The least a clear bonus of ``top`` can score under ``scoring``."""
+    return max(1, top // PLACE_STEPS) if scoring == "place" else top // 2
 
 
 #: One kill candidate: (target key, boss, zone, special, top, floor, guild,
@@ -347,12 +371,19 @@ def build_board(
     manual_kills: Iterable[dict] = (),
     manual_boss_kills: Iterable[dict] = (),
     scoring: str = "time",
+    waves: Mapping[str, str] | None = None,
 ) -> list[dict]:
     """The ranked guild rows for one expansion. No I/O.
 
     ``scoring`` picks what ``points`` (per kill and per guild) and the
     ranking use: "time" or "place". Every kill carries both values as
     ``points_time`` and ``points_place``.
+
+    ``waves`` maps each zone to its wave ("launch" or "mid"; a listed zone
+    missing from it is launch). A guild that has cleared every zone of a
+    wave earns that wave's clear bonus (``CLEAR_BONUS_TOP``, scored like a
+    kill from the first such clear), added to ``points`` and listed under
+    ``wave_clears``. None means no bonuses.
 
     ``kills``: rankings kill dicts (``id``, ``title``, ``zone``,
     ``guild_name``, ``started_at``, ``scope``). ``bosses``: the expansion's
@@ -404,6 +435,7 @@ def build_board(
             )
 
     clears = _zone_clears(guilds, boss_list)
+    wave_clears = _wave_clears(clears, {z for z, _ in boss_list}, waves, scoring) if waves is not None else {}
 
     out: list[dict] = []
     for guild_key, row in guilds.items():
@@ -412,14 +444,16 @@ def build_board(
         for x in row["kills"]:
             if not x["special"]:
                 zone_kills[x["zone"]] = zone_kills.get(x["zone"], 0) + 1
+        bonuses = wave_clears.get(guild_key, {})
         out.append(
             {
                 "guild_name": row["guild_name"],
-                "points": sum(x["points"] for x in row["kills"]),
+                "points": sum(x["points"] for x in row["kills"]) + sum(b["points"] for b in bonuses.values()),
                 "bosses_killed": len(row["kills"]),
                 "server_firsts": sum(1 for x in row["kills"] if x["server_first"]),
                 "zone_kills": zone_kills,
                 "zone_clears": clears.get(guild_key, {}),
+                "wave_clears": bonuses,
                 "specials_killed": sum(1 for x in row["kills"] if x["special"]),
                 "kills": row["kills"],
                 "_last": row["kills"][-1]["killed_at"],
@@ -461,17 +495,72 @@ def _zone_clears(guilds: dict[str, dict], bosses: list[tuple[str, str]]) -> dict
     return out
 
 
-def zone_entries(bosses: Iterable[tuple[str, str]], zone_order: Iterable[str]) -> list[dict]:
-    """``[{zone, bosses_total, bosses}]`` for the zones that have bosses, in
-    ``zone_order`` (any zone missing from it goes last, by name); each
-    zone's bosses keep the order they come in. No I/O."""
+def _wave_clears(
+    clears: dict[str, dict[str, dict]], zones: set[str], waves: Mapping[str, str], scoring: str
+) -> dict[str, dict[str, dict]]:
+    """{guild key: {wave: {cleared_at, place, behind_s, points, points_time,
+    points_place}}} for every wave a guild has cleared every zone of
+    (``zones``: the zones with bosses; a zone missing from ``waves`` is
+    launch). The wave's clear time is the latest of its zone clears; place
+    1 is the first guild, ties by guild key; the bonus is the wave's
+    ``CLEAR_BONUS_TOP`` scored like a kill."""
+    wave_zones: dict[str, set[str]] = {}
+    for zone in zones:
+        wave_zones.setdefault(waves.get(zone, "launch"), set()).add(zone)
+
+    out: dict[str, dict[str, dict]] = {}
+    for wave in WAVES:
+        needed = wave_zones.get(wave)
+        if not needed:
+            continue
+        placed = sorted(
+            (max(got[z]["cleared_at"] for z in needed), guild_key)
+            for guild_key, got in clears.items()
+            if needed <= got.keys()
+        )
+        top = CLEAR_BONUS_TOP[wave]
+        for place, (cleared_at, guild_key) in enumerate(placed, start=1):
+            behind_s = cleared_at - placed[0][0]
+            by_time = points_for_hours(behind_s // _HOUR_S, top, clear_bonus_floor(top, "time"))
+            by_place = points_for_place(place, top)
+            out.setdefault(guild_key, {})[wave] = {
+                "cleared_at": cleared_at,
+                "place": place,
+                "behind_s": behind_s,
+                "points": by_place if scoring == "place" else by_time,
+                "points_time": by_time,
+                "points_place": by_place,
+            }
+    return out
+
+
+def zone_entries(
+    bosses: Iterable[tuple[str, str]], zone_order: Iterable[str], waves: Mapping[str, str] | None = None
+) -> list[dict]:
+    """``[{zone, bosses_total, bosses[, wave]}]`` for the zones that have
+    bosses, in ``zone_order`` (any zone missing from it goes last, by name);
+    each zone's bosses keep the order they come in. With ``waves`` (zone to
+    wave), each entry carries its ``wave`` (launch when unmapped). No I/O."""
     by_zone: dict[str, list[str]] = {}
     for zone, boss in bosses:
         by_zone.setdefault(zone, []).append(boss)
     order = [z for z in dict.fromkeys(zone_order) if z in by_zone]
     listed = set(order)
     order += sorted(z for z in by_zone if z not in listed)
-    return [{"zone": z, "bosses_total": len(by_zone[z]), "bosses": by_zone[z]} for z in order]
+    out = [{"zone": z, "bosses_total": len(by_zone[z]), "bosses": by_zone[z]} for z in order]
+    if waves is not None:
+        for entry in out:
+            entry["wave"] = waves.get(entry["zone"], "launch")
+    return out
+
+
+def wave_entries(zones: Iterable[dict]) -> list[dict]:
+    """``[{key, label, zones}]`` for the waves the ``zone_entries`` fall
+    in, in wave order; a wave with no zone is left out."""
+    by_wave: dict[str, list[str]] = {}
+    for z in zones:
+        by_wave.setdefault(z.get("wave", "launch"), []).append(z["zone"])
+    return [{"key": w, "label": WAVE_LABELS[w], "zones": by_wave[w]} for w in WAVES if w in by_wave]
 
 
 # ---------------------------------------------------------------------------
@@ -494,17 +583,24 @@ def _raid_bosses_by_expansion() -> tuple[tuple[str, str, str], ...]:
 
 
 @lru_cache(maxsize=1)
-def _raid_zones_by_expansion() -> tuple[tuple[str, str], ...]:
-    """(expansion_short, zone) for every ``raid_x4`` zone with
+def _raid_zones_by_expansion() -> tuple[tuple[str, str, str], ...]:
+    """(expansion_short, zone, wave) for every ``raid_x4`` zone with
     a curated roster, in display order: featured zones as the /raids lanes
     order them (uncategorised lane, then categories, then position), then
-    the rest by name. Cleared with the boss list."""
+    the rest by name. The wave is ``wave_of`` the zone's lane category.
+    Cleared with the boss list."""
     conn = zones_db.init_db()
     try:
         rows = conn.execute(_SQL["list_raid_zones_ordered"]).fetchall()
     finally:
         conn.close()
-    return tuple((r["expansion_short"], r["zone"]) for r in rows)
+    return tuple((r["expansion_short"], r["zone"], wave_of(r["category"])) for r in rows)
+
+
+def _expansion_zones(expansion: str) -> tuple[list[str], dict[str, str]]:
+    """The expansion's board zones in order, and each zone's wave."""
+    listed = [(zone, wave) for xpac, zone, wave in _raid_zones_by_expansion() if xpac == expansion]
+    return [zone for zone, _ in listed], dict(listed)
 
 
 @lru_cache(maxsize=1)
@@ -653,14 +749,16 @@ def _load_board_data(world: str, expansion: str | None) -> tuple[list[dict], lis
 
 def _build_board_sync(world: str, expansion: str, kills: list[dict], scoring: str = "time") -> dict:
     bosses = [(zone, enc) for xpac, zone, enc in _raid_bosses_by_expansion() if xpac == expansion]
-    zone_order = [zone for xpac, zone in _raid_zones_by_expansion() if xpac == expansion]
+    zone_order, waves = _expansion_zones(expansion)
     specials, parse_kills, manual, boss_kills = _load_board_data(world, expansion)
+    zones = zone_entries(bosses, zone_order, waves)
     return {
         "bosses_total": len(bosses) + len(specials),
         "specials_total": len(specials),
-        "zones": zone_entries(bosses, zone_order),
+        "zones": zones,
+        "waves": wave_entries(zones),
         "specials": [{"name": s["name"]} for s in specials],
-        "guilds": build_board(kills, bosses, specials, parse_kills, manual, boss_kills, scoring=scoring),
+        "guilds": build_board(kills, bosses, specials, parse_kills, manual, boss_kills, scoring=scoring, waves=waves),
     }
 
 
@@ -711,9 +809,20 @@ async def get_progression_board(request: Request, xpac: str | None = None, scori
         rule.update(floor=TOP // PLACE_STEPS, step_points=TOP // PLACE_STEPS)
     else:
         rule.update(floor=FLOOR, days=DECAY_DAYS, step="hour")
+    rule["clear_bonus"] = {
+        w: {"top": CLEAR_BONUS_TOP[w], "floor": clear_bonus_floor(CLEAR_BONUS_TOP[w], mode)} for w in WAVES
+    }
     base = {"expansion": expansion, "expansions": expansions, "scoring": rule}
     if expansion is None:
-        return {**base, "bosses_total": 0, "specials_total": 0, "zones": [], "specials": [], "guilds": []}
+        return {
+            **base,
+            "bosses_total": 0,
+            "specials_total": 0,
+            "zones": [],
+            "waves": [],
+            "specials": [],
+            "guilds": [],
+        }
 
     key = (world, expansion, mode)
     hit = _board_cache.get(key)
@@ -1539,7 +1648,7 @@ async def _officer_guilds(discord_id: str, world: str) -> dict[str, str]:
 
 def _targets_sync(world: str, expansion: str) -> list[dict]:
     bosses = [(zone, enc) for xpac, zone, enc in _raid_bosses_by_expansion() if xpac == expansion]
-    zone_order = [zone for xpac, zone in _raid_zones_by_expansion() if xpac == expansion]
+    zone_order, _ = _expansion_zones(expansion)
     targets: list[dict] = [
         {"kind": "boss", "zone": z["zone"], "boss": b} for z in zone_entries(bosses, zone_order) for b in z["bosses"]
     ]

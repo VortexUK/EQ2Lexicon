@@ -304,6 +304,7 @@ def test_ordering_and_tie_break() -> None:
         "server_firsts",
         "zone_kills",
         "zone_clears",
+        "wave_clears",
         "specials_killed",
         "kills",
     ]
@@ -382,6 +383,116 @@ def test_a_zone_gaining_a_boss_is_no_longer_cleared() -> None:
     assert "Small Raid" in g["zone_clears"]
     (g,) = rp.build_board(kills, [*BOSSES, ("Small Raid", "Delta")])
     assert g["zone_clears"] == {}
+
+
+# ---------------------------------------------------------------------------
+# Unit: wave clears and their bonus
+# ---------------------------------------------------------------------------
+
+WAVES = {"Zone One": "launch", "Small Raid": "mid"}
+
+
+def test_wave_of_reads_the_lane_category() -> None:
+    assert rp.wave_of(None) == "launch"
+    assert rp.wave_of("Tier 1") == "launch"
+    assert rp.wave_of("Mid Content") == "mid"
+    assert rp.wave_of("Mid-Content") == "mid"
+    assert rp.wave_of("mid") == "mid"
+
+
+def test_clear_bonus_follows_the_kill_rules_from_its_own_top() -> None:
+    # By time: 200 for the first clear, half of it from day 14 on.
+    assert rp.points_for_hours(0, 200, rp.clear_bonus_floor(200, "time")) == 200
+    assert rp.points_for_hours(24, 200, rp.clear_bonus_floor(200, "time")) == 174
+    assert rp.points_for_hours(14 * 24, 200, rp.clear_bonus_floor(200, "time")) == 100
+    assert rp.points_for_hours(30 * 24, 100, rp.clear_bonus_floor(100, "time")) == 50
+    # By place: a tenth of the top per place, never under a tenth.
+    assert [rp.points_for_place(p, 200) for p in (1, 2, 3, 10, 11)] == [200, 180, 160, 20, 20]
+    assert [rp.points_for_place(p, 100) for p in (1, 2, 11)] == [100, 90, 10]
+    assert (rp.clear_bonus_floor(200, "place"), rp.clear_bonus_floor(100, "place")) == (20, 10)
+
+
+def test_clearing_every_zone_of_a_wave_earns_its_bonus() -> None:
+    kills = [
+        # Launch content (Zone One) and mid content (Small Raid): Full clears
+        # both, Mid only the mid content, Short neither.
+        _k("Alpha", "Full", T0),
+        _k("Beta", "Full", T0 + 5 * HOUR),
+        _k("Gamma", "Full", T0 + 2 * DAY, zone="Small Raid"),
+        _k("Gamma", "Mid", T0 + DAY, zone="Small Raid"),
+        _k("Alpha", "Short", T0 + HOUR),
+    ]
+    board = rp.build_board(kills, BOSSES, waves=WAVES)
+    full, mid, short = (_guild(board, g) for g in ("Full", "Mid", "Short"))
+    assert full["wave_clears"] == {
+        "launch": {
+            "cleared_at": T0 + 5 * HOUR,
+            "place": 1,
+            "behind_s": 0,
+            "points": 200,
+            "points_time": 200,
+            "points_place": 200,
+        },
+        "mid": {
+            "cleared_at": T0 + 2 * DAY,
+            "place": 2,
+            "behind_s": DAY,
+            "points": 87,
+            "points_time": 87,
+            "points_place": 90,
+        },
+    }
+    assert mid["wave_clears"] == {
+        "mid": {
+            "cleared_at": T0 + DAY,
+            "place": 1,
+            "behind_s": 0,
+            "points": 100,
+            "points_time": 100,
+            "points_place": 100,
+        }
+    }
+    assert short["wave_clears"] == {}
+    # The bonus is in the total: Full's kills score 100 + 100 + 87 (Gamma a
+    # day behind Mid), plus 200 + 87 for the clears.
+    assert full["points"] == 287 + 200 + 87
+    assert mid["points"] == sum(k["points"] for k in mid["kills"]) + 100
+    assert short["points"] == sum(k["points"] for k in short["kills"])
+
+
+def test_wave_bonus_by_place_and_ties_by_name() -> None:
+    kills = [
+        _k("Alpha", "Bravo", T0),
+        _k("Beta", "Bravo", T0 + DAY),
+        _k("Alpha", "Able", T0 + HOUR),
+        _k("Beta", "Able", T0 + DAY),  # same second as Bravo: Able first by name
+        _k("Alpha", "Late", T0 + 2 * DAY),
+        _k("Beta", "Late", T0 + 20 * DAY),
+    ]
+    board = rp.build_board(kills, BOSSES, scoring="place", waves=WAVES)
+    launch = {g["guild_name"]: g["wave_clears"]["launch"] for g in board}
+    assert {n: (c["place"], c["points"], c["points_time"]) for n, c in launch.items()} == {
+        "Able": (1, 200, 200),
+        "Bravo": (2, 180, 200),
+        "Late": (3, 160, 100),
+    }
+    # A zone with a boss but no wave counts as launch content, so Small Raid
+    # is needed too; without a waves map there is no bonus at all.
+    assert all("launch" not in g["wave_clears"] for g in rp.build_board(kills, BOSSES, waves={"Zone One": "launch"}))
+    assert all(g["wave_clears"] == {} for g in rp.build_board(kills, BOSSES))
+
+
+def test_zone_and_wave_entries_carry_the_wave() -> None:
+    bosses = [("B Raid", "x"), ("A Raid", "y"), ("Unlisted", "w")]
+    zones = rp.zone_entries(bosses, ["A Raid", "B Raid"], {"A Raid": "launch", "B Raid": "mid"})
+    assert [(z["zone"], z["wave"]) for z in zones] == [("A Raid", "launch"), ("B Raid", "mid"), ("Unlisted", "launch")]
+    assert rp.wave_entries(zones) == [
+        {"key": "launch", "label": "Launch", "zones": ["A Raid", "Unlisted"]},
+        {"key": "mid", "label": "Mid content", "zones": ["B Raid"]},
+    ]
+    assert rp.wave_entries(rp.zone_entries(bosses, [], {"A Raid": "mid", "B Raid": "mid", "Unlisted": "mid"})) == [
+        {"key": "mid", "label": "Mid content", "zones": ["A Raid", "B Raid", "Unlisted"]}
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -545,11 +656,11 @@ def test_raid_zones_follow_the_featured_lanes_then_name_and_skip_x2(zones_schema
         _zone(conn, 8, "Old Raid", "RoK", ("raid_x4",), ("Epsilon",))
         conn.execute(
             "INSERT INTO featured_raid_categories (expansion_short, name, position)"
-            " VALUES ('TSO', 'Tier Two', 1), ('TSO', 'Tier One', 0)"
+            " VALUES ('TSO', 'Mid-Content', 1), ('TSO', 'Tier One', 0)"
         )
         conn.execute(
             "INSERT INTO featured_raid_zones (zone_id, position, category)"
-            " VALUES (5, 0, 'Tier Two'), (4, 0, 'Tier One'), (1, 0, NULL), (6, 1, NULL)"
+            " VALUES (5, 0, 'Mid-Content'), (4, 0, 'Tier One'), (1, 0, NULL), (6, 1, NULL)"
         )
         conn.commit()
     finally:
@@ -557,11 +668,11 @@ def test_raid_zones_follow_the_featured_lanes_then_name_and_skip_x2(zones_schema
     rp._raid_zones_by_expansion.cache_clear()
     try:
         assert rp._raid_zones_by_expansion() == (
-            ("RoK", "Old Raid"),
-            ("TSO", "Big Raid"),
-            ("TSO", "Tier One Raid"),
-            ("TSO", "Tier Two Raid"),
-            ("TSO", "Zed Raid"),
+            ("RoK", "Old Raid", "launch"),
+            ("TSO", "Big Raid", "launch"),
+            ("TSO", "Tier One Raid", "launch"),
+            ("TSO", "Tier Two Raid", "mid"),
+            ("TSO", "Zed Raid", "launch"),
         )
     finally:
         rp._raid_zones_by_expansion.cache_clear()
@@ -1071,7 +1182,7 @@ _FILTERS = {
     "default_expansion": "TSO",
 }
 # Small Raid listed before Big Raid: the board keeps the catalogue's order.
-_ZONE_LIST = (("RoK", "Old Raid"), ("TSO", "Small Raid"), ("TSO", "Big Raid"))
+_ZONE_LIST = (("RoK", "Old Raid", "launch"), ("TSO", "Small Raid", "launch"), ("TSO", "Big Raid", "launch"))
 _BOSS_LIST = (
     ("RoK", "Old Raid", "Epsilon"),
     ("TSO", "Big Raid", "Alpha"),
@@ -1112,9 +1223,10 @@ async def test_board_happy_path(app, admin_env) -> None:
             assert body["bosses_total"] == 4  # three raid bosses + one special
             assert body["specials_total"] == 1
             assert body["zones"] == [
-                {"zone": "Small Raid", "bosses_total": 1, "bosses": ["Gamma"]},
-                {"zone": "Big Raid", "bosses_total": 2, "bosses": ["Alpha", "Beta"]},
+                {"zone": "Small Raid", "bosses_total": 1, "bosses": ["Gamma"], "wave": "launch"},
+                {"zone": "Big Raid", "bosses_total": 2, "bosses": ["Alpha", "Beta"], "wave": "launch"},
             ]
+            assert body["waves"] == [{"key": "launch", "label": "Launch", "zones": ["Small Raid", "Big Raid"]}]
             assert body["specials"] == [{"name": "Doom Rock"}]
             # Exordium has both Big Raid bosses; Second only one.
             assert [g["zone_clears"] for g in body["guilds"]] == [
@@ -1128,7 +1240,10 @@ async def test_board_happy_path(app, admin_env) -> None:
                 "floor": 50,
                 "days": 14,
                 "step": "hour",
+                "clear_bonus": {"launch": {"top": 200, "floor": 100}, "mid": {"top": 100, "floor": 50}},
             }
+            # Nobody has cleared Small Raid as well, so no clear bonus is paid.
+            assert [g["wave_clears"] for g in body["guilds"]] == [{}, {}]
             assert [(g["guild_name"], g["zone_kills"], g["specials_killed"]) for g in body["guilds"]] == [
                 ("Exordium", {"Big Raid": 2}, 0),
                 ("Second", {"Big Raid": 1}, 1),
@@ -1179,6 +1294,7 @@ async def test_board_happy_path(app, admin_env) -> None:
                 "top": 100,
                 "floor": 10,
                 "step_points": 10,
+                "clear_bonus": {"launch": {"top": 200, "floor": 20}, "mid": {"top": 100, "floor": 10}},
             }
             assert [(g["rank"], g["guild_name"], g["points"]) for g in place["guilds"]] == [
                 (1, "Exordium", 200),
@@ -1220,10 +1336,19 @@ async def test_board_with_no_curated_expansions(app, parses_db_path: str) -> Non
     assert body == {
         "expansion": None,
         "expansions": [],
-        "scoring": {"mode": "time", "modes": ["time", "place"], "top": 100, "floor": 50, "days": 14, "step": "hour"},
+        "scoring": {
+            "mode": "time",
+            "modes": ["time", "place"],
+            "top": 100,
+            "floor": 50,
+            "days": 14,
+            "step": "hour",
+            "clear_bonus": {"launch": {"top": 200, "floor": 100}, "mid": {"top": 100, "floor": 50}},
+        },
         "bosses_total": 0,
         "specials_total": 0,
         "zones": [],
+        "waves": [],
         "specials": [],
         "guilds": [],
     }

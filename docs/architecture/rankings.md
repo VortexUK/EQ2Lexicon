@@ -175,9 +175,32 @@ On the page the choice is the By time / By place tabs (`?scoring=place`).
 **Clears.** A guild has cleared a zone when it has a first kill of every
 boss in the zone's current list; the clear time is the latest of those
 kills. Per guild, `zone_clears: {zone: {cleared_at, place, behind_s}}`, placed
-by clear time, ties by guild name. Clears carry no points and specials are
-not part of any zone. A boss added to a zone later un-clears it until the
-guild kills that boss too.
+by clear time, ties by guild name. A zone clear by itself carries no points
+and specials are not part of any zone. A boss added to a zone later
+un-clears it until the guild kills that boss too.
+
+**Waves and the clear bonus.** Each board zone belongs to a wave: `launch`
+(the zones the expansion shipped with) or `mid` (its mid-content update).
+The wave is the zone's /raids lane: a featured category whose name reads
+"Mid Content" in any spelling (`wave_of`: letters only, lower-case, equal to
+`midcontent` or `mid`) is mid, every other category and the uncategorised
+lane are launch, and so is a `raid_x4` zone that is not featured at all.
+`zones[].wave` carries it and `waves: [{key, label, zones}]` lists the
+waves that have zones, in order; the page draws a dotted divider before the
+first mid-content column. A guild that has cleared every zone of a wave
+earns that wave's clear bonus, scored like a kill from its own top
+(`CLEAR_BONUS_TOP`: 200 for launch, 100 for mid) with the clear time being
+the latest of the wave's zone clears: by time it falls over the same 14
+days to half the top, by place it loses a tenth of the top per place and
+never goes under a tenth. The bonus is added to the guild's `points` and
+listed per guild as `wave_clears: {wave: {cleared_at, place, behind_s,
+points, points_time, points_place}}`; the response's
+`scoring.clear_bonus: {wave: {top, floor}}` gives the active system's
+values. The board itemises the bonus in the Points cell and hangs a gold,
+silver or bronze medal after the name of the first three guilds to clear
+each wave (`wave_clears[wave].place` 1 to 3). A zone added to a wave later (a new mid-content zone, say) takes the
+bonus away until the guild clears it too; `build_board` without a `waves`
+map pays no bonus.
 
 **Sources.**
 
