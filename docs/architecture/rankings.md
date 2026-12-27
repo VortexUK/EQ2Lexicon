@@ -230,6 +230,19 @@ map pays no bonus.
   manual kill of the same boss, the earlier wins (`encounter_id` is null when
   the manual one does; at the same second the parse wins and keeps its link).
   A manual kill of a boss that has left the curated list is ignored.
+- Imported kills: Wuoshi's Echoes of Faydwer and Rise of Kunark first kills
+  were imported from eq2tleraid.com on 2026-12-27 (`scripts/dev/import_eq2tleraid.py`),
+  which read that site's openly readable Firebase collections and stored them raw
+  in `parses.progression_imports` (migration 0032; one row per record per fetch)
+  before writing them as manual kills (`recorded_by` null, note "Imported from
+  eq2tleraid.com", activity action `kill_imported` with actor name "eq2tleraid
+  import"). Per guild and target the earliest kill wins, so a curator's earlier
+  row stays and a later one is soft-deleted; parse kills are untouched. The
+  site's non-curated bosses became specials (Avatar of Growth / Fear / Mischief,
+  The Pumpkin Headed Horseman and "Mayong Mistmoore (contested)" in EoF, The
+  Tangrin in RoK), and Sawtooth the Ancient joined the Emerald Halls roster
+  (which the import requires). Its timestamps are UTC to the minute: where a
+  guild had also uploaded the kill, the two agreed to the minute.
 
 **Curators.** The curator routes need the `curate_progression` capability:
 the `progression_curator` role (migration 0030) or an admin. Their paths keep

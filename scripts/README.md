@@ -97,6 +97,7 @@ uv run python scripts/dev/seed_fake_parses.py --character X      # fake rankings
 uv run python scripts/dev/replay_refused_uploads.py              # dry run: uploads the spell audit refused on 2026-10-10 (--apply restores them; idempotent)
 uv run python scripts/dev/redetect_classes.py                    # dry run: re-vote combatant classes in stored parses from their abilities (--apply --undo-file F writes)
 uv run python scripts/dev/grafana_pull.py panels|data|render     # pull Grafana Cloud metrics (GRAFANA_URL/TOKEN in .env)
+uv run python scripts/dev/import_eq2tleraid.py --world Wuoshi --fetch --apply   # dry run: eq2tleraid.com EoF/RoK first kills → progression manual kills (--write commits; see its docstring)
 ```
 
 `scripts/dev/undo_located_deaths.sql` is the undo of migration
