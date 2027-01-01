@@ -31,8 +31,17 @@ board is a cheap in-memory pass over it.
 7. **Cut-parse gate.** ACT can end an encounter the moment any mob dies, which
    cuts multi-mob boss fights short and inflates encDPS. A kill of a curated
    encounter with more than one mob ranks only if every curated mob is present
-   and died at least once. Excluded kills are logged once per encounter and
-   reported to admins at `GET /api/rankings/excluded`.
+   and accounted for: it died at least once, or it took at least 70 %
+   (`CUT_PARSE_MIN_DAMAGE_SHARE`) of the median damage that mob takes in the
+   ranked kills where it did die (`_mob_damage_reference`, needs three dead
+   samples, rebuilt with the dataset and reused by the per-upload sync). The
+   damage form covers death lines the logger never saw and mobs a mechanic
+   removes (Gynok Moltor's four adds: half of all loggers record no deaths for
+   them). Mob timings cannot be used because the ACT plugin stamps every
+   combatant with the encounter's own start and end. The hostile rows come from
+   a separate small query (`get_hostile_mobs_for_encounters`) so the combatants
+   read stays covered by its index. Excluded kills are logged once per
+   encounter and reported to admins at `GET /api/rankings/excluded`.
 8. **Era lock** (below).
 
 ## Boss resolution and curated-zone gating

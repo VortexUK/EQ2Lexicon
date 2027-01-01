@@ -550,6 +550,18 @@ class ParsesStore(PgCatalogue):
         return [dict(r) for r in rows]
 
     @staticmethod
+    def get_hostile_mobs_for_encounters(conn: Any, encounter_ids: list[int]) -> dict[int, list[dict]]:
+        """Non-ally rows (name, deaths, damage_taken) of the given
+        uploads, keyed by encounter id — the rankings' cut-parse gate."""
+        out: dict[int, list[dict]] = {eid: [] for eid in encounter_ids}
+        if not encounter_ids:
+            return out
+        rows = conn.execute(_SQL["get_hostile_mobs_for_encounters"], (list(encounter_ids),)).fetchall()
+        for r in rows:
+            out[r["encounter_id"]].append(dict(r))
+        return out
+
+    @staticmethod
     def get_combatants_for_encounters(conn: Any, encounter_ids: list[int]) -> dict[int, list[dict]]:
         """Batched :meth:`get_combatants_for_encounter` — ONE ``= ANY`` query.
         Rows keep the
