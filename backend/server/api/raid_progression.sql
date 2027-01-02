@@ -25,7 +25,7 @@ ORDER BY z.expansion_short, z.name, e.position, e.encounter_name;
 -- board lists them: featured zones as the /raids lanes show them (the
 -- uncategorised lane first, then categories by their position, then each
 -- zone's position), then the rest by name.
-SELECT z.expansion_short, z.name AS zone,
+SELECT z.expansion_short, z.name AS zone, f.category,
        f.zone_id IS NOT NULL AS featured,
        CASE WHEN f.category IS NULL THEN -1 ELSE COALESCE(c.position, 2147483647) END AS lane,
        COALESCE(f.position, 0) AS lane_position

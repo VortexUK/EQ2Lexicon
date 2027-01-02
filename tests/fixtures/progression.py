@@ -38,7 +38,9 @@ FILTERS = {
     "raid_expansions": [{"short": "TSO", "name": "The Shadow Odyssey"}, {"short": "RoK", "name": "Rise of Kunark"}],
     "default_expansion": "TSO",
 }
-ZONE_LIST = (("RoK", "Old Raid"), ("TSO", "Big Raid"), ("TSO", "Small Raid"))
+#: (expansion, zone, wave); both TSO zones are launch content, so the launch
+#: clear bonus needs every TSO boss.
+ZONE_LIST = (("RoK", "Old Raid", "launch"), ("TSO", "Big Raid", "launch"), ("TSO", "Small Raid", "launch"))
 BOSS_LIST = (
     ("RoK", "Old Raid", "Epsilon"),
     ("TSO", "Big Raid", "Alpha"),

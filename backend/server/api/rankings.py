@@ -15,6 +15,7 @@ import hashlib
 import logging
 from collections import defaultdict
 from functools import lru_cache
+from statistics import median
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -405,19 +406,63 @@ def _encounter_required_mobs() -> dict[tuple[str, str], frozenset[str]]:
     return {k: frozenset(v) for k, v in by_enc.items() if len(v) > 1}
 
 
-def _missing_required_mobs(kill: dict) -> list[str]:
+#: A curated mob that never died in the upload still counts as killed when it
+#: took at least this share of the damage that mob takes in parses where it
+#: did die: its health was burned, so the fight ran its course and only the
+#: death line is missing (out of the logger's range, or the mob is removed by
+#: a mechanic). A cut parse leaves the alive mob far below this.
+CUT_PARSE_MIN_DAMAGE_SHARE = 0.7
+#: Dead samples needed before a (zone, mob) gets a damage reference.
+CUT_PARSE_MIN_REFERENCE_SAMPLES = 3
+#: Per-world (zone, normalised mob key) → median damage taken when it died,
+#: built by each rebuild from the gated kills' hostile rows; the per-upload
+#: sync reads the last one. Empty until the first rebuild.
+_DAMAGE_REFERENCE_BY_WORLD: dict[str, dict[tuple[str, str], float]] = {}
+
+
+def _mob_damage_reference(
+    prepared: list[tuple[dict, str]], hostiles_by_enc: dict[int, list[dict]]
+) -> dict[tuple[str, str], float]:
+    """(zone, mob key) → median ``damage_taken`` over the gated kills' hostile
+    rows where that mob died, for mobs with at least
+    ``CUT_PARSE_MIN_REFERENCE_SAMPLES`` such rows."""
+    samples: dict[tuple[str, str], list[int]] = defaultdict(list)
+    for d, _scope in prepared:
+        for c in hostiles_by_enc.get(d["id"], []):
+            if (c.get("deaths") or 0) > 0 and (c.get("damage_taken") or 0) > 0:
+                samples[(d["zone"], _normalise_boss_key(c["name"]))].append(int(c["damage_taken"]))
+    return {k: float(median(v)) for k, v in samples.items() if len(v) >= CUT_PARSE_MIN_REFERENCE_SAMPLES}
+
+
+def _missing_required_mobs(kill: dict, hostiles: list[dict], reference: dict[tuple[str, str], float]) -> list[str]:
     """Anti-cheese gate: an ACT option ends the encounter the moment A mob
     dies, cutting a multi-mob boss fight short and inflating encDPS. A kill
     of a curated multi-mob encounter only ranks when EVERY curated mob is in
-    the parse and died at least once. Returns the mobs still missing
-    (normalised keys) — empty means the kill is complete and may rank."""
+    the parse and accounted for: it died at least once, or it took at least
+    ``CUT_PARSE_MIN_DAMAGE_SHARE`` of ``reference[(zone, mob)]`` (see
+    :func:`_mob_damage_reference`). The second form covers death lines the
+    logger never saw and mobs a mechanic removes (Gynok Moltor's four adds);
+    mob timings are no use because the ACT plugin stamps every combatant
+    with the encounter's own start and end. ``hostiles`` are the upload's
+    non-ally rows with ``deaths`` and ``damage_taken``. Returns the mobs
+    still missing (normalised keys) — empty means the kill may rank."""
     required = _encounter_required_mobs().get((kill["zone"], kill["title"]))
     if not required:
         return []
-    dead = {
-        _normalise_boss_key(c["name"]) for c in kill["combatants"] if not c.get("ally") and (c.get("deaths") or 0) > 0
-    }
-    return sorted(required - dead)
+    accounted: set[str] = set()
+    for c in hostiles:
+        if c.get("ally"):
+            continue
+        key = _normalise_boss_key(c["name"])
+        if key not in required:
+            continue
+        if (c.get("deaths") or 0) > 0:
+            accounted.add(key)
+            continue
+        ref = reference.get((kill["zone"], key))
+        if ref and (c.get("damage_taken") or 0) >= CUT_PARSE_MIN_DAMAGE_SHARE * ref:
+            accounted.add(key)
+    return sorted(required - accounted)
 
 
 #: Per-world report of kills the cut-parse gate excluded on the last rebuild
@@ -629,11 +674,19 @@ def _gate_row(row: dict) -> tuple[dict, str] | None:
 
 
 def _finish_kill(
-    kill: dict, *, uploaded_by: str | None, lock: tuple[str, int] | None, zone_xpac: dict[str, str]
+    kill: dict,
+    *,
+    uploaded_by: str | None,
+    lock: tuple[str, int] | None,
+    zone_xpac: dict[str, str],
+    hostiles: list[dict],
+    reference: dict[tuple[str, str], float],
 ) -> tuple[dict | None, dict | None]:
     """Cut-parse gate then era lock. Returns (kill or None, excluded entry
-    or None) — a cut parse is reported on /api/rankings/excluded."""
-    missing = _missing_required_mobs(kill)
+    or None) — a cut parse is reported on /api/rankings/excluded.
+    ``hostiles`` are the upload's non-ally combatant rows and ``reference``
+    the world's mob damage references (see :func:`_missing_required_mobs`)."""
+    missing = _missing_required_mobs(kill, hostiles, reference)
     if missing:
         excluded = {
             "id": kill["id"],
@@ -710,9 +763,17 @@ def _load_primary_boss_kills(world: str = "Varsoon") -> list[dict]:
         t_classify = _time.monotonic()
         prepared = [p for p in (_gate_row(r) for r in rows) if p is not None]
         combatants_by_enc = parses_db.get_combatants_for_encounters(conn, [d["id"] for d, _ in prepared])
+        # The cut-parse gate needs columns the covering index above does not
+        # carry; fetch them for the few kills of multi-mob encounters only.
+        required = _encounter_required_mobs()
+        hostiles_by_enc = parses_db.get_hostile_mobs_for_encounters(
+            conn, [d["id"] for d, _ in prepared if (d["zone"], d["title"]) in required]
+        )
         t_combatants = _time.monotonic()
     finally:
         conn.close()
+    reference = _mob_damage_reference(prepared, hostiles_by_enc)
+    _DAMAGE_REFERENCE_BY_WORLD[world] = reference
     lock = _era_lock_for(world)
     zone_xpac = _zone_expansion_map()
     result: list[dict] = []
@@ -723,6 +784,8 @@ def _load_primary_boss_kills(world: str = "Varsoon") -> list[dict]:
             uploaded_by=d.get("uploaded_by"),
             lock=lock,
             zone_xpac=zone_xpac,
+            hostiles=hostiles_by_enc.get(d["id"], []),
+            reference=reference,
         )
         if kill is not None:
             result.append(kill)
@@ -775,11 +838,14 @@ def _sync_fight_sync(world: str, fight_id: int) -> None:
                 gated = _gate_row(rows[0])
                 if gated is not None:
                     d, scope = gated
+                    combatants = parses_db.get_combatants_for_encounter(conn, d["id"])  # every column
                     new_kill, new_excluded = _finish_kill(
-                        _kill_dict(d, scope, parses_db.get_combatants_for_encounter(conn, d["id"])),
+                        _kill_dict(d, scope, combatants),
                         uploaded_by=d.get("uploaded_by"),
                         lock=_era_lock_for(world),
                         zone_xpac=_zone_expansion_map(),
+                        hostiles=[c for c in combatants if not c.get("ally")],
+                        reference=_DAMAGE_REFERENCE_BY_WORLD.get(world, {}),
                     )
     finally:
         conn.close()
