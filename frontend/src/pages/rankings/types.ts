@@ -28,6 +28,8 @@ export interface ProgressionGuild {
   specials_killed: number
   /** Only zones the guild has fully cleared. Absent from older API containers. */
   zone_clears?: Record<string, ZoneClear>
+  /** Only waves (launch, mid) the guild has cleared every zone of; the bonus is in `points`. Absent from older API containers. */
+  wave_clears?: Partial<Record<Wave, WaveClear>>
   kills: ProgressionKill[]
 }
 
@@ -39,11 +41,29 @@ export interface ZoneClear {
   behind_s: number
 }
 
+/** The zones an expansion launched with, and its mid-content update. */
+export type Wave = 'launch' | 'mid'
+
+export interface WaveClear extends ZoneClear {
+  /** The clear bonus under the board's active scoring system, and both systems' values. */
+  points: number
+  points_time: number
+  points_place: number
+}
+
 export interface ProgressionZone {
   zone: string
   bosses_total: number
   /** The zone's bosses in order. Absent from older API containers. */
   bosses?: string[]
+  /** Absent from older API containers (then every zone is launch content). */
+  wave?: Wave
+}
+
+export interface ProgressionWave {
+  key: Wave
+  label: string
+  zones: string[]
 }
 
 /** How the board scores a kill: by hours behind the server first, or by finishing place. */
@@ -59,12 +79,16 @@ export interface ProgressionScoring {
   step?: string
   /** Place scoring: points lost per place after the first. */
   step_points?: number
+  /** The bonus for clearing every zone of a wave, under the active system. Absent from older API containers. */
+  clear_bonus?: Partial<Record<Wave, { top: number; floor: number }>>
 }
 
 export interface ProgressionResponse {
   expansion: string
   expansions: { short: string; name: string }[]
   zones: ProgressionZone[]
+  /** The waves that have zones, in order. Absent from older API containers. */
+  waves?: ProgressionWave[]
   specials_total: number
   /** The specials in order. Absent from older API containers. */
   specials?: { name: string }[]

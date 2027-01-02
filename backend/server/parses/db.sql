@@ -217,6 +217,13 @@ SELECT encounter_id, name, ally, is_player, cls, level, ilvl, guild_name,
        encdps, enchps, damage, healed, deaths
 FROM combatants WHERE encounter_id = ANY(%s) ORDER BY encounter_id, damage DESC;
 
+-- :name get_hostile_mobs_for_encounters
+-- The rankings' cut-parse gate: every non-ally row of the given uploads with
+-- the columns the gate reads. Kept separate from get_combatants_for_encounters
+-- so that query stays covered by idx_combatants_rankings_cover.
+SELECT encounter_id, name, deaths, damage_taken
+FROM combatants WHERE encounter_id = ANY(%s) AND ally = 0;
+
 -- :name get_top_attacks_by_swing_type
 SELECT * FROM attack_types
 WHERE combatant_id = %s AND swing_type = ANY(%s)

@@ -31,8 +31,17 @@ board is a cheap in-memory pass over it.
 7. **Cut-parse gate.** ACT can end an encounter the moment any mob dies, which
    cuts multi-mob boss fights short and inflates encDPS. A kill of a curated
    encounter with more than one mob ranks only if every curated mob is present
-   and died at least once. Excluded kills are logged once per encounter and
-   reported to admins at `GET /api/rankings/excluded`.
+   and accounted for: it died at least once, or it took at least 70 %
+   (`CUT_PARSE_MIN_DAMAGE_SHARE`) of the median damage that mob takes in the
+   ranked kills where it did die (`_mob_damage_reference`, needs three dead
+   samples, rebuilt with the dataset and reused by the per-upload sync). The
+   damage form covers death lines the logger never saw and mobs a mechanic
+   removes (Gynok Moltor's four adds: half of all loggers record no deaths for
+   them). Mob timings cannot be used because the ACT plugin stamps every
+   combatant with the encounter's own start and end. The hostile rows come from
+   a separate small query (`get_hostile_mobs_for_encounters`) so the combatants
+   read stays covered by its index. Excluded kills are logged once per
+   encounter and reported to admins at `GET /api/rankings/excluded`.
 8. **Era lock** (below).
 
 ## Boss resolution and curated-zone gating
@@ -175,9 +184,32 @@ On the page the choice is the By time / By place tabs (`?scoring=place`).
 **Clears.** A guild has cleared a zone when it has a first kill of every
 boss in the zone's current list; the clear time is the latest of those
 kills. Per guild, `zone_clears: {zone: {cleared_at, place, behind_s}}`, placed
-by clear time, ties by guild name. Clears carry no points and specials are
-not part of any zone. A boss added to a zone later un-clears it until the
-guild kills that boss too.
+by clear time, ties by guild name. A zone clear by itself carries no points
+and specials are not part of any zone. A boss added to a zone later
+un-clears it until the guild kills that boss too.
+
+**Waves and the clear bonus.** Each board zone belongs to a wave: `launch`
+(the zones the expansion shipped with) or `mid` (its mid-content update).
+The wave is the zone's /raids lane: a featured category whose name reads
+"Mid Content" in any spelling (`wave_of`: letters only, lower-case, equal to
+`midcontent` or `mid`) is mid, every other category and the uncategorised
+lane are launch, and so is a `raid_x4` zone that is not featured at all.
+`zones[].wave` carries it and `waves: [{key, label, zones}]` lists the
+waves that have zones, in order; the page draws a dotted divider before the
+first mid-content column. A guild that has cleared every zone of a wave
+earns that wave's clear bonus, scored like a kill from its own top
+(`CLEAR_BONUS_TOP`: 200 for launch, 100 for mid) with the clear time being
+the latest of the wave's zone clears: by time it falls over the same 14
+days to half the top, by place it loses a tenth of the top per place and
+never goes under a tenth. The bonus is added to the guild's `points` and
+listed per guild as `wave_clears: {wave: {cleared_at, place, behind_s,
+points, points_time, points_place}}`; the response's
+`scoring.clear_bonus: {wave: {top, floor}}` gives the active system's
+values. The board itemises the bonus in the Points cell and hangs a gold,
+silver or bronze medal after the name of the first three guilds to clear
+each wave (`wave_clears[wave].place` 1 to 3). A zone added to a wave later (a new mid-content zone, say) takes the
+bonus away until the guild clears it too; `build_board` without a `waves`
+map pays no bonus.
 
 **Sources.**
 
@@ -207,6 +239,19 @@ guild kills that boss too.
   manual kill of the same boss, the earlier wins (`encounter_id` is null when
   the manual one does; at the same second the parse wins and keeps its link).
   A manual kill of a boss that has left the curated list is ignored.
+- Imported kills: Wuoshi's Echoes of Faydwer and Rise of Kunark first kills
+  were imported from eq2tleraid.com on 2026-12-27 (`scripts/dev/import_eq2tleraid.py`),
+  which read that site's openly readable Firebase collections and stored them raw
+  in `parses.progression_imports` (migration 0032; one row per record per fetch)
+  before writing them as manual kills (`recorded_by` null, note "Imported from
+  eq2tleraid.com", activity action `kill_imported` with actor name "eq2tleraid
+  import"). Per guild and target the earliest kill wins, so a curator's earlier
+  row stays and a later one is soft-deleted; parse kills are untouched. The
+  site's non-curated bosses became specials (Avatar of Growth / Fear / Mischief,
+  The Pumpkin Headed Horseman and "Mayong Mistmoore (contested)" in EoF, The
+  Tangrin in RoK), and Sawtooth the Ancient joined the Emerald Halls roster
+  (which the import requires). Its timestamps are UTC to the minute: where a
+  guild had also uploaded the kill, the two agreed to the minute.
 
 **Curators.** The curator routes need the `curate_progression` capability:
 the `progression_curator` role (migration 0030) or an admin. Their paths keep

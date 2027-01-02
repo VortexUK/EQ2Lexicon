@@ -880,14 +880,15 @@ def test_resolve_boss_unmatched_titles_never_rank_in_any_zone():
 # ---------------------------------------------------------------------------
 
 
-def _ins_enemy(schema, title, name, deaths=1):
+def _ins_enemy(schema, title, name, deaths=1, *, damage_taken=0):
+    """A non-ally row on the fixture's encounter."""
     from tests.fixtures.pg import pg_conn
 
     with pg_conn(schema) as conn:
         eid = conn.execute("SELECT id FROM encounters WHERE title = %s", (title,)).fetchone()["id"]
         conn.execute(
-            "INSERT INTO combatants (encounter_id, name, ally, deaths) VALUES (%s, %s, 0, %s)",
-            (eid, name, deaths),
+            "INSERT INTO combatants (encounter_id, name, ally, deaths, damage_taken) VALUES (%s, %s, 0, %s, %s)",
+            (eid, name, deaths, damage_taken),
         )
 
 
@@ -895,26 +896,47 @@ def test_missing_required_mobs():
     from backend.server.api.rankings import _missing_required_mobs
 
     requirements = {("Vetrovia", "Tarinax"): frozenset({"tarinax", "xygoz"})}
-    kill = {
-        "zone": "Vetrovia",
-        "title": "Tarinax",
-        "combatants": [
-            {"name": "P0", "ally": 1, "deaths": 2},  # a player dying never counts
-            {"name": "Tarinax", "ally": 0, "deaths": 1},
-        ],
-    }
+    kill = {"zone": "Vetrovia", "title": "Tarinax"}
+    reference = {("Vetrovia", "xygoz"): 1_000_000.0}
+    players = [{"name": "P0", "ally": 1, "deaths": 2, "damage_taken": 5_000_000}]  # a player never counts
+    tarinax = {"name": "Tarinax", "ally": 0, "deaths": 1, "damage_taken": 9_000_000}
     with patch("backend.server.api.rankings._encounter_required_mobs", return_value=requirements):
-        assert _missing_required_mobs(kill) == ["xygoz"]
-        kill["combatants"].append({"name": "Xygoz", "ally": 0, "deaths": 0})  # present but ALIVE
-        assert _missing_required_mobs(kill) == ["xygoz"]
-        kill["combatants"][-1] = {"name": "Xygoz", "ally": 0, "deaths": 1}
-        assert _missing_required_mobs(kill) == []
+        assert _missing_required_mobs(kill, players + [tarinax], reference) == ["xygoz"]
+        # Present and alive with a fraction of its health burned: a cut parse.
+        cut = {"name": "Xygoz", "ally": 0, "deaths": 0, "damage_taken": 300_000}
+        assert _missing_required_mobs(kill, players + [tarinax, cut], reference) == ["xygoz"]
+        # Alive in the upload but its health was burned (death line out of the
+        # logger's range, or removed by a mechanic): accounted for.
+        burned = {"name": "Xygoz", "ally": 0, "deaths": 0, "damage_taken": 700_000}
+        assert _missing_required_mobs(kill, players + [tarinax, burned], reference) == []
+        # Without a damage reference for the mob only a death counts.
+        assert _missing_required_mobs(kill, players + [tarinax, burned], {}) == ["xygoz"]
+        dead = {"name": "Xygoz", "ally": 0, "deaths": 1, "damage_taken": 0}
+        assert _missing_required_mobs(kill, players + [tarinax, dead], {}) == []
         # Encounters with no requirement list (single-mob / uncurated) never gate.
-        assert _missing_required_mobs({"zone": "Vetrovia", "title": "Cazel", "combatants": []}) == []
+        assert _missing_required_mobs({"zone": "Vetrovia", "title": "Cazel"}, [], reference) == []
+
+
+def test_mob_damage_reference_is_the_median_of_dead_rows():
+    from backend.server.api.rankings import _mob_damage_reference
+
+    prepared = [({"id": i, "zone": "Vetrovia", "title": "Tarinax"}, "raid") for i in (1, 2, 3, 4)]
+    hostiles = {
+        1: [{"name": "Xygoz", "deaths": 1, "damage_taken": 900}, {"name": "Tarinax", "deaths": 1, "damage_taken": 50}],
+        2: [
+            {"name": "Xygoz", "deaths": 1, "damage_taken": 1_000},
+            {"name": "Tarinax", "deaths": 1, "damage_taken": 60},
+        ],
+        3: [{"name": "Xygoz", "deaths": 1, "damage_taken": 5_000}],  # an outlier the median ignores
+        4: [{"name": "Xygoz", "deaths": 0, "damage_taken": 1}],  # alive: never a sample
+    }
+    ref = _mob_damage_reference(prepared, hostiles)
+    assert ref == {("Vetrovia", "xygoz"): 1_000.0}  # Tarinax has only two dead samples
 
 
 def test_loader_excludes_cut_multi_mob_parse(rankings_db):
     from backend.server.api import rankings as rk
+    from tests.fixtures.pg import pg_conn
 
     requirements = {("Vetrovia", "Tarinax"): frozenset({"tarinax", "xygoz"})}
     with (
@@ -931,12 +953,22 @@ def test_loader_excludes_cut_multi_mob_parse(rankings_db):
         assert excluded[0]["missing"] == ["tarinax", "xygoz"]
         assert excluded[0]["uploaded_by"] == "Up"
 
-        # Complete parse — every curated named present and dead → ranks again.
+        # The boss died; the other named is alive with a sliver of damage and
+        # there is no damage reference for it → a cut parse, still excluded.
         _ins_enemy(rankings_db, "Tarinax", "Tarinax")
+        _ins_enemy(rankings_db, "Tarinax", "Xygoz", deaths=0, damage_taken=500)
+        kills = rk._load_primary_boss_kills()
+        assert kills == []
+        assert rk._EXCLUDED_BY_WORLD["Varsoon"][0]["missing"] == ["xygoz"]
+
+        # Complete parse — every curated named present and dead → ranks again.
+        with pg_conn(rankings_db) as conn:
+            conn.execute("DELETE FROM combatants WHERE name = 'Xygoz'")
         _ins_enemy(rankings_db, "Tarinax", "Xygoz")
         kills = rk._load_primary_boss_kills()
         assert [k["title"] for k in kills] == ["Tarinax"]
         assert rk._EXCLUDED_BY_WORLD["Varsoon"] == []
+        assert rk._DAMAGE_REFERENCE_BY_WORLD["Varsoon"] == {}  # one dead sample each: no reference yet
 
 
 @pytest.mark.asyncio
