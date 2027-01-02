@@ -9,3 +9,5 @@
 # Prefer fixing the underlying CVE by bumping the dep. Use this file only for
 # accepted-risk items or for false positives where you're waiting on an
 # upstream fix.
+
+CVE-2026-137940  # Pillow 13.0.0 ImageMath integer division SIGFPE (GHSA-rr9w-vmjp-9cg9), MODERATE, no fixed release as of 2026-12-23; ImageMath is not imported anywhere in this repo. Remove once a fixed Pillow is pinned.

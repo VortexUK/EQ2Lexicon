@@ -32,6 +32,7 @@ export function describeActivity(e: Pick<ActivityEntry, 'action' | 'guild_name' 
     case 'special_removed': return `removed the special ${target}`
     case 'special_restored': return `restored the special ${target}`
     case 'kill_recorded': return `recorded a kill of ${target} for ${guild}`
+    case 'kill_imported': return `imported a kill of ${target} for ${guild}`
     case 'kill_removed': return `removed ${guilds} kill of ${target}`
     case 'kill_restored': return `restored ${guilds} kill of ${target}`
     default: return e.action

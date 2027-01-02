@@ -111,6 +111,10 @@ The network-dependent scrape is decoupled from the fast local load:
    against the schema at `DATABASE_URL`. Because of the rules above, re-running
    it never clobbers a human edit.
 
-ACT triggers have a separate one-off loader, `scripts/dev/ingest_act_triggers.py`,
-which maps an ACT `spell_timers.xml` export onto `(zone_name, position)`
-encounters (dry-run by default, `--apply` to write; idempotent).
+ACT triggers have a separate loader, `scripts/dev/ingest_act_triggers.py`, which
+maps an ACT `spell_timers.xml` export onto `(zone_name, position)` encounters by
+the export's `Category` (dry-run by default, `--apply` to write; idempotent). It
+loads the triggers of each mapped category and every timer of a mapped category,
+whether or not a trigger starts it. A timer that already exists on the encounter
+is kept unless `--overwrite-timers` is passed, so site-side curation survives a
+re-import; `--expansion TSO` restricts a mixed export to one expansion's zones.

@@ -21,6 +21,7 @@ describe('describeActivity', () => {
     expect(describeActivity(e('special_removed', null, 'The Avatar of Below'))).toBe('removed the special The Avatar of Below')
     expect(describeActivity(e('special_restored', null, 'The Avatar of Below'))).toBe('restored the special The Avatar of Below')
     expect(describeActivity(e('kill_recorded', 'Saltglass Company', 'Digg'))).toBe('recorded a kill of Digg for Saltglass Company')
+    expect(describeActivity(e('kill_imported', 'Saltglass Company', 'Digg'))).toBe('imported a kill of Digg for Saltglass Company')
     expect(describeActivity(e('kill_removed'))).toBe("removed Tidewrack Covenant's kill of Zarrakon")
     expect(describeActivity(e('kill_restored'))).toBe("restored Tidewrack Covenant's kill of Zarrakon")
   })
